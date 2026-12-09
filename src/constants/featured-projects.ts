@@ -2,7 +2,7 @@ const businessProjects = [
   { id: 'farmaplus', icon: 'local_pharmacy', color: '#079669', category: 'pharmacy' },
   { id: 'aquamanager', icon: 'water_drop', color: '#38bdf8', category: 'water' },
   { id: 'creditflow', icon: 'payments', color: '#a78bfa', category: 'finance' },
-  { id: 'serviceconnect', icon: 'handyman', color: '#3b82f6', category: 'services' },
+  { id: 'serviceconnect', icon: 'handyman', color: '#087ee5', secondaryColor: '#ff9700', category: 'services' },
   { id: 'icpstudio', icon: 'desktop_windows', color: '#f59e0b', category: 'desktop' },
 ] as const;
 
@@ -64,7 +64,7 @@ export const projectDetails: Record<FeaturedProject['id'], ProjectDetails> = {
   },
   aquamanager: { technologies: [], images: projectGallery },
   creditflow: { technologies: [], images: projectGallery },
-  serviceconnect: { technologies: [], images: projectGallery },
+  serviceconnect: { cover: 'logo.png', technologies: [], images: [{ file: 'logo.png', key: 'cover' }, ...projectGallery.slice(1)] },
   icpstudio: { technologies: [], images: projectGallery },
   beautybooking: { technologies: [], images: mobileGallery },
   medicalcalendar: { technologies: [], images: mobileGallery },

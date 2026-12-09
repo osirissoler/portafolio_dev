@@ -1,5 +1,5 @@
 <template>
-  <q-card flat class="project-card column no-wrap cursor-pointer" role="button" tabindex="0" :aria-label="t('featured.details') + ': ' + t('featured.items.' + project.id + '.title')" @click="emit('open')" @keydown.enter.prevent="emit('open')" @keydown.space.prevent="emit('open')" :style="{ '--project-accent': project.color }">
+  <q-card flat class="project-card column no-wrap cursor-pointer" role="button" tabindex="0" :aria-label="t('featured.details') + ': ' + t('featured.items.' + project.id + '.title')" @click="emit('open')" @keydown.enter.prevent="emit('open')" @keydown.space.prevent="emit('open')" :style="{ '--project-accent': project.color, '--project-secondary': 'secondaryColor' in project ? project.secondaryColor : project.color }">
     <q-card-section class="row items-center no-wrap project-card__heading">
       <div class="project-card__icon flex flex-center">
         <q-icon :name="project.icon" size="24px" />
@@ -62,7 +62,8 @@ const imageSrc = computed(
   background: linear-gradient(
     145deg,
     color-mix(in srgb, var(--project-accent) 24%, transparent),
-    color-mix(in srgb, var(--project-accent) 10%, var(--portfolio-glass)) 100%
+    color-mix(in srgb, var(--project-accent) 12%, var(--portfolio-glass)) 60%,
+    color-mix(in srgb, var(--project-secondary) 14%, var(--portfolio-glass)) 100%
   );
   backdrop-filter: blur(8px);
   color: var(--portfolio-text);
@@ -74,7 +75,8 @@ const imageSrc = computed(
   background: linear-gradient(
     145deg,
     color-mix(in srgb, var(--project-accent) 26%, var(--portfolio-glass)),
-    color-mix(in srgb, var(--project-accent) 9%, var(--portfolio-glass))
+    color-mix(in srgb, var(--project-accent) 13%, var(--portfolio-glass)) 65%,
+    color-mix(in srgb, var(--project-secondary) 12%, var(--portfolio-glass)) 100%
   );
 }
 
