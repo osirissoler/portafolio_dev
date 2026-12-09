@@ -1,0 +1,157 @@
+<template>
+  <q-card flat class="project-card column no-wrap" :style="{ '--project-accent': project.color }">
+    <q-card-section class="row items-center no-wrap project-card__heading">
+      <div class="project-card__icon flex flex-center">
+        <q-icon :name="project.icon" size="24px" />
+      </div>
+      <div class="col">
+        <h3 class="project-card__title">{{ t('featured.items.' + project.id + '.title') }}</h3>
+        <p class="project-card__description">
+          {{ t('featured.items.' + project.id + '.description') }}
+        </p>
+      </div>
+    </q-card-section>
+
+    <div class="project-card__preview">
+      <img
+        v-if="!imageUnavailable"
+        :src="imageSrc"
+        :alt="t('featured.items.' + project.id + '.title')"
+        loading="lazy"
+        @error="imageUnavailable = true"
+      />
+      <div v-else class="project-card__placeholder column flex-center">
+        <q-icon :name="project.icon" size="38px" />
+        <span>{{ t('featured.previewPending') }}</span>
+      </div>
+    </div>
+
+    <q-card-section class="row items-center q-gutter-xs project-card__tags">
+      <q-chip dense class="project-card__tag">{{ t('featured.demoTag') }}</q-chip>
+      <q-chip dense class="project-card__tag">{{ t('featured.categories.' + project.category) }}</q-chip>
+    </q-card-section>
+
+    <q-space />
+    <q-card-actions class="project-card__actions">
+      <q-btn flat no-caps disable icon="play_arrow" :label="t('featured.demoSoon')" />
+    </q-card-actions>
+  </q-card>
+</template>
+
+<script setup lang="ts">
+import { computed, ref } from 'vue';
+import { useI18n } from 'vue-i18n';
+import type { FeaturedProject } from '@/constants/featured-projects';
+
+const props = defineProps<{ project: FeaturedProject }>();
+const { t } = useI18n({ useScope: 'global' });
+const imageUnavailable = ref(false);
+const imageSrc = computed(
+  () => import.meta.env.BASE_URL + 'images/projects/' + props.project.id + '/cover.png',
+);
+</script>
+
+<style scoped lang="scss">
+.project-card {
+  height: 100%;
+  min-height: 290px;
+  overflow: hidden;
+  border: 1px solid var(--portfolio-section-line);
+  border-color: color-mix(in srgb, var(--project-accent) 48%, var(--portfolio-border));
+  border-radius: 16px;
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--project-accent) 16%, var(--portfolio-glass)),
+    var(--portfolio-glass) 65%
+  );
+  color: var(--portfolio-text);
+  backdrop-filter: blur(12px);
+  box-shadow: inset 0 0 22px rgb(139 92 246 / 8%);
+  transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+}
+
+.project-card__heading {
+  gap: 10px;
+  padding: 14px 12px 10px;
+  align-items: flex-start;
+  min-height: 106px;
+}
+
+.project-card__icon {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  color: var(--portfolio-text);
+  background: color-mix(in srgb, var(--project-accent) 30%, transparent);
+  border: 1px solid color-mix(in srgb, var(--project-accent) 65%, transparent);
+}
+
+.project-card__title {
+  margin: 0 0 5px;
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.project-card__description {
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.35;
+}
+
+.project-card__preview {
+  aspect-ratio: 16 / 9;
+  margin: 0 12px;
+  overflow: hidden;
+  border-radius: 8px;
+  border: 1px solid var(--portfolio-section-line);
+  background: color-mix(in srgb, var(--project-accent) 12%, var(--portfolio-bg));
+}
+
+.project-card__preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.project-card__placeholder {
+  height: 100%;
+  gap: 8px;
+  color: var(--portfolio-text);
+  font-size: 0.75rem;
+}
+
+.project-card__tags {
+  padding: 10px 10px 4px;
+}
+
+.project-card__tag {
+  color: var(--portfolio-text);
+  background: color-mix(in srgb, var(--project-accent) 20%, transparent);
+  font-size: 0.7rem;
+}
+
+.project-card__actions {
+  padding: 4px 8px 10px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .project-card:hover {
+    transform: translateY(-5px) scale(1.035);
+    border-color: var(--project-accent);
+    box-shadow: 0 12px 25px color-mix(in srgb, var(--project-accent) 24%, transparent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-card {
+    transition: none;
+  }
+
+  .project-card:hover {
+    transform: none;
+  }
+}
+</style>

@@ -26,6 +26,60 @@ export default {
     imageAlt: 'Osiris Soler en un espacio de trabajo de desarrollo de software',
     imagePlaceholder: 'Fotografía personal del espacio de trabajo — pendiente',
   },
+  highlights: {
+    title: 'Indicadores profesionales',
+    projects: 'Proyectos en los que he participado',
+    domains: 'Sectores empresariales',
+    years: 'Años de experiencia',
+    focus: 'Enfoque en resolver problemas',
+    languages: 'Idiomas del portafolio',
+    languageNames: 'Inglés y español',
+  },
+  featured: {
+    title: 'Proyectos',
+    titleAccent: 'destacados',
+    subtitle: 'Explora una selección de sistemas empresariales y proyectos de software.',
+    previous: 'Proyectos anteriores',
+    next: 'Proyectos siguientes',
+    carousel: 'Tarjetas de proyectos destacados',
+    previewPending: 'Vista previa próximamente',
+    demoTag: 'Presentación',
+    demoSoon: 'Demo próximamente',
+    categories: {
+      pharmacy: 'Farmacia',
+      water: 'Distribución de agua',
+      finance: 'Finanzas',
+      logistics: 'Logística',
+      services: 'Servicios',
+      desktop: 'Escritorio',
+    },
+    items: {
+      farmaplus: {
+        title: 'Sistema de farmacia',
+        description: 'Gestión farmacéutica, inventario y ventas.',
+      },
+      aquamanager: {
+        title: 'Distribución de agua',
+        description: 'Gestión de clientes, entregas y facturación.',
+      },
+      creditflow: {
+        title: 'Sistema de préstamos',
+        description: 'Gestión de préstamos, cuotas y cobros.',
+      },
+      deliverygo: {
+        title: 'Aplicación de delivery',
+        description: 'Gestión de pedidos, seguimiento y rutas.',
+      },
+      serviceconnect: {
+        title: 'Aplicación de servicios',
+        description: 'Solicitudes de servicios y plataforma de profesionales.',
+      },
+      icpstudio: {
+        title: 'ICP Studio',
+        description: 'Presentación y herramientas multimedia para iglesias sin internet.',
+      },
+    },
+  },
   notFound: {
     message: 'Página no encontrada.',
     home: 'Volver al inicio',

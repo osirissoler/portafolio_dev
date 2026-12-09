@@ -2,7 +2,8 @@
   <q-page class="portfolio-home">
     <HomeSection />
     <div class="portfolio-container">
-      <PortfolioSection section-id="projects" :title="t('nav.projects')" />
+      <ExperienceHighlights />
+      <FeaturedProjects />
       <PortfolioSection section-id="skills" :title="t('nav.skills')" />
       <PortfolioSection section-id="about" :title="t('nav.about')" />
       <PortfolioSection section-id="contact" :title="t('nav.contact')" />
@@ -12,6 +13,8 @@
 
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n';
+import ExperienceHighlights from '@/components/sections/ExperienceHighlights.vue';
+import FeaturedProjects from '@/components/sections/FeaturedProjects.vue';
 import HomeSection from '@/components/sections/HomeSection.vue';
 import PortfolioSection from '@/components/sections/PortfolioSection.vue';
 
