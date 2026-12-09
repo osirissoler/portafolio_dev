@@ -1,5 +1,5 @@
 <template>
-  <section id="projects" aria-labelledby="featured-title" class="featured-projects" @mouseenter="hovered = true" @mouseleave="hovered = false" @focusin="focused = true" @focusout="onFocusOut">
+  <section id="projects" aria-labelledby="featured-title" class="featured-projects" @pointerenter="onPointerEnter" @pointerleave="onPointerLeave" @keydown.tab="keyboardFocus = true" @focusout="onFocusOut">
     <div class="row items-center justify-between q-col-gutter-sm" data-reveal>
       <div class="col-12 col-sm">
         <h2 id="featured-title" class="featured-title row items-center no-wrap">
@@ -9,7 +9,7 @@
         <p class="featured-subtitle">{{ t('featured.subtitle') }}</p>
       </div>
       <div class="col-auto row items-center no-wrap q-gutter-sm">
-        <q-btn round flat :icon="paused ? 'play_arrow' : 'pause'" :aria-label="t(paused ? 'featured.resumeAuto' : 'featured.pauseAuto')" :aria-pressed="paused" @click="paused = !paused" />
+        <q-btn round flat :icon="paused ? 'play_arrow' : 'pause'" :aria-label="t(paused ? 'featured.resumeAuto' : 'featured.pauseAuto')" :aria-pressed="paused" @click="togglePause" />
         <q-btn
           round
           flat
@@ -65,7 +65,7 @@ const track = ref<HTMLElement | null>(null);
 const count = featuredProjects.length;
 const loopProjects = [...featuredProjects, ...featuredProjects, ...featuredProjects];
 const hovered = ref(false);
-const focused = ref(false);
+const keyboardFocus = ref(false);
 const interacting = ref(false);
 const paused = ref(false);
 let resizeObserver: ResizeObserver | undefined;
@@ -101,9 +101,32 @@ function measure() {
   el.scrollLeft = position;
 }
 
+function onPointerEnter(event: PointerEvent) {
+  if (event.pointerType !== 'touch') {
+    hovered.value = true;
+    manualTarget = null;
+  }
+}
+
+function onPointerLeave(event: PointerEvent) {
+  if (event.pointerType !== 'touch') {
+    hovered.value = false;
+    keyboardFocus.value = false;
+    resumeAt = 0;
+  }
+}
+
+function togglePause() {
+  paused.value = !paused.value;
+  manualTarget = null;
+  resumeAt = 0;
+}
+
 function onFocusOut(event: FocusEvent) {
   const section = event.currentTarget as HTMLElement;
-  focused.value = event.relatedTarget instanceof Node && section.contains(event.relatedTarget);
+  if (!(event.relatedTarget instanceof Node && section.contains(event.relatedTarget))) {
+    keyboardFocus.value = false;
+  }
 }
 
 function deferAuto() {
@@ -158,7 +181,7 @@ function animate(now: number) {
         position = normalize(manualTarget);
         manualTarget = null;
       }
-    } else if (!hovered.value && !focused.value && !paused.value && !motion?.matches && now >= resumeAt) {
+    } else if (!hovered.value && !keyboardFocus.value && !paused.value && !motion?.matches && now >= resumeAt) {
       position = normalize(position + 34 * dt);
     }
     if (Math.abs(el.scrollLeft - position) >= 0.5) {
@@ -234,10 +257,12 @@ onBeforeUnmount(() => {
   scroll-padding-inline: 8px;
   scroll-snap-type: none;
   scroll-behavior: auto;
-  scrollbar-width: thin;
-  scrollbar-color: #8b5cf6 transparent;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
   overscroll-behavior-inline: contain;
 }
+
+.featured-track::-webkit-scrollbar { display: none; width: 0; height: 0; }
 
 .featured-slide {
   flex: 0 0 calc((100% - 64px) / 5);
