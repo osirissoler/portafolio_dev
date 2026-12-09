@@ -2,7 +2,6 @@ const businessProjects = [
   { id: 'farmaplus', icon: 'local_pharmacy', color: '#079669', category: 'pharmacy' },
   { id: 'aquamanager', icon: 'water_drop', color: '#38bdf8', category: 'water' },
   { id: 'creditflow', icon: 'payments', color: '#a78bfa', category: 'finance' },
-  { id: 'deliverygo', icon: 'local_shipping', color: '#ec4899', category: 'logistics' },
   { id: 'serviceconnect', icon: 'handyman', color: '#3b82f6', category: 'services' },
   { id: 'icpstudio', icon: 'desktop_windows', color: '#f59e0b', category: 'desktop' },
 ] as const;
@@ -48,6 +47,7 @@ export const pharmacyGallery = [
 
 export interface ProjectDetails {
   cover?: string;
+  components?: readonly { key: string; icon: string }[];
   descriptionSections?: readonly string[];
   technologies: readonly string[];
   images: readonly { file: string; key: string }[];
@@ -57,25 +57,28 @@ export interface ProjectDetails {
 export const projectDetails: Record<FeaturedProject['id'], ProjectDetails> = {
   farmaplus: {
     cover: 'logo.png',
+    components: [{ key: 'admin', icon: 'dashboard' }, { key: 'web', icon: 'language' }, { key: 'customer', icon: 'smartphone' }, { key: 'delivery', icon: 'local_shipping' }],
     technologies: ['React', 'React Native', 'Expo', 'Node.js', 'SQL', 'MySQL', 'Sequelize', 'MySQL Workbench', 'Firebase', 'Stripe', 'PayPal', 'DigitalOcean'],
     images: pharmacyGallery,
-    descriptionSections: ['admin', 'commerce', 'customer', 'payments', 'delivery', 'workflow'],
+    descriptionSections: ['admin', 'commerce', 'customer', 'delivery', 'payments', 'workflow'],
   },
   aquamanager: { technologies: [], images: projectGallery },
   creditflow: { technologies: [], images: projectGallery },
-  deliverygo: { technologies: [], images: projectGallery },
   serviceconnect: { technologies: [], images: projectGallery },
   icpstudio: { technologies: [], images: projectGallery },
   beautybooking: { technologies: [], images: mobileGallery },
   medicalcalendar: { technologies: [], images: mobileGallery },
-  foodapp: { technologies: [], images: mobileGallery },
+  foodapp: {
+    technologies: [], images: mobileGallery,
+    components: [{ key: 'admin', icon: 'dashboard' }, { key: 'customer', icon: 'smartphone' }, { key: 'delivery', icon: 'local_shipping' }],
+    descriptionSections: ['admin', 'customer', 'delivery'],
+  },
 };
 
 export const projectImageFolders: Record<FeaturedProject['id'], string> = {
   farmaplus: 'pharmacy-system',
   aquamanager: 'water-distribution',
   creditflow: 'loan-system',
-  deliverygo: 'delivery-app',
   serviceconnect: 'service-app',
   icpstudio: 'icp-studio',
   beautybooking: 'beauty-booking',

@@ -66,7 +66,10 @@ export default {
       dashboard: 'Panel',
       module: 'Módulo',
     },
-    pharmacySections: {
+    componentsTitle: "Componentes del sistema",
+    componentLabels: {"admin":"Panel administrativo","web":"Tienda web","customer":"Aplicación de clientes","delivery":"Aplicación de repartidores"},
+    systemSections: {
+      farmaplus: {
       admin: {
         title: "Panel administrativo centralizado",
         body: "Permite administrar múltiples farmacias y consultar su operación desde un único entorno. Incluye gestión del catálogo general y por farmacia, categorías de productos, inventario, solicitudes de pedidos, cobros, anuncios y promociones, así como reportes de ventas y operación.",
@@ -91,15 +94,20 @@ export default {
         title: "Flujo integral de la operación",
         body: "El proceso conecta la selección de farmacia y productos con la creación de la orden, el pago, la recepción de la solicitud en el panel, la preparación y el despacho. Las solicitudes pueden finalizar con la entrega a domicilio o con el retiro del producto en la farmacia. Las imágenes y los datos de ejemplo son ilustrativos; no representan métricas ni recursos del sistema empresarial original.",
       },
+      },
+      foodapp: {
+        admin: { title: "Panel administrativo", body: "Área de gestión de pedidos y coordinación de la operación gastronómica y las entregas." },
+        customer: { title: "Aplicación móvil de clientes", body: "Canal de compra desde el que los clientes realizan pedidos de comida y consultan su progreso." },
+        delivery: { title: "Aplicación móvil de repartidores", body: "Canal operativo para gestionar las entregas de los pedidos de comida hasta el cliente." },
+      },
     },
     projectDetails: {
       beautybooking: 'Plataforma móvil para consultar información de servicios y de los profesionales que los ofrecen, y gestionar citas y turnos en barberías, peluquerías, salones de belleza y centros de uñas.',
       medicalcalendar: 'Aplicación móvil orientada a organizar citas médicas mediante un calendario de turnos con profesionales de la salud.',
-      foodapp: 'Participación en proyectos móviles relacionados con el sector de comida. Los flujos y funcionalidades concretos se detallarán al revisar los proyectos originales.',
-      farmaplus: "FarmaPlus presenta una reconstrucción visual independiente de una plataforma integral de comercio farmacéutico multicomercio. Su objetivo es conectar una red de farmacias con consumidores y repartidores mediante un panel administrativo centralizado, una tienda web de comercio electrónico y dos aplicaciones móviles: una para clientes y otra para entregas. El sistema contempla tanto las compras digitales como las órdenes realizadas y despachadas directamente en los establecimientos.",
+      foodapp: "Experiencia en soluciones para pedidos de comida que integran un panel administrativo, una aplicación móvil para clientes y una aplicación de repartidores. La gestión de entregas forma parte del sistema y no constituye un proyecto independiente. Los detalles específicos de cada implementación se documentarán al revisar los proyectos correspondientes.",
+      farmaplus: "Plataforma integral para una red de farmacias, formada por cuatro componentes conectados: un panel administrativo centralizado, una tienda web de comercio electrónico, una aplicación móvil para clientes y una aplicación móvil independiente para repartidores. El sistema integra las compras digitales y presenciales, la preparación de pedidos, los pagos y el despacho a domicilio o retiro en farmacia. FarmaPlus es la identidad ficticia utilizada para presentar una reconstrucción visual independiente del proyecto.",
       aquamanager: 'Sistema de gestión para operaciones de distribución de agua, incluyendo clientes, pedidos, rutas y facturación.',
       creditflow: 'Sistema para organizar préstamos, calendarios de pagos y cobros.',
-      deliverygo: 'Plataforma enfocada en la gestión de pedidos, entregas y seguimiento de rutas.',
       serviceconnect: 'Plataforma para conectar solicitudes de servicios con profesionales.',
       icpstudio: 'Herramienta de presentación de escritorio para iglesias, diseñada para utilizar recursos multimedia sin internet.',
     },
@@ -133,12 +141,12 @@ export default {
         description: 'Calendario de citas y turnos con médicos.',
       },
       foodapp: {
-        title: 'Aplicaciones de comida',
-        description: 'Experiencia en aplicaciones móviles del sector gastronómico.',
+        title: 'Sistema de pedidos de comida',
+        description: "Panel administrativo, pedidos de clientes y aplicación de repartidores.",
       },
       farmaplus: {
         title: 'Sistema de farmacia',
-        description: "Red de farmacias, comercio electrónico, pedidos y aplicaciones móviles.",
+        description: "Red de farmacias: panel administrativo, tienda web, app de clientes y delivery.",
       },
       aquamanager: {
         title: 'Distribución de agua',
@@ -147,10 +155,6 @@ export default {
       creditflow: {
         title: 'Sistema de préstamos',
         description: 'Gestión de préstamos, cuotas y cobros.',
-      },
-      deliverygo: {
-        title: 'Aplicación de delivery',
-        description: 'Gestión de pedidos, seguimiento y rutas.',
       },
       serviceconnect: {
         title: 'Aplicación de servicios',

@@ -47,11 +47,20 @@
           <div class="description-column">
             <div class="description-scroll project-scroll" ref="descriptionScroll" tabindex="0" role="region" :aria-label="t('featured.descriptionTitle')">
             <h3 class="detail-heading">{{ t('featured.descriptionTitle') }}</h3>
-            <p class="detail-copy">{{ t('featured.items.' + project.id + '.description') }}</p>
+            <div v-if="details.components?.length" class="project-components q-mb-md">
+              <h4 class="feature-heading">{{ t('featured.componentsTitle') }}</h4>
+              <div class="project-components-grid">
+                <div v-for="component in details.components" :key="component.key" class="project-component">
+                  <q-icon :name="component.icon" size="21px" class="dialog-accent" />
+                  <span>{{ t('featured.componentLabels.' + component.key) }}</span>
+                </div>
+              </div>
+            </div>
+            <p v-else class="detail-copy">{{ t('featured.items.' + project.id + '.description') }}</p>
             <p class="detail-copy">{{ t('featured.projectDetails.' + project.id) }}</p>
             <div v-for="section in details.descriptionSections ?? []" :key="section" class="q-mt-md">
-              <h4 class="feature-heading">{{ t('featured.pharmacySections.' + section + '.title') }}</h4>
-              <p class="detail-copy">{{ t('featured.pharmacySections.' + section + '.body') }}</p>
+              <h4 class="feature-heading">{{ t('featured.systemSections.' + project.id + '.' + section + '.title') }}</h4>
+              <p class="detail-copy">{{ t('featured.systemSections.' + project.id + '.' + section + '.body') }}</p>
             </div>
             <h3 class="detail-heading q-mt-lg">{{ t('featured.technologiesTitle') }}</h3>
             <div v-if="details.technologies.length" class="project-technology-grid">
@@ -206,4 +215,7 @@ watch(open, (visible) => {
 @media (max-width: 340px) {
   .project-technology-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+.project-components-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+.project-component { display: flex; align-items: center; gap: 8px; padding: 9px; min-width: 0; border: 1px solid color-mix(in srgb, var(--project-accent) 23%, transparent); background: color-mix(in srgb, var(--project-accent) 8%, transparent); border-radius: 9px; font-size: .78rem; font-weight: 600; line-height: 1.3; }
+.project-component .q-icon { flex-shrink: 0; }
 </style>

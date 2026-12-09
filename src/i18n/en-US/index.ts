@@ -66,7 +66,10 @@ export default {
       dashboard: 'Dashboard',
       module: 'Module',
     },
-    pharmacySections: {
+    componentsTitle: "System components",
+    componentLabels: {"admin":"Administration panel","web":"Web storefront","customer":"Customer application","delivery":"Courier application"},
+    systemSections: {
+      farmaplus: {
       admin: {
         title: "Centralized administration panel",
         body: "Manage multiple pharmacies and review their operations from a single environment. The platform covers the global and pharmacy-specific product catalogs, product categories, inventory, incoming orders, collections, advertisements and promotions, as well as sales and operational reports.",
@@ -91,15 +94,20 @@ export default {
         title: "End-to-end operational workflow",
         body: "The process connects pharmacy and product selection with order creation, payment, receipt of the order in the administration panel, preparation and dispatch. Orders can be fulfilled through home delivery or pharmacy pickup. The visuals and sample data are illustrative and do not represent original enterprise assets or actual business metrics.",
       },
+      },
+      foodapp: {
+        admin: { title: "Administration panel", body: "Management area for food orders and coordination of operations and deliveries." },
+        customer: { title: "Customer mobile application", body: "Purchasing channel where customers place food orders and review their progress." },
+        delivery: { title: "Courier mobile application", body: "Operational channel for handling food order deliveries to customers." },
+      },
     },
     projectDetails: {
       beautybooking: 'A mobile platform for browsing services and service providers, and managing appointments at barbershops, hair salons, beauty centers and nail studios.',
       medicalcalendar: 'A mobile application for organizing medical appointments through a calendar of consultations with healthcare professionals.',
-      foodapp: 'Contribution to mobile projects in the food industry. Specific workflows and features will be documented after reviewing the original projects.',
-      farmaplus: "FarmaPlus is an independent visual reconstruction of an integrated multi-pharmacy commerce platform. Its purpose is to connect a pharmacy network with customers and couriers through a centralized administration panel, a web e-commerce storefront, and two mobile applications: one for customers and one for deliveries. The system covers both digital purchases and orders placed and fulfilled directly at pharmacy locations.",
+      foodapp: "Experience with food ordering solutions integrating an administration panel, a customer mobile application and a courier application. Delivery management is part of the system rather than a separate project. Implementation-specific details will be documented after reviewing the corresponding projects.",
+      farmaplus: "An integrated platform for a pharmacy network, consisting of four connected components: a centralized administration panel, a web e-commerce storefront, a customer mobile app and a separate courier mobile app. The system integrates online and in-store purchases, order preparation, payments, home delivery and pharmacy pickup. FarmaPlus is the fictional identity used for an independent visual reconstruction of the project.",
       aquamanager: 'A management system for water distribution operations, including customers, orders, routes and billing.',
       creditflow: 'A system for organizing loans, payment schedules and collections.',
-      deliverygo: 'A platform focused on managing orders, deliveries and route tracking.',
       serviceconnect: 'A platform for connecting service requests with professionals.',
       icpstudio: 'A desktop presentation tool for churches, designed for offline multimedia use.',
     },
@@ -133,12 +141,12 @@ export default {
         description: 'Scheduling medical appointments and consultations.',
       },
       foodapp: {
-        title: 'Food Applications',
-        description: 'Mobile application experience in the food industry.',
+        title: 'Food Ordering Systems',
+        description: "Administration panel, customer orders and courier application.",
       },
       farmaplus: {
         title: 'Pharmacy System',
-        description: "Pharmacy network, e-commerce, order management and mobile applications.",
+        description: "Pharmacy network: admin panel, web store, customer and courier apps.",
       },
       aquamanager: {
         title: 'Water Distribution',
@@ -147,10 +155,6 @@ export default {
       creditflow: {
         title: 'Loans System',
         description: 'Loan management, installments and collections.',
-      },
-      deliverygo: {
-        title: 'Delivery App',
-        description: 'Order management, delivery tracking and routes.',
       },
       serviceconnect: {
         title: 'Service App',
