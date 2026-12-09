@@ -1,5 +1,9 @@
 export default {
   header: {
+    menu: 'Menú',
+    openMenu: 'Abrir menú',
+    closeMenu: 'Cerrar menú',
+    preferences: 'Preferencias',
     role: 'Ingeniero de software',
     navigation: 'Navegación principal',
     language: 'Idioma',

@@ -1,39 +1,36 @@
 <template>
   <q-header class="portfolio-header">
-    <q-toolbar class="portfolio-toolbar">
-      <router-link to="/" class="portfolio-brand">
-        <img src="/portfolio-logo.svg" alt="" width="44" height="44" />
-        <div>
-          <div class="portfolio-brand__name">Osiris Soler</div>
-          <div class="portfolio-brand__role">{{ t('header.role') }}</div>
-        </div>
-      </router-link>
+    <q-toolbar class="portfolio-toolbar row items-center no-wrap">
+      <div class="col col-md-3 portfolio-brand-column">
+        <router-link to="/" class="portfolio-brand row items-center no-wrap">
+          <img src="/portfolio-logo.svg" alt="" width="44" height="44" />
+          <div class="portfolio-brand__copy">
+            <div class="portfolio-brand__name">Osiris Soler</div>
+            <div class="portfolio-brand__role">{{ t('header.role') }}</div>
+          </div>
+        </router-link>
+      </div>
 
-      <nav class="portfolio-nav" :aria-label="t('header.navigation')">
+      <nav
+        class="col-md-6 gt-sm row items-center justify-center no-wrap portfolio-nav"
+        :aria-label="t('header.navigation')"
+      >
         <q-btn flat no-caps to="/" exact class="portfolio-nav__home" :label="t('nav.home')" />
-        <q-btn v-for="item in pendingLinks" :key="item" flat no-caps disable :label="t(item)" />
+        <q-btn v-for="item in pendingLinks" :key="item" flat no-caps disable :label="t(item.key)" />
       </nav>
 
-      <div class="portfolio-actions">
-        <q-btn-toggle
-          v-model="locale"
-          unelevated
-          no-caps
-          color="transparent"
-          :text-color="$q.dark.isActive ? 'white' : 'dark'"
-          toggle-color="primary"
-          toggle-text-color="white"
-          :aria-label="t('header.language')"
-          :options="languageOptions"
-          class="portfolio-language"
-        />
+      <div class="col-auto col-md-3 row items-center justify-end no-wrap portfolio-actions">
+        <PortfolioPreferences compact />
         <q-btn
           flat
           round
           dense
-          :icon="$q.dark.isActive ? 'light_mode' : 'dark_mode'"
-          :aria-label="t($q.dark.isActive ? 'header.lightMode' : 'header.darkMode')"
-          @click="$q.dark.toggle()"
+          class="lt-md portfolio-menu-button"
+          :icon="menuOpen ? 'close' : 'menu'"
+          :aria-label="t(menuOpen ? 'header.closeMenu' : 'header.openMenu')"
+          :aria-expanded="menuOpen"
+          aria-controls="portfolio-mobile-navigation"
+          @click="emit('toggle-menu')"
         />
       </div>
     </q-toolbar>
@@ -41,17 +38,13 @@
 </template>
 
 <script setup lang="ts">
-import { useQuasar } from 'quasar';
 import { useI18n } from 'vue-i18n';
+import PortfolioPreferences from '@/components/PortfolioPreferences.vue';
+import { pendingLinks } from '@/constants/navigation';
 
-const $q = useQuasar();
-const { t, locale } = useI18n({ useScope: 'global' });
-
-const pendingLinks = ['nav.projects', 'nav.skills', 'nav.about', 'nav.contact'];
-const languageOptions = [
-  { label: 'EN', value: 'en-US' },
-  { label: 'ES', value: 'es' },
-];
+defineProps<{ menuOpen: boolean }>();
+const emit = defineEmits<{ 'toggle-menu': [] }>();
+const { t } = useI18n({ useScope: 'global' });
 </script>
 
 <style scoped lang="scss">
@@ -66,15 +59,22 @@ const languageOptions = [
   min-height: 76px;
   margin: 0 auto;
   padding: 0 32px;
-  gap: 24px;
+}
+
+.portfolio-brand-column,
+.portfolio-brand__copy {
+  min-width: 0;
 }
 
 .portfolio-brand {
-  display: flex;
-  align-items: center;
+  width: fit-content;
+  max-width: 100%;
   gap: 12px;
   color: inherit;
   text-decoration: none;
+}
+
+.portfolio-brand img {
   flex-shrink: 0;
 }
 
@@ -89,11 +89,15 @@ const languageOptions = [
   font-size: 12px;
 }
 
+.portfolio-brand__name,
+.portfolio-brand__role {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .portfolio-nav {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  margin-left: auto;
+  gap: 2px;
 }
 
 .portfolio-nav__home {
@@ -103,50 +107,42 @@ const languageOptions = [
 }
 
 .portfolio-actions {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-left: auto;
+  gap: 10px;
 }
 
-.portfolio-language {
-  border: 1px solid var(--portfolio-border);
-  border-radius: 10px;
-  overflow: hidden;
+.portfolio-menu-button {
+  min-width: 44px;
+  min-height: 44px;
 }
 
-@media (max-width: 850px) {
-  .portfolio-nav {
-    display: none;
-  }
-
+@media (max-width: $breakpoint-sm-max) {
   .portfolio-toolbar {
-    padding: 0 16px;
-    gap: 12px;
+    min-height: 68px;
+    padding: 0 20px;
   }
 }
 
-@media (max-width: 380px) {
+@media (max-width: $breakpoint-xs-max) {
   .portfolio-toolbar {
-    padding: 0 10px;
-    gap: 8px;
+    min-height: 64px;
+    padding: 0 12px;
   }
 
   .portfolio-brand {
-    gap: 6px;
+    gap: 8px;
   }
 
   .portfolio-brand img {
-    width: 34px;
-    height: 34px;
+    width: 36px;
+    height: 36px;
   }
 
   .portfolio-brand__name {
-    font-size: 15px;
+    font-size: 16px;
   }
 
   .portfolio-brand__role {
-    font-size: 10px;
+    font-size: 11px;
   }
 
   .portfolio-actions {
