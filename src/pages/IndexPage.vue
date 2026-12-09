@@ -1,7 +1,7 @@
 <template>
   <q-page class="portfolio-home">
+    <HomeSection />
     <div class="portfolio-container">
-      <HomeSection />
       <PortfolioSection section-id="projects" :title="t('nav.projects')" />
       <PortfolioSection section-id="skills" :title="t('nav.skills')" />
       <PortfolioSection section-id="about" :title="t('nav.about')" />

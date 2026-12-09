@@ -1,6 +1,6 @@
 <template>
   <section id="home" aria-labelledby="home-title" class="portfolio-hero">
-    <div class="row items-center portfolio-hero__row">
+    <div class="row items-center portfolio-hero__row portfolio-container">
       <div class="col-12 col-md-5 portfolio-hero__copy">
         <p class="portfolio-hero__greeting row items-center no-wrap">
           {{ t('hero.greeting') }}
@@ -43,7 +43,7 @@
             v-if="!imageUnavailable"
             :key="imageSrc"
             :src="imageSrc"
-            :alt="t('hero.imageAlt')"
+            alt=""
             class="portfolio-hero__image"
             @error="imageUnavailable = true"
           />
@@ -69,11 +69,13 @@ const imageUnavailable = ref(false);
 <style scoped lang="scss">
 .portfolio-hero {
   position: relative;
+  isolation: isolate;
+  overflow: hidden;
   padding-block: clamp(18px, 2.2vw, 36px);
 }
 
 .portfolio-hero__row {
-  min-height: clamp(280px, 24vw, 380px);
+  min-height: clamp(320px, 28vw, 460px);
 }
 
 .portfolio-hero__copy {
@@ -160,14 +162,17 @@ const imageUnavailable = ref(false);
 }
 
 .portfolio-hero__media {
-  min-width: 0;
-  align-self: stretch;
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 74%;
+  z-index: -1;
+  pointer-events: none;
 }
 
 .portfolio-hero__visual {
   position: relative;
   height: 100%;
-  min-height: 280px;
+  width: 100%;
 }
 
 .portfolio-hero__image {
@@ -176,8 +181,11 @@ const imageUnavailable = ref(false);
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 35%;
-  mask-image: linear-gradient(to right, transparent, #000 18%, #000 94%, transparent);
+  object-position: center 32%;
+  mask-image:
+    linear-gradient(to right, transparent 0%, rgb(0 0 0 / 8%) 12%, #000 48%, #000 97%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 7%, #000 88%, transparent 100%);
+  mask-composite: intersect;
 }
 
 .portfolio-hero__placeholder {
@@ -197,13 +205,24 @@ const imageUnavailable = ref(false);
     padding-bottom: 20px;
   }
 
+  .portfolio-hero__media {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    z-index: 0;
+  }
+
   .portfolio-hero__visual {
-    min-height: 0;
+    height: auto;
     aspect-ratio: 16 / 9;
   }
 
   .portfolio-hero__image {
-    mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 94%, transparent);
+    object-position: center;
+    mask-image:
+      linear-gradient(to bottom, transparent, #000 15%, #000 86%, transparent),
+      linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+    mask-composite: intersect;
   }
 }
 
