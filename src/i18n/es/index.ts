@@ -20,9 +20,10 @@ export default {
   hero: {
     greeting: 'Hola, soy',
     description:
-      'Desarrollo soluciones de software modernas y centradas en el usuario para resolver necesidades empresariales reales, desde sistemas administrativos hasta plataformas web y aplicaciones full stack.',
+      'Desarrollo soluciones de software modernas, escalables y centradas en el usuario para resolver problemas reales, desde sistemas empresariales y plataformas web hasta aplicaciones full stack y paneles administrativos.',
     explore: 'Explorar proyectos',
     contact: 'Contáctame',
+    imageAlt: 'Osiris Soler en un espacio de trabajo de desarrollo de software',
     imagePlaceholder: 'Fotografía personal del espacio de trabajo — pendiente',
   },
   notFound: {

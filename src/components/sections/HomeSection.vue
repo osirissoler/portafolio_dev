@@ -1,45 +1,56 @@
 <template>
   <section id="home" aria-labelledby="home-title" class="portfolio-hero">
-    <div class="row items-center q-col-gutter-xl">
-      <div class="col-12 col-md-6">
-        <div class="portfolio-hero__intro">
-          <p class="portfolio-hero__greeting">{{ t('hero.greeting') }}</p>
-          <h1 id="home-title" class="portfolio-hero__name">
-            Osiris <span>Soler</span>
-          </h1>
-          <h2 class="portfolio-hero__role">{{ t('header.role') }}</h2>
-          <p class="portfolio-hero__description">{{ t('hero.description') }}</p>
+    <div class="row items-center portfolio-hero__row">
+      <div class="col-12 col-md-5 portfolio-hero__copy">
+        <p class="portfolio-hero__greeting row items-center no-wrap">
+          {{ t('hero.greeting') }}
+        </p>
+        <h1 id="home-title" class="portfolio-hero__name">Osiris <span>Soler</span></h1>
+        <h2 class="portfolio-hero__role row items-center">
+          {{ t('header.role') }}
+          <q-icon name="code" class="portfolio-hero__code" aria-hidden="true" />
+        </h2>
+        <p class="portfolio-hero__description">{{ t('hero.description') }}</p>
 
-          <div class="row items-center q-col-gutter-sm portfolio-hero__actions">
-            <div class="col-12 col-sm-auto">
-              <q-btn
-                unelevated
-                no-caps
-                icon="rocket_launch"
-                :label="t('hero.explore')"
-                :to="{ name: 'home', hash: '#projects' }"
-                class="portfolio-hero__primary full-width"
-              />
-            </div>
-            <div class="col-12 col-sm-auto">
-              <q-btn
-                outline
-                no-caps
-                icon="mail_outline"
-                :label="t('hero.contact')"
-                :to="{ name: 'home', hash: '#contact' }"
-                class="portfolio-hero__secondary full-width"
-              />
-            </div>
+        <div class="row items-center q-col-gutter-sm portfolio-hero__actions">
+          <div class="col-12 col-sm-auto">
+            <q-btn
+              unelevated
+              no-caps
+              icon="rocket_launch"
+              icon-right="arrow_forward"
+              :label="t('hero.explore')"
+              :to="{ name: 'home', hash: '#projects' }"
+              class="portfolio-hero__primary full-width"
+            />
+          </div>
+          <div class="col-12 col-sm-auto">
+            <q-btn
+              unelevated
+              no-caps
+              icon="mail_outline"
+              :label="t('hero.contact')"
+              :to="{ name: 'home', hash: '#contact' }"
+              class="portfolio-hero__secondary full-width"
+            />
           </div>
         </div>
       </div>
 
-      <div class="col-12 col-md-6">
-        <!-- Replace this placeholder with the approved personal setup photograph. -->
-        <div class="portfolio-hero__visual column flex-center text-center q-pa-lg">
-          <q-icon name="image" size="42px" />
-          <span class="q-mt-sm">{{ t('hero.imagePlaceholder') }}</span>
+      <div class="col-12 col-md-7 portfolio-hero__media">
+        <div class="portfolio-hero__visual">
+          <img
+            v-if="!imageUnavailable"
+            :key="imageSrc"
+            :src="imageSrc"
+            :alt="t('hero.imageAlt')"
+            class="portfolio-hero__image"
+            @error="imageUnavailable = true"
+          />
+          <div v-else class="portfolio-hero__placeholder column flex-center">
+            <q-icon name="image" size="34px" />
+            <span class="q-mt-sm">{{ t('hero.imagePlaceholder') }}</span>
+          </div>
         </div>
       </div>
     </div>
@@ -47,29 +58,50 @@
 </template>
 
 <script setup lang="ts">
+import { ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 
 const { t } = useI18n({ useScope: 'global' });
+const imageSrc = import.meta.env.BASE_URL + 'images/profile/hero-profile.png';
+const imageUnavailable = ref(false);
 </script>
 
 <style scoped lang="scss">
 .portfolio-hero {
-  padding-block: clamp(32px, 6vw, 88px);
+  position: relative;
+  padding-block: clamp(18px, 2.2vw, 36px);
+}
+
+.portfolio-hero__row {
+  min-height: clamp(280px, 24vw, 380px);
+}
+
+.portfolio-hero__copy {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
 }
 
 .portfolio-hero__greeting {
-  margin: 0 0 12px;
-  font-size: clamp(1rem, 1.8vw, 1.3rem);
-  color: var(--portfolio-muted);
+  gap: 12px;
+  margin: 0 0 5px;
+  font-size: clamp(0.95rem, 1.15vw, 1.15rem);
+  font-weight: 500;
+}
+
+.portfolio-hero__greeting::before {
+  width: 27px;
+  height: 2px;
+  content: '';
+  background: var(--portfolio-active);
 }
 
 .portfolio-hero__name {
   margin: 0;
-  font-size: clamp(2.8rem, 5.4vw, 5.5rem);
-  font-weight: 800;
-  line-height: 1.08;
-  letter-spacing: -0.045em;
-  overflow-wrap: anywhere;
+  font-size: clamp(2.6rem, 4.1vw, 4.6rem);
+  font-weight: 900;
+  line-height: 1.06;
+  letter-spacing: -0.035em;
 }
 
 .portfolio-hero__name span {
@@ -80,62 +112,112 @@ const { t } = useI18n({ useScope: 'global' });
 }
 
 .portfolio-hero__role {
-  margin: 14px 0 20px;
-  font-size: clamp(1.5rem, 3.3vw, 3rem);
-  font-weight: 700;
-  line-height: 1.15;
+  gap: 12px;
+  margin: 4px 0 12px;
+  font-size: clamp(1.45rem, 2.3vw, 2.6rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+}
+
+.portfolio-hero__code {
+  color: var(--portfolio-active);
+  font-size: 0.95em;
 }
 
 .portfolio-hero__description {
-  max-width: 560px;
-  margin-bottom: 28px;
-  color: var(--portfolio-muted);
-  font-size: clamp(1rem, 1.4vw, 1.15rem);
-  line-height: 1.75;
+  max-width: 490px;
+  margin: 0 0 20px;
+  padding-left: 14px;
+  border-left: 2px solid var(--portfolio-active);
+  color: var(--portfolio-text);
+  font-size: clamp(0.93rem, 1.12vw, 1.08rem);
+  line-height: 1.45;
 }
 
 .portfolio-hero__primary,
 .portfolio-hero__secondary {
-  min-height: 48px;
-  border-radius: 12px;
+  min-height: 44px;
   padding-inline: 20px;
-  font-weight: 600;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0;
 }
 
 .portfolio-hero__primary {
-  background: linear-gradient(105deg, #7c3aed, #2563eb);
+  background: linear-gradient(105deg, #a64dff, #7838ed 50%, #1489e8);
   color: #fff;
+  border: 1px solid rgb(216 180 254 / 65%);
+  box-shadow: inset 0 1px 4px rgb(255 255 255 / 42%), 0 5px 20px rgb(124 58 237 / 24%);
 }
 
 .portfolio-hero__secondary {
-  color: var(--portfolio-active);
+  color: var(--portfolio-text);
   background: var(--portfolio-glass);
+  border: 1px solid var(--portfolio-active);
+  box-shadow: inset 0 0 14px rgb(148 163 184 / 14%);
+}
+
+.portfolio-hero__media {
+  min-width: 0;
+  align-self: stretch;
 }
 
 .portfolio-hero__visual {
-  aspect-ratio: 4 / 3;
-  border: 1px dashed var(--portfolio-section-line);
-  border-radius: 24px;
-  background: var(--portfolio-glass);
+  position: relative;
+  height: 100%;
+  min-height: 280px;
+}
+
+.portfolio-hero__image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 35%;
+  mask-image: linear-gradient(to right, transparent, #000 18%, #000 94%, transparent);
+}
+
+.portfolio-hero__placeholder {
+  position: absolute;
+  inset: 0;
   color: var(--portfolio-muted);
+  text-align: center;
+  padding: 24px;
 }
 
 @media (max-width: $breakpoint-sm-max) {
+  .portfolio-hero__row {
+    min-height: 0;
+  }
+
+  .portfolio-hero__copy {
+    padding-bottom: 20px;
+  }
+
   .portfolio-hero__visual {
-    max-width: 720px;
-    margin-inline: auto;
+    min-height: 0;
+    aspect-ratio: 16 / 9;
+  }
+
+  .portfolio-hero__image {
+    mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 94%, transparent);
   }
 }
 
 @media (max-width: $breakpoint-xs-max) {
-  .portfolio-hero :deep(.q-col-gutter-xl) {
-    margin-left: -16px;
-    margin-top: -24px;
+  .portfolio-hero__name {
+    font-size: clamp(2.2rem, 9vw, 3.5rem);
   }
 
-  .portfolio-hero :deep(.q-col-gutter-xl > *) {
-    padding-left: 16px;
-    padding-top: 24px;
+  .portfolio-hero__role {
+    font-size: clamp(1.35rem, 5.5vw, 2rem);
+  }
+
+  .portfolio-hero__description {
+    margin-bottom: 18px;
   }
 }
 </style>

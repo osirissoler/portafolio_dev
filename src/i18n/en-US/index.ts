@@ -20,9 +20,10 @@ export default {
   hero: {
     greeting: "Hello, I'm",
     description:
-      'I build modern, user-centered software solutions for real-world business needs, from enterprise systems to web platforms and full-stack applications.',
+      'I build modern, scalable and user-centered software solutions that solve real-world problems, from business systems and web platforms to full-stack applications and dashboards.',
     explore: 'Explore Projects',
     contact: 'Contact Me',
+    imageAlt: 'Osiris Soler in a software development workspace',
     imagePlaceholder: 'Personal workspace photograph — pending',
   },
   notFound: {
