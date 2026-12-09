@@ -1,7 +1,20 @@
-// This is just an example,
-// so you can safely delete all default props below
-
 export default {
-  failed: 'Action failed',
-  success: 'Action was successful',
+  header: {
+    role: 'Software Engineer',
+    navigation: 'Main navigation',
+    language: 'Language',
+    lightMode: 'Switch to light mode',
+    darkMode: 'Switch to dark mode',
+  },
+  nav: {
+    home: 'Home',
+    projects: 'Projects',
+    skills: 'Skills',
+    about: 'About',
+    contact: 'Contact',
+  },
+  notFound: {
+    message: 'Page not found.',
+    home: 'Back to home',
+  },
 };

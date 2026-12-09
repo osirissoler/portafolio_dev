@@ -1,1 +1,27 @@
-// app global css
+:root {
+  --portfolio-bg: #f5f5fc;
+  --portfolio-header: #ffffff;
+  --portfolio-text: #171d38;
+  --portfolio-muted: #59637b;
+  --portfolio-border: #dfe2ef;
+  --portfolio-active: #6d28d9;
+  --portfolio-active-bg: #eee7ff;
+  color-scheme: light;
+}
+
+body.body--dark {
+  --portfolio-bg: #0b1026;
+  --portfolio-header: #0b1026;
+  --portfolio-text: #f4f5ff;
+  --portfolio-muted: #a8afc9;
+  --portfolio-border: #282e4a;
+  --portfolio-active: #d8b4fe;
+  --portfolio-active-bg: #28204b;
+  color-scheme: dark;
+}
+
+body,
+.portfolio-layout {
+  background: var(--portfolio-bg);
+  color: var(--portfolio-text);
+}

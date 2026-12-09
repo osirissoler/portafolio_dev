@@ -1,38 +1,20 @@
-# portafolio (portafolio-dev)
+# Osiris Soler — Portfolio
 
-## Install the dependencies
+Frontend-only professional portfolio built with Quasar, Vue 3 and TypeScript.
 
-```bash
-pnpm install
-# or: yarn/npm/bun install
+## Development
+
+```sh
+npm ci
+npm run dev
 ```
 
-### Start the app in development mode (HMR, error reporting, etc.)
+## Checks and build
 
-```bash
-quasar dev
+```sh
+npm run typecheck
+npm run lint:check
+npm run build
 ```
 
-### Format & Lint the files
-
-```bash
-pnpm run lint
-# or: yarn/npm/bun run lint
-```
-
-...or just check formatting & linting:
-
-```bash
-pnpm run lint:check
-# or: yarn/npm/bun run lint:check
-```
-
-### Build the app for production
-
-```bash
-quasar build
-```
-
-### Customize the configuration
-
-See [Configuring quasar.config.js](https://v2.quasar.dev/quasar-cli-vite/quasar-config-file).
+The initial home is intentionally empty while the layout is developed section by section. Dark mode is the default; theme and language preferences are saved locally. The header logo is provisional.
