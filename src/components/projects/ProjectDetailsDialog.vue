@@ -1,5 +1,5 @@
 <template>
-  <q-dialog v-model="open" :maximized="$q.screen.lt.sm" transition-show="scale" transition-hide="fade">
+  <q-dialog v-model="open" transition-show="scale" transition-hide="fade">
     <q-card class="project-dialog" :style="{ '--project-accent': project.color }">
       <q-card-section class="row items-center no-wrap dialog-header">
         <img v-if="details.cover" :src="projectImageUrl(project.id, details.cover)" class="dialog-logo" alt="" />
@@ -11,13 +11,13 @@
         <q-btn flat round icon="close" :aria-label="t('featured.closeDetails')" v-close-popup />
       </q-card-section>
       <q-card-section class="dialog-body">
-        <div class="row q-col-gutter-lg">
-          <div class="col-12 col-md-7">
+        <div class="project-content-grid">
+          <div class="gallery-column">
             <div class="gallery-frame" @keydown.left.prevent="move(-1)" @keydown.right.prevent="move(1)">
               <q-carousel
                 v-model="active"
                 animated swipeable arrows infinite
-                :height="isMobileProject(project.id) ? 'clamp(320px, 48vh, 540px)' : 'clamp(210px, 36vw, 420px)'"
+                :height="isMobileProject(project.id) ? 'clamp(220px, 45dvh, 420px)' : 'clamp(180px, 42dvh, 370px)'"
                 class="project-carousel" :class="{ 'mobile-carousel': isMobileProject(project.id) }"
                 :prev-icon="'chevron_left'"
                 :next-icon="'chevron_right'"
@@ -36,7 +36,7 @@
               <span class="text-caption">{{ currentIndex + 1 }} / {{ details.images.length }}</span>
               <q-btn flat no-caps dense icon="fullscreen" :label="t('featured.enlarge')" :disable="!!failed[active]" @click="zoom = true" />
             </div>
-            <div class="thumbnail-track row no-wrap q-mt-sm">
+            <div ref="thumbnailTrack" class="thumbnail-track project-scroll row no-wrap q-mt-sm">
               <button v-for="image in details.images" :key="image.file" type="button" class="thumbnail" :class="{ 'thumbnail--active': active === image.file }" :aria-label="imageLabel(image)" :aria-pressed="active === image.file" @click="active = image.file">
                 <img v-if="!failed[image.file]" loading="lazy" decoding="async" :src="projectImageUrl(project.id, image.file)" alt="" @error="failed[image.file] = true" />
                 <q-icon v-else name="image" size="25px" />
@@ -44,7 +44,8 @@
               </button>
             </div>
           </div>
-          <div class="col-12 col-md-5">
+          <div class="description-column">
+            <div class="description-scroll project-scroll" ref="descriptionScroll" tabindex="0" role="region" :aria-label="t('featured.descriptionTitle')">
             <h3 class="detail-heading">{{ t('featured.descriptionTitle') }}</h3>
             <p class="detail-copy">{{ t('featured.items.' + project.id + '.description') }}</p>
             <p class="detail-copy">{{ t('featured.projectDetails.' + project.id) }}</p>
@@ -62,6 +63,7 @@
             </div>
             <p v-else class="detail-copy">{{ t('featured.technologiesPending') }}</p>
             <div class="project-disclaimer q-mt-lg">{{ t('featured.galleryNotice') }}</div>
+            </div>
           </div>
         </div>
       </q-card-section>
@@ -81,21 +83,31 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue';
-import { useQuasar } from 'quasar';
+import { computed, nextTick, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import TechnologyLogo from '@/components/TechnologyLogo.vue';
 import { isMobileProject, projectDetails, projectImageUrl, type FeaturedProject } from '@/constants/featured-projects';
 
 const props = defineProps<{ project: FeaturedProject }>();
 const open = defineModel<boolean>({ required: true });
-const $q = useQuasar();
 const { t } = useI18n({ useScope: 'global' });
 const details = computed(() => projectDetails[props.project.id]);
 const title = computed(() => t('featured.items.' + props.project.id + '.title'));
 const active = ref(details.value.images[0]?.file ?? 'cover.png');
 const failed = ref<Record<string, boolean>>({});
 const zoom = ref(false);
+const thumbnailTrack = ref<HTMLElement | null>(null);
+const descriptionScroll = ref<HTMLElement | null>(null);
+watch(active, async () => {
+  await nextTick();
+  const track = thumbnailTrack.value;
+  const selected = track?.querySelector<HTMLElement>('.thumbnail--active');
+  if (!track || !selected) return;
+  const outer = track.getBoundingClientRect();
+  const inner = selected.getBoundingClientRect();
+  if (inner.left < outer.left) track.scrollLeft += inner.left - outer.left - 8;
+  else if (inner.right > outer.right) track.scrollLeft += inner.right - outer.right + 8;
+});
 const currentIndex = computed(() => details.value.images.findIndex((image) => image.file === active.value));
 function imageLabel(image: { file: string; key: string }) {
   const suffix = image.key === 'module' ? ' ' + image.file.match(/\d+/)?.[0] : '';
@@ -108,25 +120,64 @@ function move(direction: number) {
   if (image) active.value = image.file;
 }
 watch(open, (visible) => {
-  if (visible) { active.value = details.value.images[0]?.file ?? 'cover.png'; failed.value = {}; }
+  if (visible) {
+    active.value = details.value.images[0]?.file ?? 'cover.png';
+    failed.value = {};
+    void nextTick(() => {
+      if (descriptionScroll.value) descriptionScroll.value.scrollTop = 0;
+      if (thumbnailTrack.value) thumbnailTrack.value.scrollLeft = 0;
+    });
+  }
   else zoom.value = false;
 }, { immediate: true });
 </script>
 
 <style scoped lang="scss">
-.project-dialog { width: 1100px; max-width: 94vw; background: var(--portfolio-header); color: var(--portfolio-text); border-radius: 20px; }
-.dialog-header { padding: 20px 24px; background: color-mix(in srgb, var(--project-accent) 9%, var(--portfolio-header)); }
+.project-dialog {
+  width: 1040px;
+  max-width: min(88vw, 1040px);
+  max-height: min(84dvh, 720px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--portfolio-header);
+  color: var(--portfolio-text);
+  border: 1px solid var(--portfolio-section-line);
+  border-radius: 20px;
+  --modal-scroll-thumb: #8050cf;
+  --modal-scroll-end: #3974cb;
+  --modal-scroll-track: #e9e5f3;
+}
+:global(body.body--dark) .project-dialog {
+  --modal-scroll-thumb: #ac79ed;
+  --modal-scroll-end: #6098ed;
+  --modal-scroll-track: #202641;
+}
+.dialog-header { flex-shrink: 0; padding: 16px 22px; background: color-mix(in srgb, var(--project-accent) 9%, var(--portfolio-header)); }
 .dialog-title { font-size: clamp(1.25rem, 2.4vw, 1.8rem); line-height: 1.2; font-weight: 800; margin: 4px 0 0; }
 .dialog-logo { width: 58px; height: 58px; object-fit: contain; border-radius: 8px; }
 .feature-heading { font-size: .98rem; line-height: 1.4; margin: 0 0 6px; font-weight: 700; }
 .dialog-accent { color: var(--project-accent); }
-.dialog-body { padding: 24px; }
+.dialog-body { padding: 20px 22px; min-height: 0; overflow: hidden; }
+.project-content-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 22px; align-items: stretch; }
+.gallery-column { min-width: 0; }
+.description-column { min-width: 0; min-height: 0; position: relative; border-left: 1px solid var(--portfolio-section-line); }
+.description-scroll { position: absolute; inset: 0; overflow-y: auto; overflow-x: hidden; padding: 0 13px 0 18px; overscroll-behavior: contain; }
+.project-scroll, .dialog-body { scrollbar-width: thin; scrollbar-color: var(--modal-scroll-thumb) var(--modal-scroll-track); }
+.project-scroll::-webkit-scrollbar, .dialog-body::-webkit-scrollbar { width: 7px; height: 7px; }
+.project-scroll::-webkit-scrollbar-track, .dialog-body::-webkit-scrollbar-track { background: var(--modal-scroll-track); border-radius: 20px; }
+.project-scroll::-webkit-scrollbar-thumb, .dialog-body::-webkit-scrollbar-thumb { background: linear-gradient(180deg, var(--modal-scroll-thumb), var(--modal-scroll-end)); border-radius: 20px; }
+.thumbnail-track::-webkit-scrollbar-thumb { background: linear-gradient(90deg, var(--modal-scroll-thumb), var(--modal-scroll-end)); }
+.project-scroll:focus-visible { outline: 2px solid var(--portfolio-active); outline-offset: -2px; }
+@supports selector(::-webkit-scrollbar) {
+  .project-scroll, .dialog-body { scrollbar-width: auto; scrollbar-color: auto; }
+}
 .gallery-frame { overflow: hidden; border-radius: 14px; background: var(--portfolio-bg); }
-.project-carousel { aspect-ratio: 16 / 10; background: transparent; }
+.project-carousel { background: transparent; }
 .gallery-slide { display: flex; align-items: center; justify-content: center; }
 .gallery-slide img { width: 100%; height: 100%; object-fit: contain; }
 .gallery-empty { width: 100%; height: 100%; gap: 10px; background: color-mix(in srgb, var(--project-accent) 9%, var(--portfolio-bg)); color: var(--portfolio-text); }
-.thumbnail-track { gap: 8px; overflow-x: auto; padding-bottom: 8px; }
+.thumbnail-track { gap: 8px; overflow-x: auto; overflow-y: hidden; padding-bottom: 8px; overscroll-behavior-inline: contain; }
 .thumbnail { flex: 0 0 94px; padding: 4px; border: 2px solid transparent; border-radius: 9px; background: var(--portfolio-glass); color: var(--portfolio-text); cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 75px; }
 .thumbnail--active { border-color: var(--project-accent); }
 .thumbnail img { width: 82px; height: 48px; object-fit: contain; }
@@ -140,11 +191,15 @@ watch(open, (visible) => {
 .zoom-prev, .zoom-next { position: absolute; top: 50%; transform: translateY(-50%); }
 .zoom-prev { left: 12px; }
 .zoom-next { right: 12px; }
-@media (max-width: $breakpoint-xs-max) {
-  .project-dialog { max-width: 100vw; border-radius: 0; }
-  .dialog-body { padding: 16px; }
-  .project-carousel { aspect-ratio: auto; }
-  .dialog-header { padding: 16px; }
+@media (max-width: 900px), (max-height: 620px) {
+  .project-dialog { max-width: min(92vw, 760px); max-height: 88dvh; }
+  .dialog-body { overflow-y: auto; padding: 16px; overscroll-behavior: contain; }
+  .project-content-grid { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .description-column { border-left: 0; border-top: 1px solid var(--portfolio-section-line); padding-top: 16px; }
+  .description-scroll { position: static; overflow: visible; padding: 0; }
+  .dialog-header { padding: 14px 16px; }
 }
-.mobile-carousel { aspect-ratio: auto; }
+@media (min-width: 901px) and (min-height: 621px) {
+  .dialog-body { overflow-y: auto; }
+}
 </style>
