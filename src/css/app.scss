@@ -1,5 +1,6 @@
 :root {
   --portfolio-bg: #f5f5fc;
+  --portfolio-background-image: url('/images/backgrounds/background-light.png');
   --portfolio-header: #ffffff;
   --portfolio-text: #171d38;
   --portfolio-muted: #59637b;
@@ -11,6 +12,7 @@
 
 body.body--dark {
   --portfolio-bg: #0b1026;
+  --portfolio-background-image: url('/images/backgrounds/background-dark.png');
   --portfolio-header: #0b1026;
   --portfolio-text: #f4f5ff;
   --portfolio-muted: #a8afc9;
@@ -20,8 +22,25 @@ body.body--dark {
   color-scheme: dark;
 }
 
-body,
-.portfolio-layout {
-  background: var(--portfolio-bg);
+body {
+  background-color: var(--portfolio-bg);
   color: var(--portfolio-text);
+}
+
+.portfolio-layout {
+  isolation: isolate;
+  color: var(--portfolio-text);
+  background-color: var(--portfolio-bg);
+}
+
+.portfolio-layout::before {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  content: '';
+  pointer-events: none;
+  background-image: var(--portfolio-background-image);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
 }
