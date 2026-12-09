@@ -28,20 +28,16 @@ export default defineRouter((/* { store, ssrContext } */) => {
     scrollBehavior(to, _from, savedPosition) {
       if (savedPosition) return savedPosition;
 
-      if (to.hash === '#home') return { left: 0, top: 0 };
-
-      if (to.hash && typeof document !== 'undefined') {
+      const section = to.path.replace(/^\/+|\/+$/g, '');
+      if (['projects', 'skills', 'about', 'contact'].includes(section) && typeof document !== 'undefined') {
         const headerHeight =
           document.querySelector('.portfolio-header')?.getBoundingClientRect().height ?? 76;
         return {
-          el: to.hash,
+          el: '#' + section,
           top: headerHeight + 16,
-          behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches
-            ? 'auto'
-            : 'smooth',
+          behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
         };
       }
-
       return { left: 0, top: 0 };
     },
     routes,

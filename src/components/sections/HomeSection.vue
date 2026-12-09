@@ -20,7 +20,7 @@
               icon="rocket_launch"
               icon-right="arrow_forward"
               :label="t('hero.explore')"
-              :to="{ name: 'home', hash: '#projects' }"
+              :to="'/projects'"
               class="portfolio-hero__primary full-width"
             />
           </div>
@@ -30,7 +30,7 @@
               no-caps
               icon="mail_outline"
               :label="t('hero.contact')"
-              :to="{ name: 'home', hash: '#contact' }"
+              :to="'/contact'"
               class="portfolio-hero__secondary full-width"
             />
           </div>

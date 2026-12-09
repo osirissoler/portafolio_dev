@@ -58,7 +58,7 @@
     </q-dialog>
     <footer class="row items-center justify-between q-py-lg q-gutter-sm footer">
       <span>© {{ year }} Osiris Soler</span>
-      <q-btn flat no-caps icon="keyboard_arrow_up" :label="t('contact.top')" :to="{ name: 'home', hash: '#home' }" />
+      <q-btn flat no-caps icon="keyboard_arrow_up" :label="t('contact.top')" :to="'/'" />
     </footer>
   </section>
 </template>

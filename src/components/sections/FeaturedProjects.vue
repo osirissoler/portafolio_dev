@@ -37,19 +37,27 @@
       @scroll.passive="updateScroll"
     >
       <div v-for="project in featuredProjects" :key="project.id" class="featured-slide" data-reveal>
-        <FeaturedProjectCard :project="project" />
+        <FeaturedProjectCard :project="project" @open="openProject(project)" />
       </div>
     </div>
+    <ProjectDetailsDialog v-if="selectedProject" :key="selectedProject.id" v-model="dialogOpen" :project="selectedProject" />
   </section>
 </template>
 
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { featuredProjects } from '@/constants/featured-projects';
+import { featuredProjects, type FeaturedProject } from '@/constants/featured-projects';
+import ProjectDetailsDialog from '@/components/projects/ProjectDetailsDialog.vue';
 import FeaturedProjectCard from '@/components/projects/FeaturedProjectCard.vue';
 
 const { t } = useI18n({ useScope: 'global' });
+const selectedProject = ref<FeaturedProject | null>(null);
+const dialogOpen = ref(false);
+function openProject(project: FeaturedProject) {
+  selectedProject.value = project;
+  dialogOpen.value = true;
+}
 const track = ref<HTMLElement | null>(null);
 const canScrollBack = ref(false);
 const canScrollForward = ref(false);

@@ -1,5 +1,5 @@
 <template>
-  <q-card flat class="project-card column no-wrap" :style="{ '--project-accent': project.color }">
+  <q-card flat class="project-card column no-wrap cursor-pointer" role="button" tabindex="0" :aria-label="t('featured.details') + ': ' + t('featured.items.' + project.id + '.title')" @click="emit('open')" @keydown.enter.prevent="emit('open')" @keydown.space.prevent="emit('open')" :style="{ '--project-accent': project.color }">
     <q-card-section class="row items-center no-wrap project-card__heading">
       <div class="project-card__icon flex flex-center">
         <q-icon :name="project.icon" size="24px" />
@@ -33,7 +33,7 @@
 
     <q-space />
     <q-card-actions class="project-card__actions">
-      <q-btn flat no-caps disable icon="play_arrow" :label="t('featured.demoSoon')" />
+      <span class="row items-center q-gutter-xs q-pa-sm"><q-icon name="visibility" size="20px" /><span>{{ t('featured.details') }}</span><q-icon name="arrow_forward" /></span>
     </q-card-actions>
   </q-card>
 </template>
@@ -43,6 +43,7 @@ import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import type { FeaturedProject } from '@/constants/featured-projects';
 
+const emit = defineEmits<{ open: [] }>();
 const props = defineProps<{ project: FeaturedProject }>();
 const { t } = useI18n({ useScope: 'global' });
 const imageUnavailable = ref(false);

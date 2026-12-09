@@ -27,7 +27,7 @@
             v-for="item in navigationLinks"
             :key="item.id"
             clickable
-            :to="{ name: 'home', hash: '#' + item.id }"
+            :to="item.id === 'home' ? '/' : '/' + item.id"
             :active="activeSection === item.id"
             active-class="portfolio-drawer-link--active"
             :aria-current="activeSection === item.id ? 'location' : undefined"
@@ -63,7 +63,7 @@ const open = defineModel<boolean>({ required: true });
 const $q = useQuasar();
 const { t } = useI18n({ useScope: 'global' });
 const route = useRoute();
-const activeSection = computed(() => route.hash.slice(1) || 'home');
+const activeSection = computed(() => route.path.replace(/^\/+|\/+$/g, '') || 'home');
 </script>
 
 <style scoped lang="scss">

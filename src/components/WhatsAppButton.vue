@@ -5,7 +5,7 @@
     :href="whatsappUrl || undefined"
     :target="whatsappUrl ? '_blank' : undefined"
     :rel="whatsappUrl ? 'noopener noreferrer' : undefined"
-    :to="whatsappUrl ? undefined : { name: 'home', hash: '#contact' }"
+    :to="whatsappUrl ? undefined : '/contact'"
   >
     <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true" fill="currentColor">
       <path d="M16 3a12.8 12.8 0 0 0-11 19.3L3 29l6.9-1.8A12.9 12.9 0 1 0 16 3Zm0 23.5a10.7 10.7 0 0 1-5.4-1.5l-.4-.2-4.1 1.1 1.1-4-.3-.4A10.7 10.7 0 1 1 16 26.5Z"/>

@@ -2,7 +2,7 @@
   <q-header class="portfolio-header">
     <q-toolbar class="portfolio-toolbar row items-center no-wrap">
       <div class="col col-md-3 portfolio-brand-column">
-        <router-link :to="{ name: 'home', hash: '#home' }" class="portfolio-brand row items-center no-wrap">
+        <router-link :to="'/'" class="portfolio-brand row items-center no-wrap">
           <img src="/portfolio-logo.svg" alt="" width="44" height="44" />
           <div class="portfolio-brand__copy">
             <div class="portfolio-brand__name">Osiris Soler</div>
@@ -20,7 +20,7 @@
           :key="item.id"
           flat
           no-caps
-          :to="{ name: 'home', hash: '#' + item.id }"
+          :to="item.id === 'home' ? '/' : '/' + item.id"
           :class="{ 'portfolio-nav__active': activeSection === item.id }"
           :aria-current="activeSection === item.id ? 'location' : undefined"
           :label="t(item.key)"
@@ -56,7 +56,7 @@ defineProps<{ menuOpen: boolean }>();
 const emit = defineEmits<{ 'toggle-menu': [] }>();
 const { t } = useI18n({ useScope: 'global' });
 const route = useRoute();
-const activeSection = computed(() => route.hash.slice(1) || 'home');
+const activeSection = computed(() => route.path.replace(/^\/+|\/+$/g, '') || 'home');
 </script>
 
 <style scoped lang="scss">

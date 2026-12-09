@@ -18,7 +18,7 @@
             <q-chip icon="place" class="about-chip">{{ t('about.location') }}</q-chip>
             <q-chip icon="layers" class="about-chip">{{ t('about.projectCount') }}</q-chip>
           </div>
-          <q-btn no-caps unelevated color="primary" icon="mail_outline" :label="t('hero.contact')" :to="{ name: 'home', hash: '#contact' }" />
+          <q-btn no-caps unelevated color="primary" icon="mail_outline" :label="t('hero.contact')" :to="'/contact'" />
         </div>
       </div>
       <div class="col-12 col-md-5">

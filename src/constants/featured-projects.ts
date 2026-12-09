@@ -7,4 +7,31 @@ export const featuredProjects = [
   { id: 'icpstudio', icon: 'desktop_windows', color: '#f59e0b', category: 'desktop' },
 ] as const;
 
+export const projectGallery = [
+  { file: 'cover.png', key: 'cover' },
+  { file: 'login.png', key: 'login' },
+  { file: 'dashboard.png', key: 'dashboard' },
+  { file: 'module-01.png', key: 'module' },
+  { file: 'module-02.png', key: 'module' },
+] as const;
+
+export interface ProjectDetails {
+  technologies: readonly string[];
+  images: readonly { file: string; key: string }[];
+}
+
+// Only add technologies once the original stack or reconstruction stack is confirmed.
+export const projectDetails: Record<(typeof featuredProjects)[number]['id'], ProjectDetails> = {
+  farmaplus: { technologies: [], images: projectGallery },
+  aquamanager: { technologies: [], images: projectGallery },
+  creditflow: { technologies: [], images: projectGallery },
+  deliverygo: { technologies: [], images: projectGallery },
+  serviceconnect: { technologies: [], images: projectGallery },
+  icpstudio: { technologies: [], images: projectGallery },
+};
+
+export function projectImageUrl(id: string, file: string) {
+  return import.meta.env.BASE_URL + 'images/projects/' + id + '/' + file;
+}
+
 export type FeaturedProject = (typeof featuredProjects)[number];
