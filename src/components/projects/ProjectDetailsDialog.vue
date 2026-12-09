@@ -130,8 +130,8 @@ watch(open, (visible) => {
 
 <style scoped lang="scss">
 .project-dialog {
-  width: 1140px;
-  max-width: min(90vw, 1140px);
+  width: 1240px;
+  max-width: min(92vw, 1240px);
   max-height: min(84dvh, 720px);
   display: flex;
   flex-direction: column;
