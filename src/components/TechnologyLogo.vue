@@ -55,6 +55,7 @@ const source = computed(() => {
   const monochrome: Record<string, string> = { 'Next.js': 'nextdotjs', Express: 'express', GitHub: 'github', Expo: 'expo', Railway: 'railway', Prisma: 'prisma' };
   const slug = monochrome[props.name];
   if (slug) return 'https://cdn.simpleicons.org/' + slug + '/' + ($q.dark.isActive ? 'F1F5F9' : '172033');
+  if (props.name === 'MySQL') return 'https://cdn.simpleicons.org/mysql/' + ($q.dark.isActive ? '67B7DC' : '00758F');
   if (props.name === 'Stripe') return 'https://cdn.simpleicons.org/stripe/635BFF';
   if (props.name === 'PayPal') return 'https://cdn.simpleicons.org/paypal/0070BA';
   if (props.name === 'SQL') return '';
