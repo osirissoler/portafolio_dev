@@ -16,7 +16,14 @@
         :aria-label="t('header.navigation')"
       >
         <q-btn flat no-caps to="/" exact class="portfolio-nav__home" :label="t('nav.home')" />
-        <q-btn v-for="item in pendingLinks" :key="item" flat no-caps disable :label="t(item.key)" />
+        <q-btn
+          v-for="item in pendingLinks"
+          :key="item.key"
+          flat
+          no-caps
+          disable
+          :label="t(item.key)"
+        />
       </nav>
 
       <div class="col-auto col-md-3 row items-center justify-end no-wrap portfolio-actions">
