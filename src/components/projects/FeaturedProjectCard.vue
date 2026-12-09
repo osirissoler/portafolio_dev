@@ -27,7 +27,7 @@
     </div>
 
     <q-card-section class="row items-center q-gutter-xs project-card__tags">
-      <q-chip dense class="project-card__tag">{{ t('featured.demoTag') }}</q-chip>
+      <q-chip dense class="project-card__tag">{{ t(isMobileProject(project.id) ? 'featured.mobileTag' : 'featured.demoTag') }}</q-chip>
       <q-chip dense class="project-card__tag">{{ t('featured.categories.' + project.category) }}</q-chip>
     </q-card-section>
 
@@ -150,6 +150,5 @@ const imageSrc = computed(
   }
 }
 
-.mobile-preview { aspect-ratio: 4 / 5; }
 .mobile-preview img { object-fit: contain; }
 </style>

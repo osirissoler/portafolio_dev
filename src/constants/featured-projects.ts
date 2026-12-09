@@ -1,4 +1,4 @@
-export const featuredProjects = [
+const businessProjects = [
   { id: 'farmaplus', icon: 'local_pharmacy', color: '#14b8a6', category: 'pharmacy' },
   { id: 'aquamanager', icon: 'water_drop', color: '#38bdf8', category: 'water' },
   { id: 'creditflow', icon: 'payments', color: '#a78bfa', category: 'finance' },
@@ -7,11 +7,13 @@ export const featuredProjects = [
   { id: 'icpstudio', icon: 'desktop_windows', color: '#f59e0b', category: 'desktop' },
 ] as const;
 
-export const mobileProjects = [
+const mobileProjects = [
   { id: 'beautybooking', icon: 'content_cut', color: '#ec4899', category: 'beauty' },
   { id: 'medicalcalendar', icon: 'medical_services', color: '#14b8a6', category: 'healthcare' },
   { id: 'foodapp', icon: 'restaurant', color: '#f59e0b', category: 'food' },
 ] as const;
+
+export const featuredProjects = [...businessProjects, ...mobileProjects] as const;
 
 export const mobileGallery = [
   { file: 'cover.png', key: 'cover' },
@@ -50,5 +52,5 @@ export function projectImageUrl(id: string, file: string) {
   return import.meta.env.BASE_URL + 'images/projects/' + id + '/' + file;
 }
 
-export type FeaturedProject = (typeof featuredProjects)[number] | (typeof mobileProjects)[number];
+export type FeaturedProject = (typeof featuredProjects)[number];
 export function isMobileProject(id: string) { return mobileProjects.some((project) => project.id === id); }

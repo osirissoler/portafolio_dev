@@ -5,7 +5,6 @@
       <div class="portfolio-container">
         <div data-reveal><ExperienceHighlights /></div>
         <FeaturedProjects />
-        <FeaturedProjects mobile />
         <TechnologySection />
         <AboutSection />
         <ContactSection />
