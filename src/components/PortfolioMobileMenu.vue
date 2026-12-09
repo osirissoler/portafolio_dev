@@ -24,22 +24,15 @@
       <nav id="portfolio-mobile-navigation" :aria-label="t('header.navigation')">
         <q-list padding class="q-px-md">
           <q-item
+            v-for="item in navigationLinks"
+            :key="item.id"
             clickable
-            to="/"
-            exact
-            class="portfolio-drawer-link"
+            :to="{ name: 'home', hash: '#' + item.id }"
+            :active="activeSection === item.id"
             active-class="portfolio-drawer-link--active"
-            @click="open = false"
-          >
-            <q-item-section avatar><q-icon name="home" /></q-item-section>
-            <q-item-section>{{ t('nav.home') }}</q-item-section>
-          </q-item>
-
-          <q-item
-            v-for="item in pendingLinks"
-            :key="item.key"
-            disable
+            :aria-current="activeSection === item.id ? 'location' : undefined"
             class="portfolio-drawer-link"
+            @click="open = false"
           >
             <q-item-section avatar><q-icon :name="item.icon" /></q-item-section>
             <q-item-section>{{ t(item.key) }}</q-item-section>
@@ -59,14 +52,18 @@
 </template>
 
 <script setup lang="ts">
+import { computed } from 'vue';
+import { useRoute } from 'vue-router';
 import { useQuasar } from 'quasar';
 import { useI18n } from 'vue-i18n';
 import PortfolioPreferences from '@/components/PortfolioPreferences.vue';
-import { pendingLinks } from '@/constants/navigation';
+import { navigationLinks } from '@/constants/navigation';
 
 const open = defineModel<boolean>({ required: true });
 const $q = useQuasar();
 const { t } = useI18n({ useScope: 'global' });
+const route = useRoute();
+const activeSection = computed(() => route.hash.slice(1) || 'home');
 </script>
 
 <style scoped lang="scss">

@@ -2,7 +2,7 @@
   <q-header class="portfolio-header">
     <q-toolbar class="portfolio-toolbar row items-center no-wrap">
       <div class="col col-md-3 portfolio-brand-column">
-        <router-link to="/" class="portfolio-brand row items-center no-wrap">
+        <router-link :to="{ name: 'home', hash: '#home' }" class="portfolio-brand row items-center no-wrap">
           <img src="/portfolio-logo.svg" alt="" width="44" height="44" />
           <div class="portfolio-brand__copy">
             <div class="portfolio-brand__name">Osiris Soler</div>
@@ -15,13 +15,14 @@
         class="col-md-6 gt-sm row items-center justify-center no-wrap portfolio-nav"
         :aria-label="t('header.navigation')"
       >
-        <q-btn flat no-caps to="/" exact class="portfolio-nav__home" :label="t('nav.home')" />
         <q-btn
-          v-for="item in pendingLinks"
-          :key="item.key"
+          v-for="item in navigationLinks"
+          :key="item.id"
           flat
           no-caps
-          disable
+          :to="{ name: 'home', hash: '#' + item.id }"
+          :class="{ 'portfolio-nav__active': activeSection === item.id }"
+          :aria-current="activeSection === item.id ? 'location' : undefined"
           :label="t(item.key)"
         />
       </nav>
@@ -45,20 +46,23 @@
 </template>
 
 <script setup lang="ts">
+import { computed } from 'vue';
+import { useRoute } from 'vue-router';
 import { useI18n } from 'vue-i18n';
 import PortfolioPreferences from '@/components/PortfolioPreferences.vue';
-import { pendingLinks } from '@/constants/navigation';
+import { navigationLinks } from '@/constants/navigation';
 
 defineProps<{ menuOpen: boolean }>();
 const emit = defineEmits<{ 'toggle-menu': [] }>();
 const { t } = useI18n({ useScope: 'global' });
+const route = useRoute();
+const activeSection = computed(() => route.hash.slice(1) || 'home');
 </script>
 
 <style scoped lang="scss">
 .portfolio-header {
   background: var(--portfolio-header-glass);
   color: var(--portfolio-text);
-  border-bottom: 1px solid var(--portfolio-border);
 }
 
 .portfolio-toolbar {
@@ -107,7 +111,7 @@ const { t } = useI18n({ useScope: 'global' });
   gap: 2px;
 }
 
-.portfolio-nav__home {
+.portfolio-nav__active {
   color: var(--portfolio-active);
   background: var(--portfolio-active-bg);
   border-radius: 10px;

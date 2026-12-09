@@ -17,6 +17,14 @@ export default {
     about: 'Sobre mí',
     contact: 'Contacto',
   },
+  hero: {
+    greeting: 'Hola, soy',
+    description:
+      'Desarrollo soluciones de software modernas y centradas en el usuario para resolver necesidades empresariales reales, desde sistemas administrativos hasta plataformas web y aplicaciones full stack.',
+    explore: 'Explorar proyectos',
+    contact: 'Contáctame',
+    imagePlaceholder: 'Fotografía personal del espacio de trabajo — pendiente',
+  },
   notFound: {
     message: 'Página no encontrada.',
     home: 'Volver al inicio',

@@ -17,6 +17,14 @@ export default {
     about: 'About',
     contact: 'Contact',
   },
+  hero: {
+    greeting: "Hello, I'm",
+    description:
+      'I build modern, user-centered software solutions for real-world business needs, from enterprise systems to web platforms and full-stack applications.',
+    explore: 'Explore Projects',
+    contact: 'Contact Me',
+    imagePlaceholder: 'Personal workspace photograph — pending',
+  },
   notFound: {
     message: 'Page not found.',
     home: 'Back to home',
