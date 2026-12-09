@@ -2,6 +2,7 @@
   --portfolio-bg: #f5f5fc;
   --portfolio-background-image: url('/images/backgrounds/background-light.png');
   --portfolio-header: #ffffff;
+  --portfolio-header-glass: rgb(255 255 255 / 18%);
   --portfolio-text: #171d38;
   --portfolio-muted: #59637b;
   --portfolio-border: #dfe2ef;
@@ -14,6 +15,7 @@ body.body--dark {
   --portfolio-bg: #0b1026;
   --portfolio-background-image: url('/images/backgrounds/background-dark.png');
   --portfolio-header: #0b1026;
+  --portfolio-header-glass: rgb(11 16 38 / 18%);
   --portfolio-text: #f4f5ff;
   --portfolio-muted: #a8afc9;
   --portfolio-border: #282e4a;

@@ -56,7 +56,7 @@ const { t } = useI18n({ useScope: 'global' });
 
 <style scoped lang="scss">
 .portfolio-header {
-  background: var(--portfolio-header);
+  background: var(--portfolio-header-glass);
   color: var(--portfolio-text);
   border-bottom: 1px solid var(--portfolio-border);
 }
