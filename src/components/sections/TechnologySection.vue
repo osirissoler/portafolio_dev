@@ -31,7 +31,7 @@ const groups = [
   { key: 'mobile', icon: 'devices', color: '#f472b6', items: ['React Native', 'Expo', 'PWA', 'Electron'] },
   { key: 'infra', icon: 'cloud_queue', color: '#60a5fa', items: ['Git', 'GitHub', 'Docker', 'Linux', 'Railway', 'DigitalOcean', 'XAMPP', 'Netlify'] },
   { key: 'integrations', icon: 'payments', color: '#34d399', items: ['Stripe', 'PayPal'] },
-  { key: 'management', icon: 'view_kanban', color: '#0ea5e9', items: ['Trello'] },
+  { key: 'management', icon: 'view_kanban', color: '#0ea5e9', items: ['Jira', 'Trello'] },
   { key: 'learning', icon: 'school', color: '#fbbf24', items: ['Python', 'AWS', 'FastAPI', 'Django', 'CI/CD', 'n8n'] },
 ];
 </script>
