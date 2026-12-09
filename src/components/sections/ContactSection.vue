@@ -4,10 +4,25 @@
       <div class="col-12 col-md-7" data-reveal>
         <h2 id="contact-title" class="section-heading"><q-icon name="alternate_email" /> {{ t('contact.heading') }}</h2>
         <p class="section-subtitle">{{ t('contact.description') }}</p>
-        <div class="row q-gutter-sm">
-          <q-btn no-caps unelevated color="primary" icon="code" label="GitHub" href="https://github.com/osirissoler" target="_blank" rel="noopener noreferrer" />
-          <q-btn no-caps flat disable icon="mail_outline" :label="t('contact.email')" />
-          <q-btn no-caps flat disable icon="description" :label="t('contact.cv')" />
+        <div class="row q-col-gutter-sm">
+          <div class="col-12 col-sm-4">
+            <a class="contact-link column items-center justify-center" href="https://github.com/osirissoler" target="_blank" rel="noopener noreferrer">
+              <PortfolioVisualIcon name="github" /><strong>GitHub</strong>
+              <span class="contact-link__hint">@osirissoler</span>
+            </a>
+          </div>
+          <div class="col-12 col-sm-4">
+            <div class="contact-link column items-center justify-center" aria-disabled="true">
+              <PortfolioVisualIcon name="email" /><strong>{{ t('contact.email') }}</strong>
+              <span class="contact-link__hint">{{ t('contact.soon') }}</span>
+            </div>
+          </div>
+          <div class="col-12 col-sm-4">
+            <div class="contact-link column items-center justify-center" aria-disabled="true">
+              <PortfolioVisualIcon name="cv" /><strong>{{ t('contact.cv') }}</strong>
+              <span class="contact-link__hint">{{ t('contact.soon') }}</span>
+            </div>
+          </div>
         </div>
         <p class="section-subtitle q-mt-md">{{ t('contact.pending') }}</p>
       </div>
@@ -28,6 +43,7 @@
 
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n';
+import PortfolioVisualIcon from '@/components/PortfolioVisualIcon.vue';
 const { t } = useI18n({ useScope: 'global' });
 const year = new Date().getFullYear();
 </script>
@@ -41,4 +57,9 @@ const year = new Date().getFullYear();
 @keyframes orbit { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .orbit-ring { animation: none; } }
 .footer { color: var(--portfolio-muted); font-size: 0.85rem; }
+
+.contact-link { min-height: 132px; height: 100%; gap: 8px; padding: 14px 8px; text-align: center; border-radius: 14px; color: var(--portfolio-text); background: var(--portfolio-glass); text-decoration: none; transition: transform 120ms ease-out; }
+.contact-link__hint { font-size: .75rem; color: var(--portfolio-muted); }
+@media (hover: hover) and (pointer: fine) { a.contact-link:hover { transform: translateY(-4px) scale(1.03); } }
+@media (prefers-reduced-motion: reduce) { .contact-link { transition: none; } a.contact-link:hover { transform: none; } }
 </style>

@@ -4,11 +4,16 @@
     <div class="row q-col-gutter-lg items-stretch">
       <div class="col-12 col-md-7">
         <div class="portfolio-panel about-panel full-height" data-reveal>
+          <div class="letter-kicker">{{ t('about.letterLabel') }}</div>
           <h3>{{ t('about.heading') }}</h3>
+          <p class="letter-salutation">{{ t('about.salutation') }}</p>
           <p>{{ t('about.bio') }}</p>
           <p>{{ t('about.experience') }}</p>
+          <p>{{ t('about.lifecycle') }}</p>
           <p>{{ t('about.approach') }}</p>
           <p>{{ t('about.development') }}</p>
+          <p>{{ t('about.closing') }}</p>
+          <div class="letter-signature q-mb-lg">Osiris Soler<span>{{ t('header.role') }}</span></div>
           <div class="row items-center q-gutter-sm q-mb-lg">
             <q-chip icon="place" class="about-chip">{{ t('about.location') }}</q-chip>
             <q-chip icon="layers" class="about-chip">{{ t('about.projectCount') }}</q-chip>
@@ -25,12 +30,24 @@
         </div>
       </div>
     </div>
+    <div class="portfolio-panel lifecycle-panel q-mt-md" data-reveal>
+      <h3>{{ t('about.lifecycleTitle') }}</h3>
+      <div class="row q-col-gutter-sm">
+        <div v-for="(step, index) in stages" :key="step.key" class="col-6 col-sm-4 col-md-2">
+          <div class="lifecycle-stage column items-center text-center">
+            <span class="stage-number">{{ String(index + 1).padStart(2, '0') }}</span>
+            <q-icon :name="step.icon" size="28px" />
+            <strong>{{ t('about.stages.' + step.key) }}</strong>
+          </div>
+        </div>
+      </div>
+    </div>
     <div class="portfolio-panel domains-panel q-mt-md" data-reveal>
       <h3>{{ t('about.domainsTitle') }}</h3>
       <div class="row q-col-gutter-sm">
         <div v-for="domain in domains" :key="domain.key" class="col-6 col-sm-4 col-md">
           <div class="domain-tile column items-center text-center">
-            <q-icon :name="domain.icon" size="30px" />
+            <PortfolioVisualIcon :name="domain.key" />
             <span>{{ t('about.domains.' + domain.key) }}</span>
           </div>
         </div>
@@ -42,13 +59,19 @@
 
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n';
+import PortfolioVisualIcon from '@/components/PortfolioVisualIcon.vue';
 const { t } = useI18n({ useScope: 'global' });
 const domains = [
-  { key: 'pharmacy', icon: 'local_pharmacy' },
-  { key: 'finance', icon: 'payments' },
-  { key: 'water', icon: 'water_drop' },
-  { key: 'delivery', icon: 'local_shipping' },
-  { key: 'services', icon: 'handyman' },
+  { key: 'pharmacy' }, { key: 'finance' }, { key: 'water' },
+  { key: 'delivery' }, { key: 'services' },
+];
+const stages = [
+  { key: 'requirements', icon: 'fact_check' },
+  { key: 'planning', icon: 'schema' },
+  { key: 'design', icon: 'architecture' },
+  { key: 'implementation', icon: 'code' },
+  { key: 'validation', icon: 'verified' },
+  { key: 'evolution', icon: 'autorenew' },
 ];
 const values = [
   { key: 'business', icon: 'business_center' },
@@ -69,4 +92,18 @@ const values = [
 .domains-panel h3 { margin: 0 0 16px; font-size: 1.15rem; font-weight: 700; line-height: 1.3; }
 .domain-tile { gap: 10px; padding: 16px 8px; min-height: 95px; border-radius: 12px; background: var(--portfolio-glass); font-weight: 600; }
 .domain-tile .q-icon { color: var(--portfolio-active); }
+
+.letter-kicker { text-transform: uppercase; letter-spacing: .16em; font-size: .72rem; font-weight: 700; color: var(--portfolio-active); margin-bottom: 12px; }
+.about-panel { background: linear-gradient(145deg, color-mix(in srgb, #8b5cf6 9%, var(--portfolio-glass)), var(--portfolio-glass)); }
+.letter-salutation { font-weight: 600; }
+.letter-signature { font-size: 1.4rem; font-weight: 800; color: var(--portfolio-active); }
+.letter-signature span { display: block; font-size: .85rem; font-weight: 500; color: var(--portfolio-muted); }
+.lifecycle-panel { padding: clamp(16px, 3vw, 28px); }
+.lifecycle-panel h3 { margin: 0 0 16px; font-size: 1.15rem; line-height: 1.3; font-weight: 700; }
+.lifecycle-stage { position: relative; padding: 20px 8px 14px; min-height: 112px; gap: 10px; background: var(--portfolio-glass); border-radius: 12px; }
+.lifecycle-stage .q-icon { color: var(--portfolio-active); }
+.stage-number { font-size: .7rem; font-weight: 700; color: var(--portfolio-muted); }
+.domain-tile { min-height: 120px; transition: transform 120ms ease-out; }
+@media (hover: hover) and (pointer: fine) { .domain-tile:hover { transform: translateY(-3px) scale(1.025); } }
+@media (prefers-reduced-motion: reduce) { .domain-tile { transition: none; } .domain-tile:hover { transform: none; } }
 </style>
