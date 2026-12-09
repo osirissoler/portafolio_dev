@@ -1,5 +1,5 @@
 const businessProjects = [
-  { id: 'farmaplus', icon: 'local_pharmacy', color: '#14b8a6', category: 'pharmacy' },
+  { id: 'farmaplus', icon: 'local_pharmacy', color: '#079669', category: 'pharmacy' },
   { id: 'aquamanager', icon: 'water_drop', color: '#38bdf8', category: 'water' },
   { id: 'creditflow', icon: 'payments', color: '#a78bfa', category: 'finance' },
   { id: 'deliverygo', icon: 'local_shipping', color: '#ec4899', category: 'logistics' },

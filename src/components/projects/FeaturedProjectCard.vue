@@ -61,12 +61,21 @@ const imageSrc = computed(
   border-radius: 16px;
   background: linear-gradient(
     145deg,
-    color-mix(in srgb, var(--project-accent) 16%, var(--portfolio-glass)),
-    var(--portfolio-glass) 65%
+    color-mix(in srgb, var(--project-accent) 24%, transparent),
+    color-mix(in srgb, var(--project-accent) 10%, var(--portfolio-glass)) 100%
   );
+  backdrop-filter: blur(8px);
   color: var(--portfolio-text);
   transition: transform 120ms ease-out;
   transition-delay: 0s;
+}
+
+:global(body.body--dark) .project-card {
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--project-accent) 26%, var(--portfolio-glass)),
+    color-mix(in srgb, var(--project-accent) 9%, var(--portfolio-glass))
+  );
 }
 
 .project-card__heading {
