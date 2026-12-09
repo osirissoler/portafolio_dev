@@ -57,7 +57,9 @@ const source = computed(() => {
   const slug = monochrome[props.name];
   if (slug) return 'https://cdn.simpleicons.org/' + slug + '/' + ($q.dark.isActive ? 'F1F5F9' : '172033');
   if (props.name === 'MySQL') return 'https://cdn.simpleicons.org/mysql/' + ($q.dark.isActive ? '67B7DC' : '00758F');
-  const additionalIcons: Record<string, string> = { TablePlus: 'tableplus/F2C94C', pgAdmin: 'pgadmin/336791', Jira: 'jira/0052CC', Trello: 'trello/0052CC', XAMPP: 'xampp/FB7A24', Netlify: 'netlify/00C7B7' };
+  if (props.name === 'TablePlus') return 'https://github.com/TablePlus.png?size=128';
+  if (props.name === 'pgAdmin') return 'https://raw.githubusercontent.com/pgadmin-org/pgadmin4/master/runtime/assets/welcome_logo.svg';
+  const additionalIcons: Record<string, string> = { Jira: 'jira/0052CC', Trello: 'trello/0052CC', XAMPP: 'xampp/FB7A24', Netlify: 'netlify/00C7B7' };
   if (additionalIcons[props.name]) return 'https://cdn.simpleicons.org/' + additionalIcons[props.name];
   if (props.name === 'Stripe') return 'https://cdn.simpleicons.org/stripe/635BFF';
   if (props.name === 'PayPal') return 'https://cdn.simpleicons.org/paypal/0070BA';

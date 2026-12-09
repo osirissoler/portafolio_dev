@@ -29,10 +29,10 @@ const groups = [
   { key: 'backend', icon: 'dns', color: '#a78bfa', items: ['Node.js', 'Express', 'PHP', 'C++'] },
   { key: 'database', icon: 'storage', color: '#2dd4bf', items: ['PostgreSQL', 'MongoDB', 'Prisma', 'SQL', 'MySQL', 'SQLite', 'MySQL Workbench', 'Firebase', 'TablePlus', 'pgAdmin'] },
   { key: 'mobile', icon: 'devices', color: '#f472b6', items: ['React Native', 'Expo', 'PWA', 'Electron'] },
-  { key: 'infra', icon: 'cloud_queue', color: '#60a5fa', items: ['Git', 'GitHub', 'Docker', 'Linux', 'Railway', 'DigitalOcean', 'XAMPP', 'Netlify'] },
+  { key: 'infra', icon: 'cloud_queue', color: '#60a5fa', items: ['Git', 'GitHub', 'Railway', 'DigitalOcean', 'XAMPP', 'Netlify'] },
   { key: 'integrations', icon: 'payments', color: '#34d399', items: ['Stripe', 'PayPal'] },
   { key: 'management', icon: 'view_kanban', color: '#0ea5e9', items: ['Jira', 'Trello'] },
-  { key: 'learning', icon: 'school', color: '#fbbf24', items: ['Python', 'NestJS', 'AWS', 'FastAPI', 'Django', 'CI/CD', 'n8n'] },
+  { key: 'learning', icon: 'school', color: '#fbbf24', items: ['Python', 'NestJS', 'AWS', 'FastAPI', 'Django', 'CI/CD', 'n8n', 'Linux', 'Docker'] },
 ];
 </script>
 
