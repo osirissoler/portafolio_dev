@@ -27,10 +27,11 @@ const { t } = useI18n({ useScope: 'global' });
 const groups = [
   { key: 'frontend', icon: 'web', color: '#38bdf8', items: ['JavaScript', 'TypeScript', 'Vue', 'Quasar', 'Vuetify', 'React', 'Next.js'] },
   { key: 'backend', icon: 'dns', color: '#a78bfa', items: ['Node.js', 'Express', 'NestJS', 'PHP', 'C++'] },
-  { key: 'database', icon: 'storage', color: '#2dd4bf', items: ['PostgreSQL', 'MongoDB', 'Prisma', 'SQL', 'MySQL', 'Sequelize', 'MySQL Workbench', 'Firebase'] },
+  { key: 'database', icon: 'storage', color: '#2dd4bf', items: ['PostgreSQL', 'MongoDB', 'Prisma', 'SQL', 'MySQL', 'Sequelize', 'MySQL Workbench', 'Firebase', 'Beekeeper Studio'] },
   { key: 'mobile', icon: 'devices', color: '#f472b6', items: ['React Native', 'Expo', 'PWA', 'Electron'] },
-  { key: 'infra', icon: 'cloud_queue', color: '#60a5fa', items: ['Git', 'GitHub', 'Docker', 'Linux', 'Railway', 'DigitalOcean'] },
+  { key: 'infra', icon: 'cloud_queue', color: '#60a5fa', items: ['Git', 'GitHub', 'Docker', 'Linux', 'Railway', 'DigitalOcean', 'XAMPP', 'Netlify'] },
   { key: 'integrations', icon: 'payments', color: '#34d399', items: ['Stripe', 'PayPal'] },
+  { key: 'management', icon: 'view_kanban', color: '#0ea5e9', items: ['Trello'] },
   { key: 'learning', icon: 'school', color: '#fbbf24', items: ['Python', 'AWS', 'FastAPI', 'Django', 'CI/CD', 'n8n'] },
 ];
 </script>
