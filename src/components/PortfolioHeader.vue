@@ -11,14 +11,7 @@
 
       <nav class="portfolio-nav" :aria-label="t('header.navigation')">
         <q-btn flat no-caps to="/" exact class="portfolio-nav__home" :label="t('nav.home')" />
-        <q-btn
-          v-for="item in pendingLinks"
-          :key="item"
-          flat
-          no-caps
-          disable
-          :label="t(item)"
-        />
+        <q-btn v-for="item in pendingLinks" :key="item" flat no-caps disable :label="t(item)" />
       </nav>
 
       <div class="portfolio-actions">
@@ -27,7 +20,9 @@
           unelevated
           no-caps
           color="transparent"
+          :text-color="$q.dark.isActive ? 'white' : 'dark'"
           toggle-color="primary"
+          toggle-text-color="white"
           :aria-label="t('header.language')"
           :options="languageOptions"
           class="portfolio-language"
