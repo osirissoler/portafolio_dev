@@ -41,20 +41,28 @@ const logos: Record<string, string> = {
   "FastAPI": "fastapi/fastapi-original.svg",
   "Django": "django/django-plain.svg",
   "CI/CD": "githubactions/githubactions-original.svg",
+  "MySQL": "mysql/mysql-original.svg",
+  "Sequelize": "sequelize/sequelize-original.svg",
+  "Firebase": "firebase/firebase-original.svg",
+  "DigitalOcean": "digitalocean/digitalocean-original.svg",
+  "MySQL Workbench": "mysql/mysql-original.svg",
   "n8n": ""
 };
 const source = computed(() => {
   const monochrome: Record<string, string> = { 'Next.js': 'nextdotjs', Express: 'express', GitHub: 'github', Expo: 'expo', Railway: 'railway', Prisma: 'prisma' };
   const slug = monochrome[props.name];
   if (slug) return 'https://cdn.simpleicons.org/' + slug + '/' + ($q.dark.isActive ? 'F1F5F9' : '172033');
+  if (props.name === 'Stripe') return 'https://cdn.simpleicons.org/stripe/635BFF';
+  if (props.name === 'PayPal') return 'https://cdn.simpleicons.org/paypal/0070BA';
+  if (props.name === 'SQL') return '';
   if (props.name === 'n8n') return 'https://cdn.simpleicons.org/n8n/EA4B71';
   if (props.name === 'PWA') return 'https://cdn.simpleicons.org/pwa/5A0FC8';
   if (props.name === 'CI/CD') return '';
   const path = logos[props.name];
   return path ? 'https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/' + path : '';
 });
-const fallback = computed(() => props.name === 'CI/CD' ? 'sync' : 'code');
-const accents: Record<string, string> = { JavaScript: '#f7df1e', TypeScript: '#3178c6', Vue: '#42b883', Quasar: '#00b4ff', React: '#61dafb', 'React Native': '#61dafb', 'Node.js': '#83cd29', Python: '#3776ab', NestJS: '#e0234e', PostgreSQL: '#336791', MongoDB: '#47a248', Docker: '#2496ed', Git: '#f05032', AWS: '#ff9900', n8n: '#ea4b71', FastAPI: '#009688', Django: '#44b78b', Electron: '#47848f', Linux: '#fcc624', PWA: '#a78bfa' };
+const fallback = computed(() => props.name === 'CI/CD' ? 'sync' : props.name === 'SQL' || props.name === 'MySQL Workbench' ? 'storage' : props.name === 'Stripe' || props.name === 'PayPal' ? 'payments' : 'code');
+const accents: Record<string, string> = { JavaScript: '#f7df1e', TypeScript: '#3178c6', Vue: '#42b883', Quasar: '#00b4ff', React: '#61dafb', 'React Native': '#61dafb', 'Node.js': '#83cd29', Python: '#3776ab', NestJS: '#e0234e', PostgreSQL: '#336791', MongoDB: '#47a248', Docker: '#2496ed', Git: '#f05032', AWS: '#ff9900', n8n: '#ea4b71', FastAPI: '#009688', Django: '#44b78b', Electron: '#47848f', Linux: '#fcc624', PWA: '#a78bfa', SQL: '#64748b', MySQL: '#00758f', Sequelize: '#52b0e7', 'MySQL Workbench': '#00758f', Firebase: '#ffca28', DigitalOcean: '#0080ff', Stripe: '#635bff', PayPal: '#0070ba' };
 const accent = computed(() => accents[props.name] ?? '#94a3b8');
 </script>
 

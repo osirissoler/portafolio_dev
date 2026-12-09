@@ -27,9 +27,10 @@ const { t } = useI18n({ useScope: 'global' });
 const groups = [
   { key: 'frontend', icon: 'web', color: '#38bdf8', items: ['JavaScript', 'TypeScript', 'Vue', 'Quasar', 'React', 'Next.js'] },
   { key: 'backend', icon: 'dns', color: '#a78bfa', items: ['Node.js', 'Express', 'NestJS', 'Python'] },
-  { key: 'database', icon: 'storage', color: '#2dd4bf', items: ['PostgreSQL', 'MongoDB', 'Prisma'] },
+  { key: 'database', icon: 'storage', color: '#2dd4bf', items: ['PostgreSQL', 'MongoDB', 'Prisma', 'SQL', 'MySQL', 'Sequelize', 'MySQL Workbench', 'Firebase'] },
   { key: 'mobile', icon: 'devices', color: '#f472b6', items: ['React Native', 'Expo', 'PWA', 'Electron'] },
-  { key: 'infra', icon: 'cloud_queue', color: '#60a5fa', items: ['Git', 'GitHub', 'Docker', 'Linux', 'Railway'] },
+  { key: 'infra', icon: 'cloud_queue', color: '#60a5fa', items: ['Git', 'GitHub', 'Docker', 'Linux', 'Railway', 'DigitalOcean'] },
+  { key: 'integrations', icon: 'payments', color: '#34d399', items: ['Stripe', 'PayPal'] },
   { key: 'learning', icon: 'school', color: '#fbbf24', items: ['AWS', 'FastAPI', 'Django', 'CI/CD', 'n8n'] },
 ];
 </script>

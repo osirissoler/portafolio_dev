@@ -57,7 +57,7 @@ export interface ProjectDetails {
 export const projectDetails: Record<FeaturedProject['id'], ProjectDetails> = {
   farmaplus: {
     cover: 'logo.png',
-    technologies: [],
+    technologies: ['React', 'React Native', 'Expo', 'Node.js', 'SQL', 'MySQL', 'Sequelize', 'MySQL Workbench', 'Firebase', 'Stripe', 'PayPal', 'DigitalOcean'],
     images: pharmacyGallery,
     descriptionSections: ['admin', 'commerce', 'customer', 'payments', 'delivery', 'workflow'],
   },

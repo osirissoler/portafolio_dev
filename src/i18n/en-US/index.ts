@@ -163,6 +163,7 @@ export default {
     },
   },
   skills: {
+    integrations: 'Payments & integrations',
     subtitle: 'Technologies I have worked with, explored through projects or am currently learning.',
     frontend: 'Frontend',
     backend: 'Backend',

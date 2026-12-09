@@ -53,10 +53,6 @@
               <h4 class="feature-heading">{{ t('featured.pharmacySections.' + section + '.title') }}</h4>
               <p class="detail-copy">{{ t('featured.pharmacySections.' + section + '.body') }}</p>
             </div>
-            <div v-if="project.id === 'farmaplus'" class="row q-gutter-sm q-mt-sm">
-              <q-chip dense outline color="primary">Stripe</q-chip>
-              <q-chip dense outline color="primary">PayPal</q-chip>
-            </div>
             <h3 class="detail-heading q-mt-lg">{{ t('featured.technologiesTitle') }}</h3>
             <div v-if="details.technologies.length" class="row q-col-gutter-sm">
               <div v-for="technology in details.technologies" :key="technology" class="col-4"><TechnologyLogo :name="technology" /></div>
