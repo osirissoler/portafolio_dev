@@ -6,12 +6,14 @@
     <q-page-container>
       <router-view />
     </q-page-container>
+    <WhatsAppButton />
   </q-layout>
 </template>
 
 <script setup lang="ts">
 import { useQuasar } from 'quasar';
 import { ref, watch } from 'vue';
+import WhatsAppButton from '@/components/WhatsAppButton.vue';
 import PortfolioHeader from '@/components/PortfolioHeader.vue';
 import PortfolioMobileMenu from '@/components/PortfolioMobileMenu.vue';
 

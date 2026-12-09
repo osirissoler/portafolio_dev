@@ -6,34 +6,56 @@
         <p class="section-subtitle">{{ t('contact.description') }}</p>
         <div class="row q-col-gutter-sm">
           <div class="col-12 col-sm-4">
-            <a class="contact-link column items-center justify-center" href="https://github.com/osirissoler" target="_blank" rel="noopener noreferrer">
+            <a class="contact-link column items-center justify-center" :href="contact.github" target="_blank" rel="noopener noreferrer">
               <PortfolioVisualIcon name="github" /><strong>GitHub</strong>
               <span class="contact-link__hint">@osirissoler</span>
             </a>
           </div>
           <div class="col-12 col-sm-4">
-            <div class="contact-link column items-center justify-center" aria-disabled="true">
-              <PortfolioVisualIcon name="email" /><strong>{{ t('contact.email') }}</strong>
-              <span class="contact-link__hint">{{ t('contact.soon') }}</span>
-            </div>
+            <q-btn flat no-caps class="contact-link full-width" :disable="!contact.email" @click="emailOpen = true">
+              <div class="column items-center q-gutter-xs">
+                <PortfolioVisualIcon name="email" /><strong>{{ t('contact.email') }}</strong>
+                <span class="contact-link__hint">{{ t(contact.email ? 'contact.writeMessage' : 'contact.soon') }}</span>
+              </div>
+            </q-btn>
           </div>
           <div class="col-12 col-sm-4">
-            <div class="contact-link column items-center justify-center" aria-disabled="true">
-              <PortfolioVisualIcon name="cv" /><strong>{{ t('contact.cv') }}</strong>
-              <span class="contact-link__hint">{{ t('contact.soon') }}</span>
-            </div>
+            <q-btn flat no-caps class="contact-link full-width" :loading="downloading" @click="downloadCv">
+              <div class="column items-center q-gutter-xs">
+                <PortfolioVisualIcon name="cv" /><strong>{{ t('contact.cv') }}</strong>
+                <span class="contact-link__hint">PDF · {{ locale === 'es' ? 'ES' : 'EN' }}</span>
+              </div>
+            </q-btn>
           </div>
         </div>
         <p class="section-subtitle q-mt-md">{{ t('contact.pending') }}</p>
       </div>
       <div class="col-12 col-md-5" data-reveal>
-        <div class="contact-orbit flex flex-center" aria-hidden="true">
-          <div class="orbit-ring orbit-ring--outer" />
-          <div class="orbit-ring orbit-ring--inner" />
-          <q-icon name="forum" size="64px" />
-        </div>
+        <ContactOrbit />
       </div>
     </div>
+    <q-dialog v-model="emailOpen">
+      <q-card class="email-card q-pa-md">
+        <q-card-section class="row items-center justify-between">
+          <div class="text-h6">{{ t('contact.writeMessage') }}</div>
+          <q-btn flat round icon="close" v-close-popup :aria-label="t('header.closeMenu')" />
+        </q-card-section>
+        <q-form class="q-pa-md q-gutter-md" @submit="composeEmail">
+          <q-input v-model="sender" outlined :label="t('contact.name')" :rules="[required]" />
+          <q-input v-model="reply" outlined type="email" :label="t('contact.replyEmail')" :rules="[required, validEmail]" />
+          <q-input v-model="subject" outlined :label="t('contact.subject')" :rules="[required]" />
+          <q-input v-model="message" outlined type="textarea" :label="t('contact.message')" :rules="[required]" />
+          <p class="text-caption">{{ t('contact.mailNote') }}</p>
+          <q-btn type="submit" color="primary" no-caps :label="t('contact.openMail')" icon="send" />
+        </q-form>
+      </q-card>
+    </q-dialog>
+    <q-dialog v-model="cvUnavailable">
+      <q-card class="email-card q-pa-md">
+        <q-card-section>{{ t('contact.cvUnavailable') }}</q-card-section>
+        <q-card-actions align="right"><q-btn flat label="OK" v-close-popup /></q-card-actions>
+      </q-card>
+    </q-dialog>
     <footer class="row items-center justify-between q-py-lg q-gutter-sm footer">
       <span>© {{ year }} Osiris Soler</span>
       <q-btn flat no-caps icon="keyboard_arrow_up" :label="t('contact.top')" :to="{ name: 'home', hash: '#home' }" />
@@ -42,24 +64,58 @@
 </template>
 
 <script setup lang="ts">
+import { ref } from 'vue';
 import { useI18n } from 'vue-i18n';
+import ContactOrbit from '@/components/ContactOrbit.vue';
+import { contact } from '@/constants/contact';
 import PortfolioVisualIcon from '@/components/PortfolioVisualIcon.vue';
-const { t } = useI18n({ useScope: 'global' });
+const { t, locale } = useI18n({ useScope: 'global' });
+const emailOpen = ref(false);
+const cvUnavailable = ref(false);
+const downloading = ref(false);
+const sender = ref('');
+const reply = ref('');
+const subject = ref('');
+const message = ref('');
+const required = (value: string) => !!value?.trim() || t('contact.required');
+const validEmail = (value: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value) || t('contact.invalidEmail');
+function composeEmail() {
+  if (!contact.email) return;
+  const body = sender.value + '\n' + reply.value + '\n\n' + message.value;
+  window.location.href = 'mailto:' + contact.email + '?subject=' + encodeURIComponent(subject.value) + '&body=' + encodeURIComponent(body);
+}
+async function downloadCv() {
+  downloading.value = true;
+  try {
+    const language = locale.value === 'es' ? 'es' : 'en';
+    const response = await fetch(import.meta.env.BASE_URL + contact.cv[language]);
+    if (!response.ok) throw new Error('CV not found');
+    const blob = await response.blob();
+    if (await blob.slice(0, 5).text() !== '%PDF-') throw new Error('Not a PDF');
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'Osiris-Soler-CV-' + language + '.pdf';
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 10000);
+  } catch {
+    cvUnavailable.value = true;
+  } finally {
+    downloading.value = false;
+  }
+}
 const year = new Date().getFullYear();
 </script>
 
 <style scoped lang="scss">
 .contact-panel { margin: 0; padding: clamp(16px, 3vw, 32px); background: linear-gradient(120deg, color-mix(in srgb, #7c3aed 18%, var(--portfolio-glass)), var(--portfolio-glass)); }
-.contact-orbit { position: relative; min-height: 190px; color: var(--portfolio-active); }
-.orbit-ring { position: absolute; width: 150px; height: 150px; border-radius: 50%; border: 1px solid var(--portfolio-section-line); }
-.orbit-ring--outer { width: 180px; height: 180px; border-top-color: var(--portfolio-active); animation: orbit 12s linear infinite; }
-.orbit-ring--inner { border-right-color: #60a5fa; animation: orbit 8s linear infinite reverse; }
-@keyframes orbit { to { transform: rotate(360deg); } }
-@media (prefers-reduced-motion: reduce) { .orbit-ring { animation: none; } }
 .footer { color: var(--portfolio-muted); font-size: 0.85rem; }
 
 .contact-link { min-height: 132px; height: 100%; gap: 8px; padding: 14px 8px; text-align: center; border-radius: 14px; color: var(--portfolio-text); background: var(--portfolio-glass); text-decoration: none; transition: transform 120ms ease-out; }
 .contact-link__hint { font-size: .75rem; color: var(--portfolio-muted); }
 @media (hover: hover) and (pointer: fine) { a.contact-link:hover { transform: translateY(-4px) scale(1.03); } }
 @media (prefers-reduced-motion: reduce) { .contact-link { transition: none; } a.contact-link:hover { transform: none; } }
+.email-card { width: min(520px, 95vw); background: var(--portfolio-header); color: var(--portfolio-text); }
 </style>
