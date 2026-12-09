@@ -15,6 +15,9 @@ const $q = useQuasar();
 const props = defineProps<{ name: string; compact?: boolean }>();
 const failed = ref(false);
 const logos: Record<string, string> = {
+  "Vuetify": "vuetify/vuetify-original.svg",
+  "PHP": "php/php-original.svg",
+  "C++": "cplusplus/cplusplus-original.svg",
   "JavaScript": "javascript/javascript-original.svg",
   "TypeScript": "typescript/typescript-original.svg",
   "Vue": "vuejs/vuejs-original.svg",
@@ -62,7 +65,7 @@ const source = computed(() => {
   return path ? 'https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/' + path : '';
 });
 const fallback = computed(() => props.name === 'CI/CD' ? 'sync' : props.name === 'SQL' || props.name === 'MySQL Workbench' ? 'storage' : props.name === 'Stripe' || props.name === 'PayPal' ? 'payments' : 'code');
-const accents: Record<string, string> = { JavaScript: '#f7df1e', TypeScript: '#3178c6', Vue: '#42b883', Quasar: '#00b4ff', React: '#61dafb', 'React Native': '#61dafb', 'Node.js': '#83cd29', Python: '#3776ab', NestJS: '#e0234e', PostgreSQL: '#336791', MongoDB: '#47a248', Docker: '#2496ed', Git: '#f05032', AWS: '#ff9900', n8n: '#ea4b71', FastAPI: '#009688', Django: '#44b78b', Electron: '#47848f', Linux: '#fcc624', PWA: '#a78bfa', SQL: '#64748b', MySQL: '#00758f', Sequelize: '#52b0e7', 'MySQL Workbench': '#00758f', Firebase: '#ffca28', DigitalOcean: '#0080ff', Stripe: '#635bff', PayPal: '#0070ba' };
+const accents: Record<string, string> = { Vuetify: '#1867c0', PHP: '#777bb4', 'C++': '#00599c', JavaScript: '#f7df1e', TypeScript: '#3178c6', Vue: '#42b883', Quasar: '#00b4ff', React: '#61dafb', 'React Native': '#61dafb', 'Node.js': '#83cd29', Python: '#3776ab', NestJS: '#e0234e', PostgreSQL: '#336791', MongoDB: '#47a248', Docker: '#2496ed', Git: '#f05032', AWS: '#ff9900', n8n: '#ea4b71', FastAPI: '#009688', Django: '#44b78b', Electron: '#47848f', Linux: '#fcc624', PWA: '#a78bfa', SQL: '#64748b', MySQL: '#00758f', Sequelize: '#52b0e7', 'MySQL Workbench': '#00758f', Firebase: '#ffca28', DigitalOcean: '#0080ff', Stripe: '#635bff', PayPal: '#0070ba' };
 const accent = computed(() => accents[props.name] ?? '#94a3b8');
 </script>
 
