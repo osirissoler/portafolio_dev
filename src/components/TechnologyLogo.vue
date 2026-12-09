@@ -1,5 +1,5 @@
 <template>
-  <span class="technology-logo column items-center justify-center no-wrap" :style="{ '--logo-accent': accent }">
+  <span class="technology-logo column items-center justify-center no-wrap" :class="{ 'technology-logo--compact': compact }" :style="{ '--logo-accent': accent }">
     <span class="technology-logo__tile flex flex-center" aria-hidden="true">
       <img v-if="source && !failed" :src="source" alt="" width="38" height="38" loading="lazy" decoding="async" @error="failed = true" />
       <q-icon v-else :name="fallback" size="26px" />
@@ -12,7 +12,7 @@
 import { computed, ref } from 'vue';
 import { useQuasar } from 'quasar';
 const $q = useQuasar();
-const props = defineProps<{ name: string }>();
+const props = defineProps<{ name: string; compact?: boolean }>();
 const failed = ref(false);
 const logos: Record<string, string> = {
   "JavaScript": "javascript/javascript-original.svg",
@@ -103,4 +103,9 @@ const accent = computed(() => accents[props.name] ?? '#94a3b8');
   .technology-logo { transition: none; }
   .technology-logo:hover { transform: none; }
 }
+.technology-logo--compact { min-height: 62px; padding: 6px 2px; gap: 5px; border-radius: 8px; }
+.technology-logo--compact .technology-logo__tile { width: 25px; height: 25px; flex-basis: 25px; }
+.technology-logo--compact .technology-logo__tile img { width: 24px; height: 24px; }
+.technology-logo--compact .technology-logo__tile :deep(.q-icon) { font-size: 22px !important; }
+.technology-logo--compact .technology-logo__label { font-size: .61rem; line-height: 1.2; }
 </style>

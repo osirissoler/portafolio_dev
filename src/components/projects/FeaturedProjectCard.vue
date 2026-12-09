@@ -22,7 +22,7 @@
       />
       <div v-else class="project-card__placeholder column flex-center">
         <q-icon :name="project.icon" size="38px" />
-        <span>{{ t('featured.previewPending') }}</span>
+        
       </div>
     </div>
 
@@ -82,7 +82,7 @@ const imageSrc = computed(
   flex-shrink: 0;
   border-radius: 10px;
   color: var(--portfolio-text);
-  background: color-mix(in srgb, var(--project-accent) 30%, transparent);
+  background: transparent;
 }
 
 .project-card__title {
@@ -103,7 +103,7 @@ const imageSrc = computed(
   margin: 0 12px;
   overflow: hidden;
   border-radius: 8px;
-  background: color-mix(in srgb, var(--project-accent) 12%, var(--portfolio-bg));
+  background: transparent;
 }
 
 .project-card__preview img {
@@ -151,4 +151,5 @@ const imageSrc = computed(
 }
 
 .mobile-preview img, .project-card__preview--logo img { object-fit: contain; }
+.project-card__placeholder { color: var(--project-accent); }
 </style>

@@ -54,8 +54,8 @@
               <p class="detail-copy">{{ t('featured.pharmacySections.' + section + '.body') }}</p>
             </div>
             <h3 class="detail-heading q-mt-lg">{{ t('featured.technologiesTitle') }}</h3>
-            <div v-if="details.technologies.length" class="row q-col-gutter-sm">
-              <div v-for="technology in details.technologies" :key="technology" class="col-4"><TechnologyLogo :name="technology" /></div>
+            <div v-if="details.technologies.length" class="project-technology-grid">
+              <div v-for="technology in details.technologies" :key="technology" class="project-technology-item"><TechnologyLogo :name="technology" compact /></div>
             </div>
             <p v-else class="detail-copy">{{ t('featured.technologiesPending') }}</p>
             <div class="project-disclaimer q-mt-lg">{{ t('featured.galleryNotice') }}</div>
@@ -142,12 +142,12 @@ watch(open, (visible) => {
   border-radius: 20px;
   --modal-scroll-thumb: #8050cf;
   --modal-scroll-end: #3974cb;
-  --modal-scroll-track: #e9e5f3;
+  --modal-scroll-track: transparent;
 }
 :global(body.body--dark) .project-dialog {
   --modal-scroll-thumb: #ac79ed;
   --modal-scroll-end: #6098ed;
-  --modal-scroll-track: #202641;
+  --modal-scroll-track: transparent;
 }
 .dialog-header { flex-shrink: 0; padding: 16px 22px; background: color-mix(in srgb, var(--project-accent) 9%, var(--portfolio-header)); }
 .dialog-title { font-size: clamp(1.25rem, 2.4vw, 1.8rem); line-height: 1.2; font-weight: 800; margin: 4px 0 0; }
@@ -161,7 +161,7 @@ watch(open, (visible) => {
 .description-scroll { position: absolute; inset: 0; overflow-y: auto; overflow-x: hidden; padding: 0 13px 0 18px; overscroll-behavior: contain; }
 .project-scroll, .dialog-body { scrollbar-width: thin; scrollbar-color: var(--modal-scroll-thumb) var(--modal-scroll-track); }
 .project-scroll::-webkit-scrollbar, .dialog-body::-webkit-scrollbar { width: 7px; height: 7px; }
-.project-scroll::-webkit-scrollbar-track, .dialog-body::-webkit-scrollbar-track { background: var(--modal-scroll-track); border-radius: 20px; }
+.project-scroll::-webkit-scrollbar-track, .dialog-body::-webkit-scrollbar-track, .project-scroll::-webkit-scrollbar-track-piece, .dialog-body::-webkit-scrollbar-track-piece, .project-scroll::-webkit-scrollbar-corner, .dialog-body::-webkit-scrollbar-corner { background: transparent; }
 .project-scroll::-webkit-scrollbar-thumb, .dialog-body::-webkit-scrollbar-thumb { background: linear-gradient(180deg, var(--modal-scroll-thumb), var(--modal-scroll-end)); border-radius: 20px; }
 .thumbnail-track::-webkit-scrollbar-thumb { background: linear-gradient(90deg, var(--modal-scroll-thumb), var(--modal-scroll-end)); }
 .project-scroll:focus-visible { outline: 2px solid var(--portfolio-active); outline-offset: -2px; }
@@ -197,5 +197,13 @@ watch(open, (visible) => {
 }
 @media (min-width: 901px) and (min-height: 621px) {
   .dialog-body { overflow-y: auto; }
+}
+.project-technology-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.project-technology-item { min-width: 0; }
+@media (max-width: 420px) {
+  .project-technology-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 340px) {
+  .project-technology-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 </style>
