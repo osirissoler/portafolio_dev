@@ -56,8 +56,7 @@ const imageSrc = computed(
   height: 100%;
   min-height: 290px;
   overflow: hidden;
-  border: 1px solid var(--portfolio-section-line);
-  border-color: color-mix(in srgb, var(--project-accent) 48%, var(--portfolio-border));
+  border: 0;
   border-radius: 16px;
   background: linear-gradient(
     145deg,
@@ -65,9 +64,8 @@ const imageSrc = computed(
     var(--portfolio-glass) 65%
   );
   color: var(--portfolio-text);
-  backdrop-filter: blur(12px);
-  box-shadow: inset 0 0 22px rgb(139 92 246 / 8%);
-  transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+  transition: transform 120ms ease-out;
+  transition-delay: 0s;
 }
 
 .project-card__heading {
@@ -84,7 +82,6 @@ const imageSrc = computed(
   border-radius: 10px;
   color: var(--portfolio-text);
   background: color-mix(in srgb, var(--project-accent) 30%, transparent);
-  border: 1px solid color-mix(in srgb, var(--project-accent) 65%, transparent);
 }
 
 .project-card__title {
@@ -105,7 +102,6 @@ const imageSrc = computed(
   margin: 0 12px;
   overflow: hidden;
   border-radius: 8px;
-  border: 1px solid var(--portfolio-section-line);
   background: color-mix(in srgb, var(--project-accent) 12%, var(--portfolio-bg));
 }
 
@@ -140,8 +136,6 @@ const imageSrc = computed(
 @media (hover: hover) and (pointer: fine) {
   .project-card:hover {
     transform: translateY(-5px) scale(1.035);
-    border-color: var(--project-accent);
-    box-shadow: 0 12px 25px color-mix(in srgb, var(--project-accent) 24%, transparent);
   }
 }
 
