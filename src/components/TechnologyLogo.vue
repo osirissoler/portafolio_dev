@@ -44,6 +44,7 @@ const logos: Record<string, string> = {
   "FastAPI": "fastapi/fastapi-original.svg",
   "Django": "django/django-plain.svg",
   "CI/CD": "githubactions/githubactions-original.svg",
+  "SQLite": "sqlite/sqlite-original.svg",
   "MySQL": "mysql/mysql-original.svg",
   "Sequelize": "sequelize/sequelize-original.svg",
   "Firebase": "firebase/firebase-original.svg",
@@ -56,7 +57,7 @@ const source = computed(() => {
   const slug = monochrome[props.name];
   if (slug) return 'https://cdn.simpleicons.org/' + slug + '/' + ($q.dark.isActive ? 'F1F5F9' : '172033');
   if (props.name === 'MySQL') return 'https://cdn.simpleicons.org/mysql/' + ($q.dark.isActive ? '67B7DC' : '00758F');
-  const additionalIcons: Record<string, string> = { 'Beekeeper Studio': 'beekeeperstudio/F6C344', Jira: 'jira/0052CC', Trello: 'trello/0052CC', XAMPP: 'xampp/FB7A24', Netlify: 'netlify/00C7B7' };
+  const additionalIcons: Record<string, string> = { TablePlus: 'tableplus/F2C94C', Jira: 'jira/0052CC', Trello: 'trello/0052CC', XAMPP: 'xampp/FB7A24', Netlify: 'netlify/00C7B7' };
   if (additionalIcons[props.name]) return 'https://cdn.simpleicons.org/' + additionalIcons[props.name];
   if (props.name === 'Stripe') return 'https://cdn.simpleicons.org/stripe/635BFF';
   if (props.name === 'PayPal') return 'https://cdn.simpleicons.org/paypal/0070BA';
@@ -68,7 +69,7 @@ const source = computed(() => {
   return path ? 'https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/' + path : '';
 });
 const fallback = computed(() => props.name === 'CI/CD' ? 'sync' : props.name === 'SQL' || props.name === 'MySQL Workbench' ? 'storage' : props.name === 'Stripe' || props.name === 'PayPal' ? 'payments' : 'code');
-const accents: Record<string, string> = { 'Beekeeper Studio': '#f6c344', Jira: '#0052cc', Trello: '#0052cc', XAMPP: '#fb7a24', Netlify: '#00c7b7', Vuetify: '#1867c0', PHP: '#777bb4', 'C++': '#00599c', JavaScript: '#f7df1e', TypeScript: '#3178c6', Vue: '#42b883', Quasar: '#00b4ff', React: '#61dafb', 'React Native': '#61dafb', 'Node.js': '#83cd29', Python: '#3776ab', NestJS: '#e0234e', PostgreSQL: '#336791', MongoDB: '#47a248', Docker: '#2496ed', Git: '#f05032', AWS: '#ff9900', n8n: '#ea4b71', FastAPI: '#009688', Django: '#44b78b', Electron: '#47848f', Linux: '#fcc624', PWA: '#a78bfa', SQL: '#64748b', MySQL: '#00758f', Sequelize: '#52b0e7', 'MySQL Workbench': '#00758f', Firebase: '#ffca28', DigitalOcean: '#0080ff', Stripe: '#635bff', PayPal: '#0070ba' };
+const accents: Record<string, string> = { TablePlus: '#f2c94c', SQLite: '#003b57', Jira: '#0052cc', Trello: '#0052cc', XAMPP: '#fb7a24', Netlify: '#00c7b7', Vuetify: '#1867c0', PHP: '#777bb4', 'C++': '#00599c', JavaScript: '#f7df1e', TypeScript: '#3178c6', Vue: '#42b883', Quasar: '#00b4ff', React: '#61dafb', 'React Native': '#61dafb', 'Node.js': '#83cd29', Python: '#3776ab', NestJS: '#e0234e', PostgreSQL: '#336791', MongoDB: '#47a248', Docker: '#2496ed', Git: '#f05032', AWS: '#ff9900', n8n: '#ea4b71', FastAPI: '#009688', Django: '#44b78b', Electron: '#47848f', Linux: '#fcc624', PWA: '#a78bfa', SQL: '#64748b', MySQL: '#00758f', Sequelize: '#52b0e7', 'MySQL Workbench': '#00758f', Firebase: '#ffca28', DigitalOcean: '#0080ff', Stripe: '#635bff', PayPal: '#0070ba' };
 const accent = computed(() => accents[props.name] ?? '#94a3b8');
 </script>
 

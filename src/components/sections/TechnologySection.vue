@@ -27,7 +27,7 @@ const { t } = useI18n({ useScope: 'global' });
 const groups = [
   { key: 'frontend', icon: 'web', color: '#38bdf8', items: ['JavaScript', 'TypeScript', 'Vue', 'Quasar', 'Vuetify', 'React', 'Next.js'] },
   { key: 'backend', icon: 'dns', color: '#a78bfa', items: ['Node.js', 'Express', 'PHP', 'C++'] },
-  { key: 'database', icon: 'storage', color: '#2dd4bf', items: ['PostgreSQL', 'MongoDB', 'Prisma', 'SQL', 'MySQL', 'Sequelize', 'MySQL Workbench', 'Firebase', 'Beekeeper Studio'] },
+  { key: 'database', icon: 'storage', color: '#2dd4bf', items: ['PostgreSQL', 'MongoDB', 'Prisma', 'SQL', 'MySQL', 'SQLite', 'MySQL Workbench', 'Firebase', 'TablePlus'] },
   { key: 'mobile', icon: 'devices', color: '#f472b6', items: ['React Native', 'Expo', 'PWA', 'Electron'] },
   { key: 'infra', icon: 'cloud_queue', color: '#60a5fa', items: ['Git', 'GitHub', 'Docker', 'Linux', 'Railway', 'DigitalOcean', 'XAMPP', 'Netlify'] },
   { key: 'integrations', icon: 'payments', color: '#34d399', items: ['Stripe', 'PayPal'] },
