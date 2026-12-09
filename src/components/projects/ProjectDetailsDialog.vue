@@ -16,7 +16,7 @@
               <q-carousel
                 v-model="active"
                 animated swipeable arrows infinite
-                height="auto"
+                height="clamp(210px, 36vw, 420px)"
                 class="project-carousel"
                 :prev-icon="'chevron_left'"
                 :next-icon="'chevron_right'"
@@ -62,7 +62,8 @@
     <q-card class="zoom-card column">
       <q-toolbar><q-toolbar-title>{{ title }}</q-toolbar-title><q-btn flat round icon="close" v-close-popup :aria-label="t('featured.closeDetails')" /></q-toolbar>
       <div class="zoom-content col relative-position flex flex-center">
-        <img v-if="!failed[active]" :src="projectImageUrl(project.id, active)" :alt="title" />
+        <img v-if="!failed[active]" :src="projectImageUrl(project.id, active)" :alt="title" @error="failed[active] = true" />
+        <div v-else class="column items-center q-gutter-sm"><q-icon name="image" size="48px" /><span>{{ t('featured.previewPending') }}</span></div>
         <q-btn class="zoom-prev" round color="dark" icon="chevron_left" :aria-label="t('featured.previous')" @click="move(-1)" />
         <q-btn class="zoom-next" round color="dark" icon="chevron_right" :aria-label="t('featured.next')" @click="move(1)" />
       </div>
@@ -131,6 +132,7 @@ watch(open, (visible) => {
 @media (max-width: $breakpoint-xs-max) {
   .project-dialog { max-width: 100vw; border-radius: 0; }
   .dialog-body { padding: 16px; }
+  .project-carousel { aspect-ratio: auto; }
   .dialog-header { padding: 16px; }
 }
 </style>
