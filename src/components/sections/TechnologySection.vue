@@ -9,7 +9,7 @@
         <div class="tech-panel portfolio-panel" data-reveal :style="{ '--reveal-delay': (index % 3) * 65 + 'ms', '--tech-accent': group.color }">
           <h3 class="row items-center no-wrap"><q-icon :name="group.icon" size="24px" /> {{ t('skills.' + group.key) }}</h3>
           <div class="row q-col-gutter-sm">
-            <div v-for="skill in group.items" :key="skill" class="col-6">
+            <div v-for="skill in group.items" :key="skill" class="col-4 col-sm-3 col-md-4 col-lg-3">
               <TechnologyLogo :name="skill" />
             </div>
           </div>

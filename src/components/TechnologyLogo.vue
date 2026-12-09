@@ -1,7 +1,7 @@
 <template>
-  <span class="technology-logo row items-center no-wrap">
+  <span class="technology-logo column items-center justify-center no-wrap" :style="{ '--logo-accent': accent }">
     <span class="technology-logo__tile flex flex-center" aria-hidden="true">
-      <img v-if="source && !failed" :src="source" alt="" width="28" height="28" loading="lazy" decoding="async" @error="failed = true" />
+      <img v-if="source && !failed" :src="source" alt="" width="38" height="38" loading="lazy" decoding="async" @error="failed = true" />
       <q-icon v-else :name="fallback" size="26px" />
     </span>
     <span class="technology-logo__label">{{ name }}</span>
@@ -10,6 +10,8 @@
 
 <script setup lang="ts">
 import { computed, ref } from 'vue';
+import { useQuasar } from 'quasar';
+const $q = useQuasar();
 const props = defineProps<{ name: string }>();
 const failed = ref(false);
 const logos: Record<string, string> = {
@@ -42,6 +44,9 @@ const logos: Record<string, string> = {
   "n8n": ""
 };
 const source = computed(() => {
+  const monochrome: Record<string, string> = { 'Next.js': 'nextdotjs', Express: 'express', GitHub: 'github', Expo: 'expo', Railway: 'railway', Prisma: 'prisma' };
+  const slug = monochrome[props.name];
+  if (slug) return 'https://cdn.simpleicons.org/' + slug + '/' + ($q.dark.isActive ? 'F1F5F9' : '172033');
   if (props.name === 'n8n') return 'https://cdn.simpleicons.org/n8n/EA4B71';
   if (props.name === 'PWA') return 'https://cdn.simpleicons.org/pwa/5A0FC8';
   if (props.name === 'CI/CD') return '';
@@ -49,13 +54,45 @@ const source = computed(() => {
   return path ? 'https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/' + path : '';
 });
 const fallback = computed(() => props.name === 'CI/CD' ? 'sync' : 'code');
+const accents: Record<string, string> = { JavaScript: '#f7df1e', TypeScript: '#3178c6', Vue: '#42b883', Quasar: '#00b4ff', React: '#61dafb', 'React Native': '#61dafb', 'Node.js': '#83cd29', Python: '#3776ab', NestJS: '#e0234e', PostgreSQL: '#336791', MongoDB: '#47a248', Docker: '#2496ed', Git: '#f05032', AWS: '#ff9900', n8n: '#ea4b71', FastAPI: '#009688', Django: '#44b78b', Electron: '#47848f', Linux: '#fcc624', PWA: '#a78bfa' };
+const accent = computed(() => accents[props.name] ?? '#94a3b8');
 </script>
 
 <style scoped lang="scss">
-.technology-logo { gap: 9px; padding: 7px; border-radius: 10px; background: var(--portfolio-glass); min-width: 0; transition: transform 120ms ease-out; }
-.technology-logo__tile { width: 38px; height: 38px; flex: 0 0 38px; border-radius: 9px; background: #f8fafc; color: #374151; }
-.technology-logo__tile img { object-fit: contain; display: block; }
-.technology-logo__label { font-size: .84rem; font-weight: 600; overflow-wrap: anywhere; }
-@media (hover: hover) and (pointer: fine) { .technology-logo:hover { transform: translateY(-3px) scale(1.025); } }
-@media (prefers-reduced-motion: reduce) { .technology-logo { transition: none; } .technology-logo:hover { transform: none; } }
+.technology-logo {
+  gap: 8px;
+  min-width: 0;
+  min-height: 88px;
+  height: 100%;
+  padding: 10px 4px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--logo-accent) 9%, var(--portfolio-glass));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--logo-accent) 18%, transparent);
+  transition: transform 120ms ease-out;
+}
+.technology-logo__tile {
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  background: transparent;
+  color: var(--portfolio-active);
+}
+.technology-logo__tile img {
+  object-fit: contain;
+  display: block;
+}
+.technology-logo__label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-align: center;
+  overflow-wrap: anywhere;
+  line-height: 1.2;
+}
+@media (hover: hover) and (pointer: fine) {
+  .technology-logo:hover { transform: translateY(-3px) scale(1.04); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .technology-logo { transition: none; }
+  .technology-logo:hover { transform: none; }
+}
 </style>
