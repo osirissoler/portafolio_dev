@@ -12,7 +12,7 @@
       </div>
     </q-card-section>
 
-    <div class="project-card__preview" :class="{ 'mobile-preview': isMobileProject(project.id) }">
+    <div class="project-card__preview" :class="{ 'mobile-preview': isMobileProject(project.id), 'project-card__preview--logo': !!projectDetails[project.id].cover }">
       <img
         v-if="!imageUnavailable"
         :src="imageSrc"
@@ -41,14 +41,14 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { isMobileProject, projectImageUrl, type FeaturedProject } from '@/constants/featured-projects';
+import { isMobileProject, projectDetails, projectImageUrl, type FeaturedProject } from '@/constants/featured-projects';
 
 const emit = defineEmits<{ open: [] }>();
 const props = defineProps<{ project: FeaturedProject }>();
 const { t } = useI18n({ useScope: 'global' });
 const imageUnavailable = ref(false);
 const imageSrc = computed(
-  () => projectImageUrl(props.project.id, 'cover.png'),
+  () => projectImageUrl(props.project.id, projectDetails[props.project.id].cover ?? 'cover.png'),
 );
 </script>
 
@@ -150,5 +150,5 @@ const imageSrc = computed(
   }
 }
 
-.mobile-preview img { object-fit: contain; }
+.mobile-preview img, .project-card__preview--logo img { object-fit: contain; }
 </style>

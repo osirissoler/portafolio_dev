@@ -2,7 +2,8 @@
   <q-dialog v-model="open" :maximized="$q.screen.lt.sm" transition-show="scale" transition-hide="fade">
     <q-card class="project-dialog" :style="{ '--project-accent': project.color }">
       <q-card-section class="row items-center no-wrap dialog-header">
-        <q-icon :name="project.icon" size="32px" class="dialog-accent" />
+        <img v-if="details.cover" :src="projectImageUrl(project.id, details.cover)" class="dialog-logo" alt="" />
+        <q-icon v-else :name="project.icon" size="32px" class="dialog-accent" />
         <div class="col q-ml-md">
           <div class="text-caption">{{ t('featured.categories.' + project.category) }}</div>
           <h2 class="dialog-title">{{ title }}</h2>
@@ -37,7 +38,7 @@
             </div>
             <div class="thumbnail-track row no-wrap q-mt-sm">
               <button v-for="image in details.images" :key="image.file" type="button" class="thumbnail" :class="{ 'thumbnail--active': active === image.file }" :aria-label="imageLabel(image)" :aria-pressed="active === image.file" @click="active = image.file">
-                <img v-if="!failed[image.file]" :src="projectImageUrl(project.id, image.file)" alt="" @error="failed[image.file] = true" />
+                <img v-if="!failed[image.file]" loading="lazy" decoding="async" :src="projectImageUrl(project.id, image.file)" alt="" @error="failed[image.file] = true" />
                 <q-icon v-else name="image" size="25px" />
                 <span>{{ imageLabel(image) }}</span>
               </button>
@@ -47,6 +48,14 @@
             <h3 class="detail-heading">{{ t('featured.descriptionTitle') }}</h3>
             <p class="detail-copy">{{ t('featured.items.' + project.id + '.description') }}</p>
             <p class="detail-copy">{{ t('featured.projectDetails.' + project.id) }}</p>
+            <div v-for="section in details.descriptionSections ?? []" :key="section" class="q-mt-md">
+              <h4 class="feature-heading">{{ t('featured.pharmacySections.' + section + '.title') }}</h4>
+              <p class="detail-copy">{{ t('featured.pharmacySections.' + section + '.body') }}</p>
+            </div>
+            <div v-if="project.id === 'farmaplus'" class="row q-gutter-sm q-mt-sm">
+              <q-chip dense outline color="primary">Stripe</q-chip>
+              <q-chip dense outline color="primary">PayPal</q-chip>
+            </div>
             <h3 class="detail-heading q-mt-lg">{{ t('featured.technologiesTitle') }}</h3>
             <div v-if="details.technologies.length" class="row q-col-gutter-sm">
               <div v-for="technology in details.technologies" :key="technology" class="col-4"><TechnologyLogo :name="technology" /></div>
@@ -84,7 +93,7 @@ const $q = useQuasar();
 const { t } = useI18n({ useScope: 'global' });
 const details = computed(() => projectDetails[props.project.id]);
 const title = computed(() => t('featured.items.' + props.project.id + '.title'));
-const active = ref('cover.png');
+const active = ref(details.value.images[0]?.file ?? 'cover.png');
 const failed = ref<Record<string, boolean>>({});
 const zoom = ref(false);
 const currentIndex = computed(() => details.value.images.findIndex((image) => image.file === active.value));
@@ -101,13 +110,15 @@ function move(direction: number) {
 watch(open, (visible) => {
   if (visible) { active.value = details.value.images[0]?.file ?? 'cover.png'; failed.value = {}; }
   else zoom.value = false;
-});
+}, { immediate: true });
 </script>
 
 <style scoped lang="scss">
 .project-dialog { width: 1100px; max-width: 94vw; background: var(--portfolio-header); color: var(--portfolio-text); border-radius: 20px; }
 .dialog-header { padding: 20px 24px; background: color-mix(in srgb, var(--project-accent) 9%, var(--portfolio-header)); }
 .dialog-title { font-size: clamp(1.25rem, 2.4vw, 1.8rem); line-height: 1.2; font-weight: 800; margin: 4px 0 0; }
+.dialog-logo { width: 58px; height: 58px; object-fit: contain; border-radius: 8px; }
+.feature-heading { font-size: .98rem; line-height: 1.4; margin: 0 0 6px; font-weight: 700; }
 .dialog-accent { color: var(--project-accent); }
 .dialog-body { padding: 24px; }
 .gallery-frame { overflow: hidden; border-radius: 14px; background: var(--portfolio-bg); }

@@ -47,17 +47,56 @@ export default {
     technologiesPending: 'Technology stack to be confirmed.',
     galleryNotice: 'Illustrative portfolio showcase. Original enterprise assets are not included.',
     galleryLabels: {
+      pharmacyDashboard: "Dashboard",
+      pharmacyProducts: "Products",
+      pharmacyInventory: "Inventory",
+      pharmacyOrders: "Orders",
+      pharmacyPayments: "Payments",
+      customerLogin: "Customer · Login",
+      customerHome: "Customer · Home",
+      customerProduct: "Customer · Product",
+      customerCart: "Customer · Cart",
+      customerCheckout: "Customer · Checkout",
+      customerTracking: "Customer · Tracking",
+      courierHome: "Courier · Home",
+      courierRoute: "Courier · Route",
       homeScreen: 'Home screen',
       cover: 'Cover',
       login: 'Login',
       dashboard: 'Dashboard',
       module: 'Module',
     },
+    pharmacySections: {
+      admin: {
+        title: "Centralized administration panel",
+        body: "Manage multiple pharmacies and review their operations from a single environment. The platform covers the global and pharmacy-specific product catalogs, product categories, inventory, incoming orders, collections, advertisements and promotions, as well as sales and operational reports.",
+      },
+      commerce: {
+        title: "E-commerce and in-store sales",
+        body: "The web storefront allows customers to select a pharmacy, browse categories and products, search for items, review product details, choose quantities, add items to a cart and place an order. The system also supports purchases made directly at pharmacy locations, including payment and order fulfillment.",
+      },
+      customer: {
+        title: "Customer mobile application",
+        body: "Customers can browse available pharmacies, select a location, search and filter products by category, view promotional banners and product details, manage their cart and complete checkout. They can also review order status and follow delivery progress.",
+      },
+      payments: {
+        title: "Payments and collections",
+        body: "The commerce workflow covers digital payments through Stripe and PayPal, as well as direct payment at a pharmacy. The administration panel centralizes payment and transaction information associated with orders for monitoring and reporting.",
+      },
+      delivery: {
+        title: "Courier mobile application",
+        body: "The delivery application allows couriers to review assigned orders, identify the pickup pharmacy and customer destination, view delivery routes and update dispatch progress until the delivery is completed.",
+      },
+      workflow: {
+        title: "End-to-end operational workflow",
+        body: "The process connects pharmacy and product selection with order creation, payment, receipt of the order in the administration panel, preparation and dispatch. Orders can be fulfilled through home delivery or pharmacy pickup. The visuals and sample data are illustrative and do not represent original enterprise assets or actual business metrics.",
+      },
+    },
     projectDetails: {
       beautybooking: 'A mobile platform for browsing services and service providers, and managing appointments at barbershops, hair salons, beauty centers and nail studios.',
       medicalcalendar: 'A mobile application for organizing medical appointments through a calendar of consultations with healthcare professionals.',
       foodapp: 'Contribution to mobile projects in the food industry. Specific workflows and features will be documented after reviewing the original projects.',
-      farmaplus: 'A business system for pharmacy operations, including medicine inventory and sales workflows.',
+      farmaplus: "FarmaPlus is an independent visual reconstruction of an integrated multi-pharmacy commerce platform. Its purpose is to connect a pharmacy network with customers and couriers through a centralized administration panel, a web e-commerce storefront, and two mobile applications: one for customers and one for deliveries. The system covers both digital purchases and orders placed and fulfilled directly at pharmacy locations.",
       aquamanager: 'A management system for water distribution operations, including customers, orders, routes and billing.',
       creditflow: 'A system for organizing loans, payment schedules and collections.',
       deliverygo: 'A platform focused on managing orders, deliveries and route tracking.',
@@ -99,7 +138,7 @@ export default {
       },
       farmaplus: {
         title: 'Pharmacy System',
-        description: 'Pharmacy management, inventory and sales.',
+        description: "Pharmacy network, e-commerce, order management and mobile applications.",
       },
       aquamanager: {
         title: 'Water Distribution',

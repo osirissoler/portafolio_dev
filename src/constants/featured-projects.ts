@@ -30,14 +30,37 @@ export const projectGallery = [
   { file: 'module-02.png', key: 'module' },
 ] as const;
 
+export const pharmacyGallery = [
+  { file: 'admin/dashboard.png', key: 'pharmacyDashboard' },
+  { file: 'admin/products.png', key: 'pharmacyProducts' },
+  { file: 'admin/inventory.png', key: 'pharmacyInventory' },
+  { file: 'admin/orders.png', key: 'pharmacyOrders' },
+  { file: 'admin/payments.png', key: 'pharmacyPayments' },
+  { file: 'customer-app/login.png', key: 'customerLogin' },
+  { file: 'customer-app/home.png', key: 'customerHome' },
+  { file: 'customer-app/product.png', key: 'customerProduct' },
+  { file: 'customer-app/cart.png', key: 'customerCart' },
+  { file: 'customer-app/checkout.png', key: 'customerCheckout' },
+  { file: 'customer-app/tracking.png', key: 'customerTracking' },
+  { file: 'delivery-app/home.png', key: 'courierHome' },
+  { file: 'delivery-app/route.png', key: 'courierRoute' },
+] as const;
+
 export interface ProjectDetails {
+  cover?: string;
+  descriptionSections?: readonly string[];
   technologies: readonly string[];
   images: readonly { file: string; key: string }[];
 }
 
 // Only add technologies once the original stack or reconstruction stack is confirmed.
 export const projectDetails: Record<FeaturedProject['id'], ProjectDetails> = {
-  farmaplus: { technologies: [], images: projectGallery },
+  farmaplus: {
+    cover: 'logo.png',
+    technologies: [],
+    images: pharmacyGallery,
+    descriptionSections: ['admin', 'commerce', 'customer', 'payments', 'delivery', 'workflow'],
+  },
   aquamanager: { technologies: [], images: projectGallery },
   creditflow: { technologies: [], images: projectGallery },
   deliverygo: { technologies: [], images: projectGallery },

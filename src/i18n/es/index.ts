@@ -47,17 +47,56 @@ export default {
     technologiesPending: 'Tecnologías pendientes de confirmar.',
     galleryNotice: 'Presentación ilustrativa del portafolio. No incluye activos empresariales originales.',
     galleryLabels: {
+      pharmacyDashboard: "Dashboard",
+      pharmacyProducts: "Productos",
+      pharmacyInventory: "Inventario",
+      pharmacyOrders: "Pedidos",
+      pharmacyPayments: "Pagos",
+      customerLogin: "Cliente · Acceso",
+      customerHome: "Cliente · Inicio",
+      customerProduct: "Cliente · Producto",
+      customerCart: "Cliente · Carrito",
+      customerCheckout: "Cliente · Pago",
+      customerTracking: "Cliente · Seguimiento",
+      courierHome: "Repartidor · Inicio",
+      courierRoute: "Repartidor · Ruta",
       homeScreen: 'Pantalla principal',
       cover: 'Portada',
       login: 'Acceso',
       dashboard: 'Panel',
       module: 'Módulo',
     },
+    pharmacySections: {
+      admin: {
+        title: "Panel administrativo centralizado",
+        body: "Permite administrar múltiples farmacias y consultar su operación desde un único entorno. Incluye gestión del catálogo general y por farmacia, categorías de productos, inventario, solicitudes de pedidos, cobros, anuncios y promociones, así como reportes de ventas y operación.",
+      },
+      commerce: {
+        title: "Comercio electrónico y ventas presenciales",
+        body: "La tienda web permite seleccionar una farmacia, explorar sus categorías y productos, buscar artículos, consultar sus detalles, elegir cantidades, agregar productos al carrito y formalizar una orden. También contempla la compra directa en el establecimiento, con cobro y despacho del pedido.",
+      },
+      customer: {
+        title: "Aplicación móvil para clientes",
+        body: "Ofrece acceso a las farmacias disponibles, selección de sucursal, buscador, categorías, anuncios promocionales, catálogo, detalles de productos, carrito y proceso de pago. El cliente puede consultar el estado de su orden y seguir el progreso de la entrega.",
+      },
+      payments: {
+        title: "Gestión de pagos y cobros",
+        body: "El flujo comercial contempla pagos digitales mediante Stripe y PayPal, además del pago directo en la farmacia. El panel administrativo reúne la información de cobros y transacciones asociadas a las órdenes para facilitar su seguimiento y consulta en reportes.",
+      },
+      delivery: {
+        title: "Aplicación móvil para repartidores",
+        body: "La aplicación de entregas permite consultar los pedidos asignados, identificar la farmacia de recogida y el destino del cliente, visualizar la ruta de entrega y actualizar el progreso del despacho hasta completar la entrega.",
+      },
+      workflow: {
+        title: "Flujo integral de la operación",
+        body: "El proceso conecta la selección de farmacia y productos con la creación de la orden, el pago, la recepción de la solicitud en el panel, la preparación y el despacho. Las solicitudes pueden finalizar con la entrega a domicilio o con el retiro del producto en la farmacia. Las imágenes y los datos de ejemplo son ilustrativos; no representan métricas ni recursos del sistema empresarial original.",
+      },
+    },
     projectDetails: {
       beautybooking: 'Plataforma móvil para consultar información de servicios y de los profesionales que los ofrecen, y gestionar citas y turnos en barberías, peluquerías, salones de belleza y centros de uñas.',
       medicalcalendar: 'Aplicación móvil orientada a organizar citas médicas mediante un calendario de turnos con profesionales de la salud.',
       foodapp: 'Participación en proyectos móviles relacionados con el sector de comida. Los flujos y funcionalidades concretos se detallarán al revisar los proyectos originales.',
-      farmaplus: 'Sistema empresarial para operaciones farmacéuticas, incluyendo inventario de medicamentos y flujos de venta.',
+      farmaplus: "FarmaPlus presenta una reconstrucción visual independiente de una plataforma integral de comercio farmacéutico multicomercio. Su objetivo es conectar una red de farmacias con consumidores y repartidores mediante un panel administrativo centralizado, una tienda web de comercio electrónico y dos aplicaciones móviles: una para clientes y otra para entregas. El sistema contempla tanto las compras digitales como las órdenes realizadas y despachadas directamente en los establecimientos.",
       aquamanager: 'Sistema de gestión para operaciones de distribución de agua, incluyendo clientes, pedidos, rutas y facturación.',
       creditflow: 'Sistema para organizar préstamos, calendarios de pagos y cobros.',
       deliverygo: 'Plataforma enfocada en la gestión de pedidos, entregas y seguimiento de rutas.',
@@ -99,7 +138,7 @@ export default {
       },
       farmaplus: {
         title: 'Sistema de farmacia',
-        description: 'Gestión farmacéutica, inventario y ventas.',
+        description: "Red de farmacias, comercio electrónico, pedidos y aplicaciones móviles.",
       },
       aquamanager: {
         title: 'Distribución de agua',
