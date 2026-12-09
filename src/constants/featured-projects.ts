@@ -7,6 +7,19 @@ export const featuredProjects = [
   { id: 'icpstudio', icon: 'desktop_windows', color: '#f59e0b', category: 'desktop' },
 ] as const;
 
+export const mobileProjects = [
+  { id: 'beautybooking', icon: 'content_cut', color: '#ec4899', category: 'beauty' },
+  { id: 'medicalcalendar', icon: 'medical_services', color: '#14b8a6', category: 'healthcare' },
+  { id: 'foodapp', icon: 'restaurant', color: '#f59e0b', category: 'food' },
+] as const;
+
+export const mobileGallery = [
+  { file: 'cover.png', key: 'cover' },
+  { file: 'home.png', key: 'homeScreen' },
+  { file: 'module-01.png', key: 'module' },
+  { file: 'module-02.png', key: 'module' },
+] as const;
+
 export const projectGallery = [
   { file: 'cover.png', key: 'cover' },
   { file: 'login.png', key: 'login' },
@@ -21,17 +34,21 @@ export interface ProjectDetails {
 }
 
 // Only add technologies once the original stack or reconstruction stack is confirmed.
-export const projectDetails: Record<(typeof featuredProjects)[number]['id'], ProjectDetails> = {
+export const projectDetails: Record<FeaturedProject['id'], ProjectDetails> = {
   farmaplus: { technologies: [], images: projectGallery },
   aquamanager: { technologies: [], images: projectGallery },
   creditflow: { technologies: [], images: projectGallery },
   deliverygo: { technologies: [], images: projectGallery },
   serviceconnect: { technologies: [], images: projectGallery },
   icpstudio: { technologies: [], images: projectGallery },
+  beautybooking: { technologies: [], images: mobileGallery },
+  medicalcalendar: { technologies: [], images: mobileGallery },
+  foodapp: { technologies: [], images: mobileGallery },
 };
 
 export function projectImageUrl(id: string, file: string) {
   return import.meta.env.BASE_URL + 'images/projects/' + id + '/' + file;
 }
 
-export type FeaturedProject = (typeof featuredProjects)[number];
+export type FeaturedProject = (typeof featuredProjects)[number] | (typeof mobileProjects)[number];
+export function isMobileProject(id: string) { return mobileProjects.some((project) => project.id === id); }

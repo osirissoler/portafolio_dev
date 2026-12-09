@@ -16,8 +16,8 @@
               <q-carousel
                 v-model="active"
                 animated swipeable arrows infinite
-                height="clamp(210px, 36vw, 420px)"
-                class="project-carousel"
+                :height="isMobileProject(project.id) ? 'clamp(320px, 48vh, 540px)' : 'clamp(210px, 36vw, 420px)'"
+                class="project-carousel" :class="{ 'mobile-carousel': isMobileProject(project.id) }"
                 :prev-icon="'chevron_left'"
                 :next-icon="'chevron_right'"
               >
@@ -76,7 +76,7 @@ import { computed, ref, watch } from 'vue';
 import { useQuasar } from 'quasar';
 import { useI18n } from 'vue-i18n';
 import TechnologyLogo from '@/components/TechnologyLogo.vue';
-import { projectDetails, projectImageUrl, type FeaturedProject } from '@/constants/featured-projects';
+import { isMobileProject, projectDetails, projectImageUrl, type FeaturedProject } from '@/constants/featured-projects';
 
 const props = defineProps<{ project: FeaturedProject }>();
 const open = defineModel<boolean>({ required: true });
@@ -135,4 +135,5 @@ watch(open, (visible) => {
   .project-carousel { aspect-ratio: auto; }
   .dialog-header { padding: 16px; }
 }
+.mobile-carousel { aspect-ratio: auto; }
 </style>

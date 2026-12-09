@@ -36,6 +36,10 @@ export default {
     languageNames: 'Inglés y español',
   },
   featured: {
+    mobileTitle: 'Aplicaciones',
+    mobileAccent: 'móviles',
+    mobileSubtitle: 'He participado en más de 20 proyectos móviles. Explora una selección de aplicaciones de distintos sectores.',
+    mobileCarousel: 'Galería de aplicaciones móviles',
     details: 'Ver proyecto',
     closeDetails: 'Cerrar proyecto',
     enlarge: 'Pantalla completa',
@@ -44,12 +48,16 @@ export default {
     technologiesPending: 'Tecnologías pendientes de confirmar.',
     galleryNotice: 'Presentación ilustrativa del portafolio. No incluye activos empresariales originales.',
     galleryLabels: {
+      homeScreen: 'Pantalla principal',
       cover: 'Portada',
       login: 'Acceso',
       dashboard: 'Panel',
       module: 'Módulo',
     },
     projectDetails: {
+      beautybooking: 'Plataforma móvil para consultar información de servicios y de los profesionales que los ofrecen, y gestionar citas y turnos en barberías, peluquerías, salones de belleza y centros de uñas.',
+      medicalcalendar: 'Aplicación móvil orientada a organizar citas médicas mediante un calendario de turnos con profesionales de la salud.',
+      foodapp: 'Participación en proyectos móviles relacionados con el sector de comida. Los flujos y funcionalidades concretos se detallarán al revisar los proyectos originales.',
       farmaplus: 'Sistema empresarial para operaciones farmacéuticas, incluyendo inventario de medicamentos y flujos de venta.',
       aquamanager: 'Sistema de gestión para operaciones de distribución de agua, incluyendo clientes, pedidos, rutas y facturación.',
       creditflow: 'Sistema para organizar préstamos, calendarios de pagos y cobros.',
@@ -67,6 +75,9 @@ export default {
     demoTag: 'Presentación',
     demoSoon: 'Demo próximamente',
     categories: {
+      beauty: 'Belleza y cuidado personal',
+      healthcare: 'Salud',
+      food: 'Gastronomía',
       pharmacy: 'Farmacia',
       water: 'Distribución de agua',
       finance: 'Finanzas',
@@ -75,6 +86,18 @@ export default {
       desktop: 'Escritorio',
     },
     items: {
+      beautybooking: {
+        title: 'Reservas de belleza',
+        description: 'Citas para barberías, salones y centros de uñas.',
+      },
+      medicalcalendar: {
+        title: 'Calendario Médico',
+        description: 'Calendario de citas y turnos con médicos.',
+      },
+      foodapp: {
+        title: 'Aplicaciones de comida',
+        description: 'Experiencia en aplicaciones móviles del sector gastronómico.',
+      },
       farmaplus: {
         title: 'Sistema de farmacia',
         description: 'Gestión farmacéutica, inventario y ventas.',
@@ -126,7 +149,7 @@ export default {
       validation: 'Validación',
       evolution: 'Entrega y evolución',
     },
-    bio: 'Soy Osiris Soler, desarrollador de software en República Dominicana. He participado en más de 30 proyectos de sistemas empresariales y aplicaciones.',
+    bio: 'Soy Osiris Soler, desarrollador de software en República Dominicana. He participado en más de 30 proyectos de sistemas empresariales y aplicaciones, incluyendo más de 20 proyectos de aplicaciones móviles.',
     approach: 'Me interesa comprender las necesidades reales de los negocios y convertirlas en soluciones digitales prácticas, mientras continúo fortaleciendo mis habilidades técnicas.',
     experience: 'Mi trayectoria incluye trabajos en gestión de farmacias, sistemas de préstamos, distribución de agua, plataformas de delivery y aplicaciones de servicios. Estos proyectos me han permitido conocer cómo el software contribuye a distintas operaciones empresariales.',
     development: 'Actualmente estoy ampliando mis conocimientos en desarrollo backend, bases de datos, infraestructura en la nube, automatización y arquitectura de software. Valoro el aprendizaje mediante la práctica y la evaluación de herramientas según las necesidades reales.',

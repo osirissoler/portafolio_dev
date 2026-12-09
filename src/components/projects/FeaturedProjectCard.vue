@@ -12,7 +12,7 @@
       </div>
     </q-card-section>
 
-    <div class="project-card__preview">
+    <div class="project-card__preview" :class="{ 'mobile-preview': isMobileProject(project.id) }">
       <img
         v-if="!imageUnavailable"
         :src="imageSrc"
@@ -41,7 +41,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
-import type { FeaturedProject } from '@/constants/featured-projects';
+import { isMobileProject, type FeaturedProject } from '@/constants/featured-projects';
 
 const emit = defineEmits<{ open: [] }>();
 const props = defineProps<{ project: FeaturedProject }>();
@@ -149,4 +149,7 @@ const imageSrc = computed(
     transform: none;
   }
 }
+
+.mobile-preview { aspect-ratio: 4 / 5; }
+.mobile-preview img { object-fit: contain; }
 </style>

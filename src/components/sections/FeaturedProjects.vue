@@ -1,12 +1,12 @@
 <template>
-  <section id="projects" aria-labelledby="featured-title" class="featured-projects">
+  <section  :id="mobile ? 'mobile-projects' : 'projects'" :aria-labelledby="mobile ? 'mobile-title' : 'featured-title'" class="featured-projects">
     <div class="row items-center justify-between q-col-gutter-sm" data-reveal>
       <div class="col-12 col-sm">
-        <h2 id="featured-title" class="featured-title row items-center no-wrap">
-          <q-icon name="grid_view" class="featured-icon" />
-          <span>{{ t('featured.title') }} <span class="featured-accent">{{ t('featured.titleAccent') }}</span></span>
+        <h2  :id="mobile ? 'mobile-title' : 'featured-title'" class="featured-title row items-center no-wrap">
+          <q-icon :name="mobile ? 'smartphone' : 'grid_view'" class="featured-icon" />
+          <span>{{ t(mobile ? 'featured.mobileTitle' : 'featured.title') }} <span class="featured-accent">{{ t(mobile ? 'featured.mobileAccent' : 'featured.titleAccent') }}</span></span>
         </h2>
-        <p class="featured-subtitle">{{ t('featured.subtitle') }}</p>
+        <p class="featured-subtitle">{{ t(mobile ? 'featured.mobileSubtitle' : 'featured.subtitle') }}</p>
       </div>
       <div class="col-auto row items-center no-wrap q-gutter-sm">
         <q-btn
@@ -33,10 +33,10 @@
       class="featured-track row no-wrap"
       tabindex="0"
       role="region"
-      :aria-label="t('featured.carousel')"
+      :aria-label="t(mobile ? 'featured.mobileCarousel' : 'featured.carousel')"
       @scroll.passive="updateScroll"
     >
-      <div v-for="project in featuredProjects" :key="project.id" class="featured-slide" data-reveal>
+      <div v-for="project in projects" :key="project.id" class="featured-slide" :class="{ 'featured-slide--mobile': mobile }" data-reveal>
         <FeaturedProjectCard :project="project" @open="openProject(project)" />
       </div>
     </div>
@@ -45,12 +45,14 @@
 </template>
 
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted, ref } from 'vue';
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { featuredProjects, type FeaturedProject } from '@/constants/featured-projects';
+import { featuredProjects, mobileProjects, type FeaturedProject } from '@/constants/featured-projects';
 import ProjectDetailsDialog from '@/components/projects/ProjectDetailsDialog.vue';
 import FeaturedProjectCard from '@/components/projects/FeaturedProjectCard.vue';
 
+const props = defineProps<{ mobile?: boolean }>();
+const projects = computed(() => props.mobile ? mobileProjects : featuredProjects);
 const { t } = useI18n({ useScope: 'global' });
 const selectedProject = ref<FeaturedProject | null>(null);
 const dialogOpen = ref(false);
@@ -160,4 +162,9 @@ onBeforeUnmount(() => observer?.disconnect());
     max-width: 300px;
   }
 }
+
+.featured-slide--mobile { flex-basis: calc((100% - 64px) / 5); }
+@media (max-width: $breakpoint-md-max) { .featured-slide--mobile { flex-basis: calc((100% - 48px) / 4); } }
+@media (max-width: $breakpoint-sm-max) { .featured-slide--mobile { flex-basis: calc((100% - 32px) / 3); } }
+@media (max-width: $breakpoint-xs-max) { .featured-slide--mobile { flex-basis: 82%; } }
 </style>
