@@ -1,5 +1,15 @@
-# Project gallery assets
+# Project images
 
-Each project directory accepts cover.png, login.png, dashboard.png, module-01.png and module-02.png. Configure additional images and confirmed technologies in src/constants/featured-projects.ts. Missing images show placeholders. Use only authorized or independently reconstructed visuals.
+Store each project's approved screenshots and visual assets in its own directory:
 
-Mobile galleries use cover.png, home.png, module-01.png and module-02.png. Prefer portrait screenshots or a phone mockup cover. Update the metadata as the original projects are reviewed.
+- pharmacy-system/
+- water-distribution/
+- loan-system/
+- delivery-app/
+- service-app/
+- icp-studio/
+- beauty-booking/
+- medical-calendar/
+- food-application/
+
+Use cover.png for the featured card. Add approved gallery filenames in src/constants/featured-projects.ts. Keep original employer assets and confidential data out of the repository.

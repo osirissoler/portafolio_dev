@@ -41,14 +41,14 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { isMobileProject, type FeaturedProject } from '@/constants/featured-projects';
+import { isMobileProject, projectImageUrl, type FeaturedProject } from '@/constants/featured-projects';
 
 const emit = defineEmits<{ open: [] }>();
 const props = defineProps<{ project: FeaturedProject }>();
 const { t } = useI18n({ useScope: 'global' });
 const imageUnavailable = ref(false);
 const imageSrc = computed(
-  () => import.meta.env.BASE_URL + 'images/projects/' + props.project.id + '/cover.png',
+  () => projectImageUrl(props.project.id, 'cover.png'),
 );
 </script>
 

@@ -48,8 +48,20 @@ export const projectDetails: Record<FeaturedProject['id'], ProjectDetails> = {
   foodapp: { technologies: [], images: mobileGallery },
 };
 
-export function projectImageUrl(id: string, file: string) {
-  return import.meta.env.BASE_URL + 'images/projects/' + id + '/' + file;
+export const projectImageFolders: Record<FeaturedProject['id'], string> = {
+  farmaplus: 'pharmacy-system',
+  aquamanager: 'water-distribution',
+  creditflow: 'loan-system',
+  deliverygo: 'delivery-app',
+  serviceconnect: 'service-app',
+  icpstudio: 'icp-studio',
+  beautybooking: 'beauty-booking',
+  medicalcalendar: 'medical-calendar',
+  foodapp: 'food-application',
+};
+
+export function projectImageUrl(id: FeaturedProject['id'], file: string) {
+  return import.meta.env.BASE_URL + 'images/projects/' + projectImageFolders[id] + '/' + file;
 }
 
 export type FeaturedProject = (typeof featuredProjects)[number];
