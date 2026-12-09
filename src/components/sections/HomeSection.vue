@@ -239,4 +239,15 @@ const imageUnavailable = ref(false);
     margin-bottom: 18px;
   }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .portfolio-hero__copy > * { animation: hero-enter 480ms cubic-bezier(.2,.7,.2,1) both; }
+  .portfolio-hero__copy > :nth-child(2) { animation-delay: 60ms; }
+  .portfolio-hero__copy > :nth-child(3) { animation-delay: 120ms; }
+  .portfolio-hero__copy > :nth-child(4) { animation-delay: 180ms; }
+  .portfolio-hero__copy > :nth-child(5) { animation-delay: 240ms; }
+  .portfolio-hero__image { animation: hero-image-enter 650ms ease-out both; }
+}
+@keyframes hero-enter { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes hero-image-enter { from { opacity: 0; } to { opacity: 1; } }
 </style>

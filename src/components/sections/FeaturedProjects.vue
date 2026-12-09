@@ -1,6 +1,6 @@
 <template>
   <section id="projects" aria-labelledby="featured-title" class="featured-projects">
-    <div class="row items-center justify-between q-col-gutter-sm">
+    <div class="row items-center justify-between q-col-gutter-sm" data-reveal>
       <div class="col-12 col-sm">
         <h2 id="featured-title" class="featured-title row items-center no-wrap">
           <q-icon name="grid_view" class="featured-icon" />
@@ -36,7 +36,7 @@
       :aria-label="t('featured.carousel')"
       @scroll.passive="updateScroll"
     >
-      <div v-for="project in featuredProjects" :key="project.id" class="featured-slide">
+      <div v-for="project in featuredProjects" :key="project.id" class="featured-slide" data-reveal>
         <FeaturedProjectCard :project="project" />
       </div>
     </div>
@@ -123,7 +123,7 @@ onBeforeUnmount(() => observer?.disconnect());
   scroll-padding-inline: 8px;
   scroll-snap-type: x proximity;
   scrollbar-width: thin;
-  scrollbar-color: var(--portfolio-active) transparent;
+  scrollbar-color: #8b5cf6 transparent;
   overscroll-behavior-inline: contain;
 }
 

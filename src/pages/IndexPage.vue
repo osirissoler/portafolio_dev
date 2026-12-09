@@ -1,22 +1,30 @@
 <template>
   <q-page class="portfolio-home">
-    <HomeSection />
-    <div class="portfolio-container">
-      <ExperienceHighlights />
-      <FeaturedProjects />
-      <PortfolioSection section-id="skills" :title="t('nav.skills')" />
-      <PortfolioSection section-id="about" :title="t('nav.about')" />
-      <PortfolioSection section-id="contact" :title="t('nav.contact')" />
+    <div ref="pageRoot">
+      <HomeSection />
+      <div class="portfolio-container">
+        <div data-reveal><ExperienceHighlights /></div>
+        <FeaturedProjects />
+        <TechnologySection />
+        <AboutSection />
+        <ContactSection />
+      </div>
     </div>
+    <ScrollProgress />
   </q-page>
 </template>
 
 <script setup lang="ts">
-import { useI18n } from 'vue-i18n';
+import { ref } from 'vue';
+import HomeSection from '@/components/sections/HomeSection.vue';
 import ExperienceHighlights from '@/components/sections/ExperienceHighlights.vue';
 import FeaturedProjects from '@/components/sections/FeaturedProjects.vue';
-import HomeSection from '@/components/sections/HomeSection.vue';
-import PortfolioSection from '@/components/sections/PortfolioSection.vue';
+import TechnologySection from '@/components/sections/TechnologySection.vue';
+import AboutSection from '@/components/sections/AboutSection.vue';
+import ContactSection from '@/components/sections/ContactSection.vue';
+import ScrollProgress from '@/components/ScrollProgress.vue';
+import { useScrollReveal } from '@/composables/useScrollReveal';
 
-const { t } = useI18n({ useScope: 'global' });
+const pageRoot = ref<HTMLElement | null>(null);
+useScrollReveal(pageRoot);
 </script>
