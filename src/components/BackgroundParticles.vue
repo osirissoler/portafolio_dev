@@ -42,7 +42,7 @@ let particles: Particle[] = [];
 let meteors: Meteor[] = [];
 
 const darkPalette = ['192,132,252', '96,165,250', '103,232,249', '241,245,249'];
-const lightPalette = ['109,40,217', '37,99,235', '8,145,178', '99,102,241'];
+const lightPalette = ['91,33,182', '29,78,216', '14,116,144', '79,70,229'];
 const random = (min: number, max: number) => min + Math.random() * (max - min);
 
 function resize() {
@@ -59,7 +59,7 @@ function resize() {
   particles = Array.from({ length: count }, () => ({
     x: random(0, width),
     y: random(0, height),
-    radius: random(0.7, 2.1),
+    radius: random(0.9, 2.6),
     vx: random(-8, 13),
     vy: random(7, 24),
     phase: random(0, Math.PI * 2),
@@ -79,8 +79,8 @@ function spawnMeteor() {
     vx: direction * speed * (sideways ? 0.92 : 0.46),
     vy: speed * (sideways ? 0.25 : 0.88),
     age: 0,
-    life: random(0.65, 1.3),
-    length: random(35, width < 600 ? 75 : 115),
+    life: random(0.9, 1.6),
+    length: random(55, width < 600 ? 100 : 165),
     color: Math.floor(random(0, 4)),
   });
 }
@@ -100,7 +100,7 @@ function draw(dt: number) {
     if (p.y > height + 5) p.y = -5;
 
     const color = palette[p.color] ?? palette[0];
-    const alpha = (0.56 + 0.28 * Math.sin(elapsed * 1.5 + p.phase)) * (dark ? 0.95 : 0.65);
+    const alpha = (0.56 + 0.28 * Math.sin(elapsed * 1.5 + p.phase)) * (dark ? 0.95 : 1.12);
     context.fillStyle = 'rgba(' + color + ',' + alpha + ')';
     context.beginPath();
     context.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
@@ -118,7 +118,7 @@ function draw(dt: number) {
     star.x += star.vx * dt;
     star.y += star.vy * dt;
     const fade = Math.max(0, Math.sin(Math.PI * Math.min(1, star.age / star.life)));
-    const alpha = fade * (dark ? 0.95 : 0.65);
+    const alpha = fade * (dark ? 0.95 : 1);
     const speed = Math.hypot(star.vx, star.vy);
     const tx = star.x - star.vx / speed * star.length;
     const ty = star.y - star.vy / speed * star.length;
@@ -127,7 +127,7 @@ function draw(dt: number) {
     gradient.addColorStop(0, 'rgba(' + color + ',0)');
     gradient.addColorStop(1, 'rgba(' + color + ',' + alpha + ')');
     context.strokeStyle = gradient;
-    context.lineWidth = dark ? 2 : 1.5;
+    context.lineWidth = dark ? 2.4 : 3;
     context.lineCap = 'round';
     context.beginPath();
     context.moveTo(tx, ty);
@@ -135,7 +135,7 @@ function draw(dt: number) {
     context.stroke();
     context.fillStyle = 'rgba(' + color + ',' + alpha + ')';
     context.beginPath();
-    context.arc(star.x, star.y, 2, 0, Math.PI * 2);
+    context.arc(star.x, star.y, dark ? 2.6 : 3.2, 0, Math.PI * 2);
     context.fill();
   }
   meteors = meteors.filter((star) => star.age < star.life);
@@ -147,10 +147,10 @@ function tick(now: number) {
   last = now;
   elapsed += dt;
   if (elapsed >= nextMeteor) {
-    if (!burstRemaining) burstRemaining = Math.floor(random(2, 5));
+    if (!burstRemaining) burstRemaining = Math.floor(random(4, 8));
     spawnMeteor();
     burstRemaining--;
-    nextMeteor = elapsed + (burstRemaining ? random(0.25, 0.8) : random(3, 7));
+    nextMeteor = elapsed + (burstRemaining ? random(0.12, 0.35) : random(1.2, 2.8));
   }
   draw(dt);
   frame = window.requestAnimationFrame(tick);
