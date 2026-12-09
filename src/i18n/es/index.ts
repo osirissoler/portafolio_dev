@@ -36,6 +36,8 @@ export default {
     languageNames: 'Inglés y español',
   },
   featured: {
+    pauseAuto: "Pausar desplazamiento automático",
+    resumeAuto: "Reanudar desplazamiento automático",
     mobileTag: "Aplicación móvil",
     details: 'Ver proyecto',
     closeDetails: 'Cerrar proyecto',

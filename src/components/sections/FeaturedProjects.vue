@@ -1,5 +1,5 @@
 <template>
-  <section id="projects" aria-labelledby="featured-title" class="featured-projects">
+  <section id="projects" aria-labelledby="featured-title" class="featured-projects" @mouseenter="hovered = true" @mouseleave="hovered = false" @focusin="focused = true" @focusout="onFocusOut">
     <div class="row items-center justify-between q-col-gutter-sm" data-reveal>
       <div class="col-12 col-sm">
         <h2 id="featured-title" class="featured-title row items-center no-wrap">
@@ -9,12 +9,12 @@
         <p class="featured-subtitle">{{ t('featured.subtitle') }}</p>
       </div>
       <div class="col-auto row items-center no-wrap q-gutter-sm">
+        <q-btn round flat :icon="paused ? 'play_arrow' : 'pause'" :aria-label="t(paused ? 'featured.resumeAuto' : 'featured.pauseAuto')" :aria-pressed="paused" @click="paused = !paused" />
         <q-btn
           round
           flat
           icon="chevron_left"
           :aria-label="t('featured.previous')"
-          :disable="!canScrollBack"
           @click="scrollCards(-1)"
         />
         <q-btn
@@ -22,7 +22,6 @@
           flat
           icon="chevron_right"
           :aria-label="t('featured.next')"
-          :disable="!canScrollForward"
           @click="scrollCards(1)"
         />
       </div>
@@ -34,10 +33,14 @@
       tabindex="0"
       role="region"
       :aria-label="t('featured.carousel')"
-      @scroll.passive="updateScroll"
+      @scroll.passive="onScroll"
+      @pointerdown="interacting = true"
+      @wheel.passive="deferAuto"
+      @keydown.left.self.prevent="scrollCards(-1)"
+      @keydown.right.self.prevent="scrollCards(1)"
     >
-      <div v-for="project in featuredProjects" :key="project.id" class="featured-slide" data-reveal>
-        <FeaturedProjectCard :project="project" @open="openProject(project)" />
+      <div v-for="(project, index) in loopProjects" :key="index + '-' + project.id" class="featured-slide">
+        <FeaturedProjectCard :project="project" :tabindex="index >= count && index < count * 2 ? 0 : -1" @open="openProject(project)" />
       </div>
     </div>
     <ProjectDetailsDialog v-if="selectedProject" :key="selectedProject.id" v-model="dialogOpen" :project="selectedProject" />
@@ -59,37 +62,137 @@ function openProject(project: FeaturedProject) {
   dialogOpen.value = true;
 }
 const track = ref<HTMLElement | null>(null);
-const canScrollBack = ref(false);
-const canScrollForward = ref(false);
-let observer: ResizeObserver | undefined;
+const count = featuredProjects.length;
+const loopProjects = [...featuredProjects, ...featuredProjects, ...featuredProjects];
+const hovered = ref(false);
+const focused = ref(false);
+const interacting = ref(false);
+const paused = ref(false);
+let resizeObserver: ResizeObserver | undefined;
+let visibilityObserver: IntersectionObserver | undefined;
+let motion: MediaQueryList | undefined;
+let visible = true;
+let frame = 0;
+let previousTime = 0;
+let position = 0;
+let cycle = 0;
+let resumeAt = 0;
+let initialized = false;
+let manualTarget: number | null = null;
+let writing = false;
 
-function updateScroll() {
+function normalize(value: number) {
+  if (cycle <= 0) return value;
+  return ((value % cycle) + cycle) % cycle + cycle;
+}
+
+function measure() {
   const el = track.value;
   if (!el) return;
-  canScrollBack.value = el.scrollLeft > 2;
-  canScrollForward.value = el.scrollLeft + el.clientWidth < el.scrollWidth - 2;
+  const first = el.children.item(0);
+  const second = el.children.item(count);
+  if (!first || !second) return;
+  const oldCycle = cycle;
+  cycle = second.getBoundingClientRect().left - first.getBoundingClientRect().left;
+  if (cycle <= 0) return;
+  position = initialized && oldCycle > 0 ? normalize(position / oldCycle * cycle) : cycle;
+  initialized = true;
+  manualTarget = null;
+  el.scrollLeft = position;
+}
+
+function onFocusOut(event: FocusEvent) {
+  const section = event.currentTarget as HTMLElement;
+  focused.value = event.relatedTarget instanceof Node && section.contains(event.relatedTarget);
+}
+
+function deferAuto() {
+  manualTarget = null;
+  resumeAt = performance.now() + 1800;
+}
+
+function releasePointer() {
+  if (!interacting.value) return;
+  interacting.value = false;
+  deferAuto();
+}
+
+function onScroll() {
+  const el = track.value;
+  if (!el || !initialized || writing) return;
+  // Ignore scroll events emitted by our own frame writes (rounded on some browsers).
+  if (Math.abs(el.scrollLeft - position) < 1.1) return;
+  position = el.scrollLeft;
+  if (!interacting.value && (position < cycle || position >= cycle * 2)) {
+    position = normalize(position);
+    el.scrollLeft = position;
+  }
+  deferAuto();
 }
 
 function scrollCards(direction: number) {
   const el = track.value;
-  if (!el) return;
-  const slide = el.querySelector<HTMLElement>('.featured-slide');
-  const step = (slide?.getBoundingClientRect().width ?? 260) + 16;
-  el.scrollBy({
-    left: step * direction,
-    behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
-  });
+  if (!el || cycle <= 0) return;
+  const step = cycle / count;
+  position = normalize(el.scrollLeft);
+  el.scrollLeft = position;
+  resumeAt = performance.now() + 1800;
+  if (motion?.matches) {
+    position = normalize(position + step * direction);
+    el.scrollLeft = position;
+  } else {
+    manualTarget = position + step * direction;
+  }
+}
+
+function animate(now: number) {
+  const el = track.value;
+  const dt = previousTime ? Math.min((now - previousTime) / 1000, 0.05) : 0;
+  previousTime = now;
+  if (el && initialized && !document.hidden && visible && !interacting.value && !dialogOpen.value) {
+    if (manualTarget !== null) {
+      const delta = manualTarget - position;
+      const step = Math.sign(delta) * Math.min(Math.abs(delta), Math.max(1, Math.abs(delta) * dt * 12));
+      position += step;
+      if (Math.abs(manualTarget - position) < 1) {
+        position = normalize(manualTarget);
+        manualTarget = null;
+      }
+    } else if (!hovered.value && !focused.value && !paused.value && !motion?.matches && now >= resumeAt) {
+      position = normalize(position + 34 * dt);
+    }
+    if (Math.abs(el.scrollLeft - position) >= 0.5) {
+      writing = true;
+      el.scrollLeft = position;
+      writing = false;
+    }
+  }
+  frame = requestAnimationFrame(animate);
 }
 
 onMounted(() => {
-  updateScroll();
+  motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  measure();
   if (track.value) {
-    observer = new ResizeObserver(updateScroll);
-    observer.observe(track.value);
+    resizeObserver = new ResizeObserver(measure);
+    resizeObserver.observe(track.value);
+    if ('IntersectionObserver' in window) {
+      visibilityObserver = new IntersectionObserver(([entry]) => { visible = entry?.isIntersecting ?? false; });
+      visibilityObserver.observe(track.value);
+    }
   }
+  window.addEventListener('pointerup', releasePointer);
+  window.addEventListener('pointercancel', releasePointer);
+  frame = requestAnimationFrame(animate);
 });
 
-onBeforeUnmount(() => observer?.disconnect());
+onBeforeUnmount(() => {
+  cancelAnimationFrame(frame);
+  resizeObserver?.disconnect();
+  visibilityObserver?.disconnect();
+  window.removeEventListener('pointerup', releasePointer);
+  window.removeEventListener('pointercancel', releasePointer);
+});
 </script>
 
 <style scoped lang="scss">
@@ -129,7 +232,8 @@ onBeforeUnmount(() => observer?.disconnect());
   overflow-y: hidden;
   padding: 16px 8px 20px;
   scroll-padding-inline: 8px;
-  scroll-snap-type: x proximity;
+  scroll-snap-type: none;
+  scroll-behavior: auto;
   scrollbar-width: thin;
   scrollbar-color: #8b5cf6 transparent;
   overscroll-behavior-inline: contain;
@@ -138,7 +242,7 @@ onBeforeUnmount(() => observer?.disconnect());
 .featured-slide {
   flex: 0 0 calc((100% - 64px) / 5);
   min-width: 220px;
-  scroll-snap-align: start;
+
 }
 
 @media (max-width: $breakpoint-md-max) {

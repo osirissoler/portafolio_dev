@@ -36,6 +36,8 @@ export default {
     languageNames: 'English & Spanish',
   },
   featured: {
+    pauseAuto: "Pause automatic scrolling",
+    resumeAuto: "Resume automatic scrolling",
     mobileTag: "Mobile app",
     details: 'View project',
     closeDetails: 'Close project',
