@@ -1,5 +1,7 @@
 export default {
   header: {
+    spaceOff: 'Disable spacecraft animation',
+    spaceOn: 'Enable spacecraft animation',
     menu: 'Menu',
     openMenu: 'Open menu',
     closeMenu: 'Close menu',
