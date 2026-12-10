@@ -308,6 +308,7 @@ export default {
     growthText: 'Improving my skills through practice.',
   },
   contact: {
+    dismissInvite: 'Dismiss project invitation',
     projectTitle: 'Have an idea? Let’s make it happen.',
     projectDescription: 'Tell me what you need to build. Let’s discuss your project and possible solutions.',
     startProject: 'Start a project',
