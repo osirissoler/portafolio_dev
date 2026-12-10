@@ -93,7 +93,7 @@ export const projectDetails: Record<FeaturedProject['id'], ProjectDetails> = {
     descriptionSections: ['songs', 'media', 'live', 'remote', 'calendar', 'tools', 'architecture'],
   },
   beautybooking: {
-    technologies: ['Socket.IO', 'DigitalOcean', 'Git', 'GitHub'],
+    technologies: ['React Native', 'Expo', 'Vue', 'Quasar', 'Node.js', 'MongoDB', 'Socket.IO', 'DigitalOcean', 'Git', 'GitHub'],
     images: mobileGallery,
     components: [{ key: 'admin', icon: 'dashboard' }, { key: 'customer', icon: 'smartphone' }],
     descriptionSections: ['admin', 'discovery', 'profiles', 'queue', 'appointments', 'notifications', 'cancellations', 'realtime'],
