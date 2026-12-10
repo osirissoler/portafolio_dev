@@ -2,6 +2,22 @@
   <section id="about" class="portfolio-content-section" aria-labelledby="about-title">
     <h2 id="about-title" class="section-heading" data-reveal><q-icon name="person_outline" /> {{ t('nav.about') }}</h2>
     <div class="row q-col-gutter-lg items-stretch">
+      <div class="col-12 col-md-5">
+        <div class="about-side column">
+          <figure class="profile-panel" data-reveal>
+            <img v-if="!profileUnavailable" :src="profileSrc" alt="Osiris Soler" class="profile-photo" @error="profileUnavailable = true" />
+            <div v-else class="profile-placeholder column flex-center">
+              <q-icon name="person_outline" size="72px" />
+              <strong>Osiris Soler</strong>
+              <span>{{ t('header.role') }}</span>
+            </div>
+          </figure>
+          <div v-for="(item, index) in values" :key="item.key" class="portfolio-panel value-panel row items-center no-wrap" data-reveal :style="{ '--reveal-delay': index * 70 + 'ms' }">
+            <q-icon :name="item.icon" size="30px" />
+            <div><strong>{{ t('about.' + item.key) }}</strong><div class="section-subtitle q-ma-none">{{ t('about.' + item.key + 'Text') }}</div></div>
+          </div>
+        </div>
+      </div>
       <div class="col-12 col-md-7">
         <div class="portfolio-panel about-panel full-height" data-reveal>
           <div class="letter-kicker">{{ t('about.letterLabel') }}</div>
@@ -19,22 +35,6 @@
             <q-chip icon="layers" class="about-chip">{{ t('about.projectCount') }}</q-chip>
           </div>
           <q-btn no-caps unelevated color="primary" icon="mail_outline" :label="t('hero.contact')" :to="'/contact'" />
-        </div>
-      </div>
-      <div class="col-12 col-md-5">
-        <div class="about-side column">
-          <div v-for="(item, index) in values" :key="item.key" class="portfolio-panel value-panel row items-center no-wrap" data-reveal :style="{ '--reveal-delay': index * 70 + 'ms' }">
-            <q-icon :name="item.icon" size="30px" />
-            <div><strong>{{ t('about.' + item.key) }}</strong><div class="section-subtitle q-ma-none">{{ t('about.' + item.key + 'Text') }}</div></div>
-          </div>
-          <figure class="profile-panel" data-reveal>
-            <img v-if="!profileUnavailable" :src="profileSrc" alt="Osiris Soler" class="profile-photo" @error="profileUnavailable = true" />
-            <div v-else class="profile-placeholder column flex-center">
-              <q-icon name="person_outline" size="72px" />
-              <strong>Osiris Soler</strong>
-              <span>{{ t('header.role') }}</span>
-            </div>
-          </figure>
         </div>
       </div>
     </div>
@@ -97,12 +97,12 @@ const values = [
 .about-panel h3 { margin: 0 0 14px; font-size: clamp(1.3rem, 2vw, 1.8rem); line-height: 1.25; font-weight: 700; }
 .about-panel p { font-size: 1rem; line-height: 1.7; color: var(--portfolio-text); }
 .about-side { gap: 8px; height: 100%; }
-.profile-panel { position: relative; flex: 1 0 260px; min-height: 260px; margin: 0; background: transparent; }
-.profile-photo { position: absolute; top: 0; left: 0; display: block; width: auto; height: auto; max-width: 100%; max-height: 100%; border-radius: 18px; }
-.profile-placeholder { position: absolute; inset: 0; border-radius: 18px; gap: 10px; color: var(--portfolio-muted); background: linear-gradient(145deg, color-mix(in srgb, #8b5cf6 12%, var(--portfolio-glass)), var(--portfolio-glass)); }
+.profile-panel { position: relative; flex: 0 0 auto; margin: 0; background: transparent; }
+.profile-photo { display: block; width: auto; height: auto; max-width: 100%; border-radius: 18px; }
+.profile-placeholder { min-height: 260px; border-radius: 18px; gap: 10px; color: var(--portfolio-muted); background: linear-gradient(145deg, color-mix(in srgb, #8b5cf6 12%, var(--portfolio-glass)), var(--portfolio-glass)); }
 .profile-placeholder .q-icon { color: var(--portfolio-active); }
 .profile-placeholder strong { color: var(--portfolio-text); font-size: 1.15rem; }
-@media (max-width: $breakpoint-sm-max) { .profile-panel { flex: none; aspect-ratio: 4 / 3; max-height: 420px; } }
+@media (max-width: $breakpoint-sm-max) { .profile-photo { max-height: 420px; object-fit: contain; } }
 .value-panel { padding: 18px; gap: 16px; }
 .value-panel .q-icon { color: var(--portfolio-active); flex-shrink: 0; }
 .about-chip { background: var(--portfolio-glass); color: var(--portfolio-text); }
