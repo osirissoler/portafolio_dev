@@ -75,8 +75,64 @@ export default {
       module: 'Módulo',
     },
     componentsTitle: "Componentes del sistema",
-    componentLabels: {"auctionWeb":"Portal web de subastas","admin":"Panel administrativo","web":"Tienda web","customer":"Aplicación de clientes","delivery":"Aplicación de repartidores","technician":"Aplicación de técnicos","collector":"Área de cobradores","doctor":"Área de médicos","patientWeb":"Aplicación web de pacientes"},
+    componentLabels: {"technicianWorkspace":"Área de trabajo de técnicos","employeePortal":"Portal del empleado","auctionWeb":"Portal web de subastas","admin":"Panel administrativo","web":"Tienda web","customer":"Aplicación de clientes","delivery":"Aplicación de repartidores","technician":"Aplicación de técnicos","collector":"Área de cobradores","doctor":"Área de médicos","patientWeb":"Aplicación web de pacientes"},
     systemSections: {
+      aeromaintain: {
+  "intake": {
+    "title": "Recepción y diagnóstico de equipos",
+    "body": "Registro de ingreso de motores, equipos y maquinaria, con información detallada de su condición inicial, problemas identificados y trabajos requeridos."
+  },
+  "workorders": {
+    "title": "Órdenes de trabajo y asignación técnica",
+    "body": "Un equipo podía requerir múltiples tareas de reparación o mantenimiento. Cada tarea podía asignarse a un empleado, instalador o técnico responsable de ejecutarla."
+  },
+  "progress": {
+    "title": "Seguimiento en tiempo real",
+    "body": "Visualización del avance de cada tarea y su porcentaje de progreso conforme los técnicos actualizaban sus trabajos, permitiendo conocer el estado del equipo y sus pendientes."
+  },
+  "logs": {
+    "title": "Consolas y bitácoras diarias",
+    "body": "Consulta de las tareas programadas para el día, trabajos en ejecución y registros de recepción, mantenimiento y salida del equipo."
+  },
+  "inventory": {
+    "title": "Almacenes en múltiples ubicaciones",
+    "body": "Control de piezas, repuestos y herramientas distribuidos en distintos almacenes. Registro de salidas de materiales para trabajos y solicitudes a otros almacenes cuando no existían las piezas necesarias en la ubicación actual."
+  },
+  "costs": {
+    "title": "Costos y facturación",
+    "body": "Cálculo y registro del costo de materiales retirados del almacén, tiempo invertido, mano de obra y servicios realizados para la facturación del mantenimiento."
+  },
+  "status": {
+    "title": "Participación y alcance",
+    "body": "Desarrollo iniciado y avanzado aproximadamente al 90 % por mí. El estado de finalización y despliegue posterior no está confirmado."
+  }
+},
+      peopleflow: {
+  "employees": {
+    "title": "Administración de empleados",
+    "body": "Registro centralizado de empleados, perfiles individuales y modalidades de contratación, con información necesaria para gestionar asistencia y remuneraciones."
+  },
+  "attendance": {
+    "title": "Control de asistencia y tipos de ponche",
+    "body": "Configuración de tres modalidades: un ponche para registrar presencia sin calcular horas; dos ponches para entrada y salida; cuatro ponches para entrada, salida a almuerzo, regreso y salida final."
+  },
+  "payroll": {
+    "title": "Cálculo de nómina",
+    "body": "Cálculo de remuneraciones según sueldo fijo o por horas trabajadas, de acuerdo con las condiciones de contratación. Contemplaba retenciones y aportes legales, incluidos ISR y TSS."
+  },
+  "overview": {
+    "title": "Consola de nómina y proyección de pagos",
+    "body": "Consulta consolidada de empleados en una tabla, con cálculo del sueldo correspondiente a la quincena y remuneración acumulada a la fecha según horas trabajadas."
+  },
+  "payslips": {
+    "title": "Volantes de pago e historial",
+    "body": "Generación de volantes de pago individuales disponibles desde el perfil del empleado, con consulta del historial de cobros y pagos realizados."
+  },
+  "leave": {
+    "title": "Solicitudes y aprobación de permisos",
+    "body": "Módulo para solicitar permisos en fechas específicas y consultar su estado, incluida la aprobación o rechazo de cada solicitud."
+  }
+},
       biddrive: {
   "admin": {
     "title": "Panel administrativo centralizado",
@@ -207,6 +263,8 @@ export default {
       },
     },
     projectDetails: {
+      aeromaintain: "Sistema de gestión de mantenimiento orientado principalmente a equipos aeronáuticos y motores, adaptable a vehículos, plantas y otros equipos mecánicos. Inicié su desarrollo y lo avancé aproximadamente al 90 % durante mi participación; desconozco su estado final tras mi salida.",
+      peopleflow: "Sistema de gestión de personal en el que trabajé, orientado a centralizar los expedientes de empleados, el control de asistencia, los cálculos de nómina y las solicitudes de permisos. Permitía consultar remuneraciones acumuladas y generar volantes de pago individuales.",
       biddrive: "Plataforma web de subastas de vehículos en la que participé. Centralizaba la gestión de múltiples negocios y ofrecía a cada uno su propia página pública de subastas. El módulo de subastas llegó a funcionar; la modalidad de sorteos (giveaway) formaba parte del alcance, pero no se puso en funcionamiento.",
       solnorix: "Plataforma empresarial multipropósito en desarrollo que centraliza la administración de empresas y sus sistemas especializados mediante una arquitectura modular compartida. Integra un panel administrativo, una API y aplicaciones cliente; Aqua y el sistema de préstamos son ejemplos de soluciones de negocio dentro del ecosistema.",
       homeassist: "Proyecto de plataforma web para conectar personas que necesitan ayuda doméstica remunerada con personas que ofrecen estos servicios. El alcance trabajado fue el panel web de búsqueda y gestión; HomeAssist es una identidad ficticia para el portafolio.",
@@ -232,6 +290,8 @@ export default {
     demoTag: 'Presentación',
     demoSoon: 'Demo próximamente',
     categories: {
+      maintenance: "Mantenimiento técnico",
+      hr: "Recursos humanos y nómina",
       auctions: "Subastas en vivo",
       platform: "Plataforma empresarial",
       beauty: 'Belleza y cuidado personal',
@@ -245,6 +305,14 @@ export default {
       desktop: 'Escritorio',
     },
     items: {
+      aeromaintain: {
+  "title": "AeroMaintain",
+  "description": "Gestión de mantenimiento mecánico, órdenes de trabajo, almacenes y costos."
+},
+      peopleflow: {
+  "title": "PeopleFlow HR",
+  "description": "Administración de empleados, asistencia, nómina y solicitudes de permisos."
+},
       biddrive: {"title":"BidDrive","description":"Subastas de vehículos multinegocio con pujas en tiempo real y cuenta regresiva."},
       solnorix: { title: 'Solnoris', description: "Ecosistema empresarial modular con administración centralizada, API y servicios compartidos." },
       homeassist: {
