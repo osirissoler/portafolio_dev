@@ -194,7 +194,10 @@ export default {
     previous: 'Previous projects',
     next: 'Next projects',
     carousel: 'Featured project cards',
-    previewPending: 'Preview coming soon',
+    previewPending: 'Preview unavailable',
+    restrictedPreviewTitle: 'Visual content withheld',
+    restrictedPreviewText: 'System images are not displayed out of respect for confidentiality and ownership rights. Only authorized material will be published.',
+    restrictedPreviewShort: 'Images withheld to respect confidentiality and ownership rights.',
     demoTag: 'Showcase',
     demoSoon: 'Demo coming soon',
     categories: {
