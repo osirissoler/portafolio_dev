@@ -75,8 +75,38 @@ export default {
       module: 'Módulo',
     },
     componentsTitle: "Componentes del sistema",
-    componentLabels: {"technicianWorkspace":"Área de trabajo de técnicos","employeePortal":"Portal del empleado","auctionWeb":"Portal web de subastas","admin":"Panel administrativo","web":"Tienda web","customer":"Aplicación de clientes","delivery":"Aplicación de repartidores","technician":"Aplicación de técnicos","collector":"Área de cobradores","doctor":"Área de médicos","patientWeb":"Aplicación web de pacientes"},
+    componentLabels: {"courseWeb":"Portal web y landing page","courseApp":"Aplicación móvil de cursos","technicianWorkspace":"Área de trabajo de técnicos","employeePortal":"Portal del empleado","auctionWeb":"Portal web de subastas","admin":"Panel administrativo","web":"Tienda web","customer":"Aplicación de clientes","delivery":"Aplicación de repartidores","technician":"Aplicación de técnicos","collector":"Área de cobradores","doctor":"Área de médicos","patientWeb":"Aplicación web de pacientes"},
     systemSections: {
+      surgilearn: {
+  "admin": {
+    "title": "Panel administrativo",
+    "body": "Administración de cursos, talleres, compras e inscripciones. Organización de fechas de inicio y finalización de los cursos, gestión de citas y generación de certificados."
+  },
+  "mobile": {
+    "title": "Aplicación móvil",
+    "body": "Aplicación orientada a los cirujanos para consultar y comprar los cursos y talleres disponibles."
+  },
+  "web": {
+    "title": "Landing page y portal web",
+    "body": "Página pública informativa con acceso mediante inicio de sesión a los detalles de los cursos, certificados y calendario personal de actividades y citas."
+  },
+  "forms": {
+    "title": "Formularios e inscripciones",
+    "body": "Recopilación de información requerida mediante formularios asociados a los procesos de inscripción y certificación."
+  },
+  "calendar": {
+    "title": "Calendario y citas",
+    "body": "Organización y consulta de fechas de cursos, talleres y citas relacionadas con la formación y las certificaciones."
+  },
+  "certificates": {
+    "title": "Gestión de certificaciones",
+    "body": "Generación administrativa de certificados y consulta de los documentos correspondientes desde el portal del participante."
+  },
+  "architecture": {
+    "title": "Arquitectura multiplataforma",
+    "body": "Interfaces web desarrolladas con React, aplicación móvil con React Native y Expo, y servicios backend con Node.js."
+  }
+},
       aeromaintain: {
   "intake": {
     "title": "Recepción y diagnóstico de equipos",
@@ -263,6 +293,7 @@ export default {
       },
     },
     projectDetails: {
+      surgilearn: "Plataforma de formación profesional en la que participé, desarrollada para una escuela de cirujanos en Puerto Rico. Integraba un panel administrativo, un portal web y una aplicación móvil para comercializar cursos y talleres, coordinar actividades formativas y gestionar certificaciones.",
       aeromaintain: "Sistema de gestión de mantenimiento orientado principalmente a equipos aeronáuticos y motores, adaptable a vehículos, plantas y otros equipos mecánicos. Inicié su desarrollo y lo avancé aproximadamente al 90 % durante mi participación; desconozco su estado final tras mi salida.",
       peopleflow: "Sistema de gestión de personal en el que trabajé, orientado a centralizar los expedientes de empleados, el control de asistencia, los cálculos de nómina y las solicitudes de permisos. Permitía consultar remuneraciones acumuladas y generar volantes de pago individuales.",
       biddrive: "Plataforma web de subastas de vehículos en la que participé. Centralizaba la gestión de múltiples negocios y ofrecía a cada uno su propia página pública de subastas. El módulo de subastas llegó a funcionar; la modalidad de sorteos (giveaway) formaba parte del alcance, pero no se puso en funcionamiento.",
@@ -290,6 +321,7 @@ export default {
     demoTag: 'Presentación',
     demoSoon: 'Demo próximamente',
     categories: {
+      medicalEducation: "Educación médica",
       maintenance: "Mantenimiento técnico",
       hr: "Recursos humanos y nómina",
       auctions: "Subastas en vivo",
@@ -305,6 +337,7 @@ export default {
       desktop: 'Escritorio',
     },
     items: {
+      surgilearn: {"title":"SurgiLearn","description":"Plataforma de formación para cirujanos en Puerto Rico: cursos, talleres y certificaciones."},
       aeromaintain: {
   "title": "AeroMaintain",
   "description": "Gestión de mantenimiento mecánico, órdenes de trabajo, almacenes y costos."
