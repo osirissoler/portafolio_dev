@@ -92,7 +92,7 @@ const values = [
 ];
 </script>
 
-<style scoped lang="scss">
+<style scoped>
 .about-panel { padding: clamp(20px, 3vw, 36px); }
 .about-panel h3 { margin: 0 0 14px; font-size: clamp(1.3rem, 2vw, 1.8rem); line-height: 1.25; font-weight: 700; }
 .about-panel p { font-size: 1rem; line-height: 1.7; color: var(--portfolio-text); }
@@ -102,7 +102,7 @@ const values = [
 .profile-placeholder { min-height: 260px; border-radius: 18px; gap: 10px; color: var(--portfolio-muted); background: linear-gradient(145deg, color-mix(in srgb, #8b5cf6 12%, var(--portfolio-glass)), var(--portfolio-glass)); }
 .profile-placeholder .q-icon { color: var(--portfolio-active); }
 .profile-placeholder strong { color: var(--portfolio-text); font-size: 1.15rem; }
-@media (max-width: $breakpoint-sm-max) { .profile-photo { max-height: 420px; object-fit: contain; } }
+@media (max-width: 1023.98px) { .profile-photo { max-height: 420px; object-fit: contain; } }
 .value-panel { padding: 18px; gap: 16px; }
 .value-panel .q-icon { color: var(--portfolio-active); flex-shrink: 0; }
 .about-chip { background: var(--portfolio-glass); color: var(--portfolio-text); }
