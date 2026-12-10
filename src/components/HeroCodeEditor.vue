@@ -3,17 +3,16 @@
     <div class="editor-window">
       <div class="editor-titlebar">
         <div class="editor-dots"><i></i><i></i><i></i></div>
-        <span>project-service.ts</span>
-        <span class="editor-language">TS</span>
+        <span>{{ example.file }}</span>
+        <span class="editor-language">{{ example.short }}</span>
       </div>
       <div class="editor-workspace">
         <div class="editor-sidebar">
           <b>EXPLORER</b>
           <span class="editor-folder">▾ src</span>
-          <span class="editor-folder">　▾ services</span>
-          <span class="editor-selected">　 TS project-service.ts</span>
-          <span>　 TS project.types.ts</span>
-          <span>　 TS project.repository.ts</span>
+          <span class="editor-folder">　▾ {{ example.folder }}</span>
+          <span class="editor-selected">　 {{ example.short }} {{ example.file }}</span>
+          <span v-for="file in example.files" :key="file">　 {{ file }}</span>
           <span class="editor-folder">▸ tests</span>
           <span>　 package.json</span>
         </div>
@@ -25,10 +24,10 @@
         </div>
       </div>
       <div class="editor-terminal">
-        <div class="editor-terminal-label">TERMINAL <span>npm run typecheck</span></div>
+        <div class="editor-terminal-label">TERMINAL <span>{{ example.command }}</span></div>
         <div class="editor-output" :class="'output-' + stage">{{ terminalText }}</div>
       </div>
-      <div class="editor-status"><span>⑂ develop</span><span>TypeScript · UTF-8</span><span>{{ stage === 'error' ? '● 1 issue' : stage === 'success' ? '✓ 0 issues' : '● Editing' }}</span></div>
+      <div class="editor-status"><span>⑂ develop</span><span>{{ example.language }} · UTF-8</span><span>{{ stage === 'error' ? '● 1 issue' : stage === 'success' ? '✓ 0 issues' : '● Editing' }}</span></div>
     </div>
   </div>
 </template>
@@ -41,40 +40,203 @@ const stage = ref<'idle' | 'typing' | 'error' | 'fixing' | 'success'>('idle');
 const active = computed(() => stage.value !== 'idle');
 const typed = ref(0);
 const fixed = ref(false);
-const lines = [
-  "import { Injectable } from '@nestjs/common';",
-  "import { ProjectRepository } from './repository';",
-  '',
-  '@Injectable()',
-  'export class ProjectService {',
-  '  constructor(',
-  '    private readonly repo: ProjectRepository,',
-  '  ) {}',
-  '',
-  '  async create(input: CreateProjectDto) {',
-  '    const payload = {',
-  '      ...input,',
-  "      status: 'PENDING',",
-  '      createdAt: new Date(),',
-  '    };',
-  '    const project = await this.repo.save(paylod);',
-  '    return { success: true, data: project };',
-  '  }',
-  '}',
+const examples = [
+  {
+    "file": "project-service.ts",
+    "language": "TypeScript",
+    "short": "TS",
+    "folder": "services",
+    "files": [
+      "project.dto.ts",
+      "project.repository.ts"
+    ],
+    "command": "npm run typecheck",
+    "error": "TS2552: Cannot find name 'paylod'.",
+    "bad": "paylod",
+    "good": "payload",
+    "success": "Type check passed · 0 errors",
+    "lines": [
+      "import { Injectable } from '@nestjs/common';",
+      "import { ProjectRepository } from './repository';",
+      "import { CreateProjectDto } from './project.dto';",
+      "",
+      "@Injectable()",
+      "export class ProjectService {",
+      "  constructor(",
+      "    private readonly repo: ProjectRepository,",
+      "  ) {}",
+      "",
+      "  async create(input: CreateProjectDto) {",
+      "    const payload = {",
+      "      ...input,",
+      "      status: 'PENDING',",
+      "      createdAt: new Date(),",
+      "    };",
+      "    return this.repo.save(paylod);",
+      "  }",
+      "}"
+    ]
+  },
+  {
+    "file": "ProjectList.vue",
+    "language": "Vue / Quasar",
+    "short": "VUE",
+    "folder": "components",
+    "files": [
+      "ProjectCard.vue",
+      "useProjects.ts"
+    ],
+    "command": "npm run typecheck",
+    "error": "TS2552: Cannot find name 'projets'.",
+    "bad": "projets",
+    "good": "projects",
+    "success": "Vue type check passed · 0 errors",
+    "lines": [
+      "import { computed, ref } from 'vue';",
+      "import type { Project } from './types';",
+      "import { api } from './api';",
+      "const projects = ref<Project[]>([]);",
+      "const query = ref('');",
+      "const loading = ref(false);",
+      "",
+      "const filtered = computed(() =>",
+      "  projets.value.filter(project =>",
+      "    project.name.includes(query.value)",
+      "  )",
+      " );",
+      "",
+      "async function loadProjects() {",
+      "  loading.value = true;",
+      "  try { projects.value = await api.list(); }",
+      "  finally { loading.value = false; }",
+      "}",
+      "void loadProjects();"
+    ]
+  },
+  {
+    "file": "useProjects.tsx",
+    "language": "React / TypeScript",
+    "short": "TSX",
+    "folder": "hooks",
+    "files": [
+      "ProjectCard.tsx",
+      "project.types.ts"
+    ],
+    "command": "npm run typecheck",
+    "error": "TS2552: Cannot find name 'setProjet'.",
+    "bad": "setProjet",
+    "good": "setProjects",
+    "success": "React type check passed · 0 errors",
+    "lines": [
+      "import { useEffect, useState } from 'react';",
+      "import { api } from './api';",
+      "import type { Project } from './types';",
+      "",
+      "export function useProjects() {",
+      "  const [projects, setProjects] =",
+      "    useState<Project[]>([]);",
+      "  const [loading, setLoading] = useState(true);",
+      "",
+      "  useEffect(() => {",
+      "    api.list()",
+      "      .then(data => setProjet(data))",
+      "      .finally(() => setLoading(false));",
+      "  }, []);",
+      "",
+      "  return { projects, loading };",
+      "}",
+      "",
+      "// Project data hook"
+    ]
+  },
+  {
+    "file": "report.sql",
+    "language": "PostgreSQL / SQL",
+    "short": "SQL",
+    "folder": "queries",
+    "files": [
+      "schema.sql",
+      "sales.sql"
+    ],
+    "command": "psql -f report.sql",
+    "error": "ERROR: column o.totall does not exist",
+    "bad": "totall",
+    "good": "total",
+    "success": "Query executed · report generated",
+    "lines": [
+      "WITH monthly_sales AS (",
+      "  SELECT",
+      "    c.id,",
+      "    c.name,",
+      "    COUNT(o.id) AS orders,",
+      "    SUM(o.totall) AS revenue",
+      "  FROM customers c",
+      "  JOIN orders o ON o.customer_id = c.id",
+      "  WHERE o.created_at >= CURRENT_DATE",
+      "    - INTERVAL '30 days'",
+      "  GROUP BY c.id, c.name",
+      ")",
+      "SELECT",
+      "  name,",
+      "  orders,",
+      "  revenue",
+      "FROM monthly_sales",
+      "ORDER BY revenue DESC;",
+      "-- Monthly customer report"
+    ]
+  },
+  {
+    "file": "orders.js",
+    "language": "JavaScript / Node.js",
+    "short": "JS",
+    "folder": "routes",
+    "files": [
+      "orders.service.js",
+      "db.js"
+    ],
+    "command": "npm test",
+    "error": "ReferenceError: ordrs is not defined",
+    "bad": "ordrs",
+    "good": "orders",
+    "success": "Tests passed · 0 failures",
+    "lines": [
+      "import express from 'express';",
+      "import { db } from './db.js';",
+      "",
+      "const router = express.Router();",
+      "",
+      "router.get('/orders', async (req, res) => {",
+      "  try {",
+      "    const orders = await db.order.findMany({",
+      "      where: { status: 'PENDING' },",
+      "      orderBy: { createdAt: 'desc' },",
+      "    });",
+      "",
+      "    return res.json({ data: ordrs });",
+      "  } catch (error) {",
+      "    return res.status(500).json({ error });",
+      "  }",
+      "});",
+      "",
+      "export default router;"
+    ]
+  }
 ];
-const source = computed(() => lines.join('\n').replace('save(paylod)', fixed.value ? 'save(payload)' : 'save(paylod)'));
+const exampleIndex = ref(0);
+const example = computed(() => examples[exampleIndex.value] ?? examples[0]!);
+const source = computed(() => example.value.lines.join('\n').replace(example.value.bad, fixed.value ? example.value.good : example.value.bad));
 const visibleLines = computed(() => source.value.slice(0, typed.value).split('\n'));
 const terminalText = computed(() => {
-  if (stage.value === 'error') return "TS2552: Cannot find name 'paylod'. Did you mean 'payload'?";
-  if (stage.value === 'fixing') return '› Applying correction… running type check';
-  if (stage.value === 'success') return '✓ Type check passed · 0 errors';
-  return '› Editing project service…';
+  if (stage.value === 'error') return example.value.error;
+  if (stage.value === 'fixing') return '› Applying correction… validating';
+  if (stage.value === 'success') return '✓ ' + example.value.success;
+  return '› Editing ' + example.value.file + '…';
 });
 function tokenize(line: string) {
-  const parts = line.split(/('(?:[^']*)'|"[^"]*"|\b(?:import|from|export|class|private|readonly|async|await|const|return|new|true|constructor)\b|\b[A-Z][A-Za-z0-9_]*\b|\bpaylod\b|\b\d+\b|@[A-Za-z]+|\b(?:create|save)\b)/g);
+  const parts = line.split(/('(?:[^']*)'|"[^"]*"|\b(?:import|from|export|class|private|readonly|async|await|const|return|new|true|constructor|function|try|catch|finally|let|if|SELECT|FROM|WHERE|JOIN|ON|GROUP|BY|ORDER|DESC|WITH|AS|INTERVAL|CURRENT_DATE)\b|\b[A-Z][A-Za-z0-9_]*\b|\b(?:paylod|projets|setProjet|totall|ordrs)\b|\b\d+\b|@[A-Za-z]+|\b(?:create|save)\b)/g);
   return parts.filter(Boolean).map(text => ({
     text,
-    kind: text === 'paylod' ? 'error' : /^['"]/.test(text) ? 'string' : /^(import|from|export|class|private|readonly|async|await|const|return|new|true|constructor)$/.test(text) ? 'keyword' : /^[@A-Z]/.test(text) ? 'type' : /^(create|save)$/.test(text) ? 'function' : 'plain',
+    kind: text === example.value.bad ? 'error' : /^['"]/.test(text) ? 'string' : /^(import|from|export|class|private|readonly|async|await|const|return|new|true|constructor|function|try|catch|finally|let|if|SELECT|FROM|WHERE|JOIN|ON|GROUP|BY|ORDER|DESC|WITH|AS|INTERVAL|CURRENT_DATE)$/.test(text) ? 'keyword' : /^[@A-Z]/.test(text) ? 'type' : /^(create|save)$/.test(text) ? 'function' : 'plain',
   }));
 }
 let timer: ReturnType<typeof setTimeout> | undefined;
@@ -103,22 +265,25 @@ function typeNext() {
         stage.value = 'success';
         later(() => {
           stage.value = 'idle';
-          later(begin, 8500);
-        }, 3200);
+          later(() => {
+            exampleIndex.value = (exampleIndex.value + 1) % examples.length;
+            begin();
+          }, 3500);
+        }, 6000);
       }, 900);
-    }, 1900);
+    }, 3000);
   }, 450);
 }
 function begin() {
   if (!inView || document.hidden || motion?.matches) return;
   fixed.value = false;
-  typed.value = 0;
+  typed.value = Math.min(90, source.value.length);
   stage.value = 'typing';
   later(typeNext, 350);
 }
 function sync() {
   stop();
-  if (inView && !document.hidden && !motion?.matches) later(begin, 5000);
+  if (inView && !document.hidden && !motion?.matches) begin();
 }
 onMounted(() => {
   motion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -126,8 +291,8 @@ onMounted(() => {
   document.addEventListener('visibilitychange', sync);
   if (root.value && 'IntersectionObserver' in window) {
     observer = new IntersectionObserver(([entry]) => {
-      inView = !!entry?.isIntersecting;
-      sync();
+      const next = !!entry?.isIntersecting;
+      if (next !== inView) { inView = next; sync(); }
     }, { threshold: 0.15 });
     observer.observe(root.value);
   }
