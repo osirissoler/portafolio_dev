@@ -4,7 +4,7 @@ export default {
     openMenu: 'Open menu',
     closeMenu: 'Close menu',
     preferences: 'Preferences',
-    role: 'Software Engineer',
+    role: 'Software Developer',
     navigation: 'Main navigation',
     language: 'Language',
     lightMode: 'Switch to light mode',
