@@ -71,6 +71,13 @@
               <div v-for="technology in details.technologies" :key="technology" class="project-technology-item"><TechnologyLogo :name="technology" compact /></div>
             </div>
             <p v-else class="detail-copy">{{ t('featured.technologiesPending') }}</p>
+            <template v-if="details.technologiesToConfirm?.length">
+              <h4 class="feature-heading q-mt-md">{{ t('featured.technologiesReviewTitle') }}</h4>
+              <p class="detail-copy text-caption">{{ t('featured.technologiesReviewNote') }}</p>
+              <div class="project-technology-grid">
+                <div v-for="technology in details.technologiesToConfirm" :key="technology" class="project-technology-item"><TechnologyLogo :name="technology" compact /></div>
+              </div>
+            </template>
             <div v-if="availableImages.length" class="project-disclaimer q-mt-lg">{{ t('featured.galleryNotice') }}</div>
             </div>
           </div>
