@@ -47,6 +47,10 @@ export default {
     technologiesPending: 'Technology stack to be confirmed.',
     galleryNotice: 'Illustrative portfolio showcase. Original enterprise assets are not included.',
     galleryLabels: {
+      serviceDashboard: 'Administration panel and apps',
+      serviceWorkflow: 'Integrated technical service management',
+      serviceCustomer: 'Customer application',
+      serviceTechnician: 'Technician application',
       pharmacyDashboard: "Dashboard",
       pharmacyProducts: "Products",
       pharmacyInventory: "Inventory",
@@ -67,7 +71,7 @@ export default {
       module: 'Module',
     },
     componentsTitle: "System components",
-    componentLabels: {"admin":"Administration panel","web":"Web storefront","customer":"Customer application","delivery":"Courier application"},
+    componentLabels: {"admin":"Administration panel","web":"Web storefront","customer":"Customer application","delivery":"Courier application","technician":"Technician application"},
     systemSections: {
       farmaplus: {
       admin: {
@@ -95,6 +99,12 @@ export default {
         body: "The process connects pharmacy and product selection with order creation, payment, receipt of the order in the administration panel, preparation and dispatch. Orders can be fulfilled through home delivery or pharmacy pickup. The visuals and sample data are illustrative and do not represent original enterprise assets or actual business metrics.",
       },
       },
+      serviceconnect: {
+        admin: { title: 'Centralized administration panel', body: 'A management environment for organizing customers, technicians, service categories and assistance requests. It supports job assignment, status monitoring and oversight of operational progress from a single location.' },
+        customer: { title: 'Customer mobile application', body: 'A customer-facing channel for browsing available services, submitting requests with details of customer needs, reviewing the assigned technician and following the job through completion. It facilitates communication of service needs and access to previous requests.' },
+        technician: { title: 'Technician mobile application', body: 'An operational tool for reviewing assigned requests, accessing service details and customer needs, organizing visits and updating the status of each intervention. It centralizes the information needed to manage pending and completed jobs.' },
+        workflow: { title: 'End-to-end service workflow', body: 'A request originates in the customer application, is received and coordinated through the administration panel, and is routed to the appropriate technician. The technician manages the intervention and reports progress so that customers and administrators can review service status. The images are an illustrative reconstruction of the system.' },
+      },
       foodapp: {
         admin: { title: "Administration panel", body: "Management area for food orders and coordination of operations and deliveries." },
         customer: { title: "Customer mobile application", body: "Purchasing channel where customers place food orders and review their progress." },
@@ -108,7 +118,7 @@ export default {
       farmaplus: "An integrated platform for a pharmacy network, consisting of four connected components: a centralized administration panel, a web e-commerce storefront, a customer mobile app and a separate courier mobile app. The system integrates online and in-store purchases, order preparation, payments, home delivery and pharmacy pickup. FarmaPlus is the fictional identity used for an independent visual reconstruction of the project.",
       aquamanager: 'A management system for water distribution operations, including customers, orders, routes and billing.',
       creditflow: 'A system for organizing loans, payment schedules and collections.',
-      serviceconnect: 'A platform for connecting service requests with professionals.',
+      serviceconnect: 'An integrated technical service management platform connecting three components: a centralized administration panel, a customer mobile application and a separate technician mobile application. It is designed to organize assistance requests, coordinate service delivery and facilitate job tracking from submission to completion.',
       icpstudio: 'A desktop presentation tool for churches, designed for offline multimedia use.',
     },
     title: 'Featured',
@@ -158,7 +168,7 @@ export default {
       },
       serviceconnect: {
         title: 'Service App',
-        description: 'Service requests and professional marketplace.',
+        description: 'Technical service management: administration panel, customer app and technician app.',
       },
       icpstudio: {
         title: 'ICP Studio',
