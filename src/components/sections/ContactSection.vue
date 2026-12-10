@@ -28,6 +28,11 @@
             </q-btn>
           </div>
         </div>
+        <div class="project-cta q-mt-lg">
+          <h3>{{ t('contact.projectTitle') }}</h3>
+          <p>{{ t('contact.projectDescription') }}</p>
+          <q-btn unelevated no-caps color="primary" icon="rocket_launch" :label="t('contact.startProject')" :href="projectContactUrl" target="_blank" rel="noopener noreferrer" />
+        </div>
         <p class="section-subtitle q-mt-md">{{ t('contact.pending') }}</p>
       </div>
       <div class="col-12 col-md-5" data-reveal>
@@ -73,6 +78,9 @@ import { contact } from '@/constants/contact';
 import PortfolioVisualIcon from '@/components/PortfolioVisualIcon.vue';
 const { t, locale } = useI18n({ useScope: 'global' });
 const documentsOpen = ref(false);
+const projectContactUrl = computed(() => /^\d{8,15}$/.test(contact.whatsapp)
+  ? 'https://wa.me/' + contact.whatsapp + '?text=' + encodeURIComponent(t('contact.projectMessage'))
+  : 'mailto:' + contact.email + '?subject=' + encodeURIComponent(t('contact.projectSubject')) + '&body=' + encodeURIComponent(t('contact.projectMessage')));
 const documentLanguage = computed(() => locale.value.toLowerCase().startsWith('es') ? 'es' : 'en');
 const documents = [
   { key: 'cv', label: 'resume', icon: 'description' },
@@ -87,6 +95,9 @@ const year = new Date().getFullYear();
 
 <style scoped lang="scss">
 .contact-panel { margin: 0; padding: clamp(16px, 3vw, 32px); background: linear-gradient(120deg, color-mix(in srgb, #7c3aed 18%, var(--portfolio-glass)), var(--portfolio-glass)); }
+.project-cta { padding: 18px; border: 1px solid var(--portfolio-section-line); border-radius: 14px; background: var(--portfolio-glass); }
+.project-cta h3 { margin: 0 0 8px; font-size: 1.15rem; font-weight: 700; line-height: 1.4; }
+.project-cta p { margin: 0 0 14px; color: var(--portfolio-muted); }
 .footer { color: var(--portfolio-muted); font-size: 0.85rem; }
 
 .contact-link { min-height: 132px; height: 100%; gap: 8px; padding: 14px 8px; text-align: center; border-radius: 14px; color: var(--portfolio-text); background: var(--portfolio-glass); text-decoration: none; transition: transform 120ms ease-out; }
