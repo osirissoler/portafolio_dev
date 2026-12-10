@@ -20,10 +20,10 @@
             </q-btn>
           </div>
           <div class="col-12 col-sm-4">
-            <q-btn flat no-caps class="contact-link full-width" :loading="downloading" @click="downloadCv">
+            <q-btn flat no-caps class="contact-link full-width" @click="documentsOpen = true">
               <div class="column items-center q-gutter-xs">
                 <PortfolioVisualIcon name="cv" /><strong>{{ t('contact.cv') }}</strong>
-                <span class="contact-link__hint">PDF · {{ locale === 'es' ? 'ES' : 'EN' }}</span>
+                <span class="contact-link__hint">PDF · {{ documentLanguage === 'es' ? 'ES' : 'EN' }}</span>
               </div>
             </q-btn>
           </div>
@@ -50,10 +50,28 @@
         </q-form>
       </q-card>
     </q-dialog>
-    <q-dialog v-model="cvUnavailable">
+    <q-dialog v-model="documentsOpen">
       <q-card class="email-card q-pa-md">
-        <q-card-section>{{ t('contact.cvUnavailable') }}</q-card-section>
-        <q-card-actions align="right"><q-btn flat label="OK" v-close-popup /></q-card-actions>
+        <q-card-section class="row items-center justify-between">
+          <div class="text-h6">{{ t('contact.documentsTitle') }}</div>
+          <q-btn flat round icon="close" v-close-popup :aria-label="t('header.closeMenu')" />
+        </q-card-section>
+        <q-card-section>
+          <p class="text-caption">{{ t('contact.documentsLanguage') }} ({{ documentLanguage.toUpperCase() }})</p>
+          <q-list bordered separator class="rounded-borders">
+            <q-item v-for="doc in documents" :key="doc.key">
+              <q-item-section avatar><q-icon :name="doc.icon" color="primary" size="30px" /></q-item-section>
+              <q-item-section>
+                <q-item-label>{{ t('contact.' + doc.label) }}</q-item-label>
+                <q-item-label caption>PDF · {{ documentLanguage.toUpperCase() }}</q-item-label>
+              </q-item-section>
+              <q-item-section side>
+                <q-btn v-if="documentUrl(doc.key)" flat round icon="download" :aria-label="t('contact.downloadDocument') + ': ' + t('contact.' + doc.label)" :href="documentUrl(doc.key)" target="_blank" rel="noopener noreferrer" />
+                <q-btn v-else flat no-caps :label="t('contact.soon')" disable />
+              </q-item-section>
+            </q-item>
+          </q-list>
+        </q-card-section>
       </q-card>
     </q-dialog>
     <footer class="row items-center justify-between q-py-lg q-gutter-sm footer">
@@ -64,15 +82,23 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue';
+import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import ContactOrbit from '@/components/ContactOrbit.vue';
 import { contact } from '@/constants/contact';
 import PortfolioVisualIcon from '@/components/PortfolioVisualIcon.vue';
 const { t, locale } = useI18n({ useScope: 'global' });
 const emailOpen = ref(false);
-const cvUnavailable = ref(false);
-const downloading = ref(false);
+const documentsOpen = ref(false);
+const documentLanguage = computed(() => locale.value.toLowerCase().startsWith('es') ? 'es' : 'en');
+const documents = [
+  { key: 'cv', label: 'resume', icon: 'description' },
+  { key: 'coverLetter', label: 'coverLetter', icon: 'article' },
+] as const;
+function documentUrl(key: keyof typeof contact.documents) {
+  const id = contact.documents[key][documentLanguage.value];
+  return id ? 'https://drive.google.com/uc?export=download&id=' + encodeURIComponent(id) : '';
+}
 const sender = ref('');
 const reply = ref('');
 const subject = ref('');
@@ -83,28 +109,6 @@ function composeEmail() {
   if (!contact.email) return;
   const body = sender.value + '\n' + reply.value + '\n\n' + message.value;
   window.location.href = 'mailto:' + contact.email + '?subject=' + encodeURIComponent(subject.value) + '&body=' + encodeURIComponent(body);
-}
-async function downloadCv() {
-  downloading.value = true;
-  try {
-    const language = locale.value === 'es' ? 'es' : 'en';
-    const response = await fetch(import.meta.env.BASE_URL + contact.cv[language]);
-    if (!response.ok) throw new Error('CV not found');
-    const blob = await response.blob();
-    if (await blob.slice(0, 5).text() !== '%PDF-') throw new Error('Not a PDF');
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = 'Osiris-Soler-CV-' + language + '.pdf';
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-    window.setTimeout(() => URL.revokeObjectURL(url), 10000);
-  } catch {
-    cvUnavailable.value = true;
-  } finally {
-    downloading.value = false;
-  }
 }
 const year = new Date().getFullYear();
 </script>
