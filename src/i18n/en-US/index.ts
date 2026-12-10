@@ -75,8 +75,64 @@ export default {
       module: 'Module',
     },
     componentsTitle: "System components",
-    componentLabels: {"auctionWeb":"Auction web portal","admin":"Administration panel","web":"Web storefront","customer":"Customer application","delivery":"Courier application","technician":"Technician application","collector":"Collector workspace","doctor":"Doctor workspace","patientWeb":"Patient web application"},
+    componentLabels: {"technicianWorkspace":"Technician workspace","employeePortal":"Employee portal","auctionWeb":"Auction web portal","admin":"Administration panel","web":"Web storefront","customer":"Customer application","delivery":"Courier application","technician":"Technician application","collector":"Collector workspace","doctor":"Doctor workspace","patientWeb":"Patient web application"},
     systemSections: {
+      aeromaintain: {
+  "intake": {
+    "title": "Equipment intake and diagnostics",
+    "body": "Registration of incoming engines, equipment and machinery, documenting initial condition, identified issues and required work."
+  },
+  "workorders": {
+    "title": "Work orders and technician assignment",
+    "body": "Each piece of equipment could require multiple maintenance or repair tasks, each assigned to an employee, installer or technician responsible for completing it."
+  },
+  "progress": {
+    "title": "Real-time progress tracking",
+    "body": "Live visibility into individual task progress and completion percentages as technicians updated their work, showing equipment status and outstanding tasks."
+  },
+  "logs": {
+    "title": "Daily consoles and logs",
+    "body": "Review of scheduled daily tasks, work in progress, and records of equipment intake, maintenance and release."
+  },
+  "inventory": {
+    "title": "Multi-location warehouses",
+    "body": "Management of parts, spare components and tools across different warehouses, recording materials issued to maintenance jobs and requesting stock from other locations when unavailable locally."
+  },
+  "costs": {
+    "title": "Costing and invoicing",
+    "body": "Tracking and calculating costs for materials issued from inventory, time spent, labor and services performed for maintenance invoicing."
+  },
+  "status": {
+    "title": "Contribution and scope",
+    "body": "I initiated development and advanced it to approximately 90%. Subsequent completion and deployment are unconfirmed."
+  }
+},
+      peopleflow: {
+  "employees": {
+    "title": "Employee administration",
+    "body": "Centralized employee records, individual profiles and employment arrangements, with information needed to manage attendance and compensation."
+  },
+  "attendance": {
+    "title": "Attendance and clock-in modes",
+    "body": "Three attendance configurations: one punch to record presence without calculating hours; two punches for arrival and departure; four punches for arrival, lunch departure, lunch return and final departure."
+  },
+  "payroll": {
+    "title": "Payroll calculation",
+    "body": "Compensation calculations based on fixed salaries or hours worked, according to employment arrangements, including statutory deductions and contributions such as ISR and TSS."
+  },
+  "overview": {
+    "title": "Payroll dashboard and payment projections",
+    "body": "A consolidated employee table showing biweekly salary calculations and accrued earnings to date based on hours worked."
+  },
+  "payslips": {
+    "title": "Payslips and payment history",
+    "body": "Generation of individual payslips available through employee profiles, with access to payment and earnings history."
+  },
+  "leave": {
+    "title": "Leave requests and approvals",
+    "body": "A module for requesting leave on specific dates and tracking request status, including approval or rejection."
+  }
+},
       biddrive: {
   "admin": {
     "title": "Centralized administration panel",
@@ -207,6 +263,8 @@ export default {
       },
     },
     projectDetails: {
+      aeromaintain: "A maintenance management system primarily intended for aviation equipment and engines, adaptable to vehicles, generators and other mechanical equipment. I started its development and advanced it to approximately 90% during my involvement; its final status after my departure is unknown.",
+      peopleflow: "An employee management system I worked on, designed to centralize employee records, attendance tracking, payroll calculations and leave requests. It supported accrued compensation tracking and individual payslip generation.",
       biddrive: "A vehicle auction web platform I contributed to. It centralized management of multiple businesses and provided each with its own public auction page. The auction module was operational; giveaways were within the scope but were never put into operation.",
       solnorix: "A multi-purpose business platform under development that centralizes company administration and specialized business systems through a shared modular architecture. It integrates an administration panel, an API and customer applications; Aqua and the loans system are examples of business solutions within the ecosystem.",
       homeassist: "A web platform project connecting people seeking paid household help with people offering domestic services. The work focused on the search and management web panel; HomeAssist is a fictional portfolio identity.",
@@ -232,6 +290,8 @@ export default {
     demoTag: 'Showcase',
     demoSoon: 'Demo coming soon',
     categories: {
+      maintenance: "Technical maintenance",
+      hr: "Human resources & payroll",
       auctions: "Live auctions",
       platform: "Business platform",
       beauty: 'Beauty & personal care',
@@ -245,6 +305,14 @@ export default {
       desktop: 'Desktop',
     },
     items: {
+      aeromaintain: {
+  "title": "AeroMaintain",
+  "description": "Mechanical maintenance management, work orders, warehouses and costs."
+},
+      peopleflow: {
+  "title": "PeopleFlow HR",
+  "description": "Employee administration, attendance, payroll and leave requests."
+},
       biddrive: {"title":"BidDrive","description":"Multi-business vehicle auctions with real-time bids and countdown timers."},
       solnorix: { title: 'Solnoris', description: "Modular business ecosystem with centralized administration, an API and shared services." },
       homeassist: {
