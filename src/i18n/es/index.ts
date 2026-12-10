@@ -386,7 +386,7 @@ export default {
   "description": "Administración de empleados, asistencia, nómina y solicitudes de permisos."
 },
       biddrive: {"title":"BidDrive","description":"Subastas de vehículos multinegocio con pujas en tiempo real y cuenta regresiva."},
-      solnorix: { title: 'Solnoris', description: "Ecosistema empresarial modular con administración centralizada, API y servicios compartidos." },
+      solnorix: { title: 'Solnorix', description: "Ecosistema empresarial modular con administración centralizada, API y servicios compartidos." },
       homeassist: {
         title: "HomeAssist — Servicios domésticos",
         description: "Búsqueda y gestión de servicios domésticos remunerados.",
