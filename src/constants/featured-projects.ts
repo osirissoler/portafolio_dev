@@ -1,4 +1,5 @@
 const businessProjects = [
+  { id: 'biddrive', icon: 'gavel', color: '#0e7490', secondaryColor: '#d97706', category: 'auctions' },
   { id: 'solnorix', icon: 'hub', color: '#2563eb', category: 'platform' },
   { id: 'farmaplus', icon: 'local_pharmacy', color: '#079669', category: 'pharmacy' },
   { id: 'aquamanager', icon: 'water_drop', color: '#38bdf8', category: 'water' },
@@ -57,6 +58,12 @@ export interface ProjectDetails {
 
 // Only add technologies once the original stack or reconstruction stack is confirmed.
 export const projectDetails: Record<FeaturedProject['id'], ProjectDetails> = {
+  biddrive: {
+    components: [{ key: 'admin', icon: 'dashboard' }, { key: 'auctionWeb', icon: 'language' }],
+    technologies: ['Vue', 'Quasar', 'JavaScript', 'Node.js', 'Express', 'Socket.IO', 'Git'],
+    images: projectGallery,
+    descriptionSections: ['admin', 'business', 'public', 'bidding', 'giveaway', 'architecture'],
+  },
   solnorix: {
     components: [{ key: 'admin', icon: 'dashboard' }, { key: 'customer', icon: 'smartphone' }],
     technologies: ["Vue","Quasar","TypeScript","Node.js","NestJS","Express","PostgreSQL","Prisma","SQL","MongoDB","Mongoose","Socket.IO","Pinia","Vue Router","Vite","PWA","Workbox","Leaflet","Web Push","JWT","AWS SDK (S3)","Sharp","Swagger / OpenAPI","pnpm","Turborepo","Docker","Git","GitHub","Railway","Aiven","DigitalOcean","Linux","systemd","Vitest","Supertest","Oxlint","Prettier"],
@@ -125,6 +132,7 @@ export const projectDetails: Record<FeaturedProject['id'], ProjectDetails> = {
 };
 
 export const projectImageFolders: Record<FeaturedProject['id'], string> = {
+  biddrive: 'bid-drive',
   solnorix: 'solnorix',
   farmaplus: 'pharmacy-system',
   aquamanager: 'water-distribution',
