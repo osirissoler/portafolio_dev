@@ -38,6 +38,8 @@ export default {
     languageNames: 'English & Spanish',
   },
   featured: {
+    technologiesReviewTitle: 'Tools and technologies pending confirmation',
+    technologiesReviewNote: 'Common technologies across these projects; their use in this specific system is pending confirmation.',
     viewAll: 'View all projects',
     viewCarousel: 'Back to carousel',
     pauseAuto: "Pause automatic scrolling",
