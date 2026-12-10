@@ -22,11 +22,19 @@
         </div>
       </div>
       <div class="col-12 col-md-5">
-        <div class="column q-gutter-sm">
+        <div class="about-side column">
           <div v-for="(item, index) in values" :key="item.key" class="portfolio-panel value-panel row items-center no-wrap" data-reveal :style="{ '--reveal-delay': index * 70 + 'ms' }">
             <q-icon :name="item.icon" size="30px" />
             <div><strong>{{ t('about.' + item.key) }}</strong><div class="section-subtitle q-ma-none">{{ t('about.' + item.key + 'Text') }}</div></div>
           </div>
+          <figure class="portfolio-panel profile-panel" data-reveal>
+            <img v-if="!profileUnavailable" :src="profileSrc" alt="Osiris Soler" class="profile-photo" @error="profileUnavailable = true" />
+            <div v-else class="profile-placeholder column flex-center">
+              <q-icon name="person_outline" size="72px" />
+              <strong>Osiris Soler</strong>
+              <span>{{ t('header.role') }}</span>
+            </div>
+          </figure>
         </div>
       </div>
     </div>
@@ -58,9 +66,12 @@
 </template>
 
 <script setup lang="ts">
+import { ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import PortfolioVisualIcon from '@/components/PortfolioVisualIcon.vue';
 const { t } = useI18n({ useScope: 'global' });
+const profileSrc = import.meta.env.BASE_URL + 'images/profile/about-profile.jpg';
+const profileUnavailable = ref(false);
 const domains = [
   { key: 'pharmacy' }, { key: 'finance' }, { key: 'water' },
   { key: 'delivery' }, { key: 'services' },
@@ -85,6 +96,13 @@ const values = [
 .about-panel { padding: clamp(20px, 3vw, 36px); }
 .about-panel h3 { margin: 0 0 14px; font-size: clamp(1.3rem, 2vw, 1.8rem); line-height: 1.25; font-weight: 700; }
 .about-panel p { font-size: 1rem; line-height: 1.7; color: var(--portfolio-text); }
+.about-side { gap: 8px; height: 100%; }
+.profile-panel { position: relative; flex: 1 0 260px; min-height: 260px; margin: 0; overflow: hidden; border-radius: 16px; }
+.profile-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 35%; }
+.profile-placeholder { position: absolute; inset: 0; gap: 10px; color: var(--portfolio-muted); background: linear-gradient(145deg, color-mix(in srgb, #8b5cf6 12%, var(--portfolio-glass)), var(--portfolio-glass)); }
+.profile-placeholder .q-icon { color: var(--portfolio-active); }
+.profile-placeholder strong { color: var(--portfolio-text); font-size: 1.15rem; }
+@media (max-width: $breakpoint-sm-max) { .profile-panel { flex: none; aspect-ratio: 4 / 3; max-height: 420px; } }
 .value-panel { padding: 18px; gap: 16px; }
 .value-panel .q-icon { color: var(--portfolio-active); flex-shrink: 0; }
 .about-chip { background: var(--portfolio-glass); color: var(--portfolio-text); }
