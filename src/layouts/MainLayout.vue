@@ -7,6 +7,7 @@
     <q-page-container>
       <router-view />
     </q-page-container>
+    <ProjectInvite :suppressed="menuOpen" />
     <WhatsAppButton />
   </q-layout>
 </template>
@@ -15,6 +16,7 @@
 import { useQuasar } from 'quasar';
 import { ref, watch } from 'vue';
 import BackgroundParticles from '@/components/BackgroundParticles.vue';
+import ProjectInvite from '@/components/ProjectInvite.vue';
 import WhatsAppButton from '@/components/WhatsAppButton.vue';
 import PortfolioHeader from '@/components/PortfolioHeader.vue';
 import PortfolioMobileMenu from '@/components/PortfolioMobileMenu.vue';
