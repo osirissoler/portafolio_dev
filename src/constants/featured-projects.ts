@@ -57,6 +57,7 @@ export interface ProjectDetails {
   components?: readonly { key: string; icon: string }[];
   descriptionSections?: readonly string[];
   technologies: readonly string[];
+  technologiesToConfirm?: readonly string[];
   images: readonly { file: string; key: string }[];
 }
 
@@ -65,36 +66,42 @@ export const projectDetails: Record<FeaturedProject['id'], ProjectDetails> = {
   rentaccess: {
     components: [{ key: 'admin', icon: 'dashboard' }, { key: 'residentApp', icon: 'smartphone' }, { key: 'lobby', icon: 'verified_user' }],
     technologies: ['React', 'React Native', 'Expo'],
+    technologiesToConfirm: ["JavaScript","HTML5","CSS3","Node.js","Express","MySQL","SQLite","WordPress","SQL","Socket.IO","Git","Postman"],
     images: projectGallery,
     descriptionSections: ['admin', 'apartments', 'rent', 'visitors', 'lobby', 'events', 'mobile', 'architecture'],
   },
   surgilearn: {
     components: [{ key: 'admin', icon: 'dashboard' }, { key: 'courseWeb', icon: 'language' }, { key: 'courseApp', icon: 'smartphone' }],
     technologies: ['React', 'React Native', 'Expo', 'Node.js'],
+    technologiesToConfirm: ["JavaScript","HTML5","CSS3","Express","MySQL","SQLite","WordPress","SQL","Socket.IO","Git","Postman"],
     images: projectGallery,
     descriptionSections: ['admin', 'mobile', 'web', 'forms', 'calendar', 'certificates', 'architecture'],
   },
   aeromaintain: {
     components: [{ key: 'admin', icon: 'dashboard' }, { key: 'technicianWorkspace', icon: 'engineering' }],
     technologies: [],
+    technologiesToConfirm: ["Node.js","Express","Socket.IO","Git","Postman"],
     images: projectGallery,
     descriptionSections: ['intake', 'workorders', 'progress', 'logs', 'inventory', 'costs', 'status'],
   },
   peopleflow: {
     components: [{ key: 'admin', icon: 'dashboard' }, { key: 'employeePortal', icon: 'badge' }],
     technologies: [],
+    technologiesToConfirm: ["Node.js","Express","Git","Postman"],
     images: projectGallery,
     descriptionSections: ['employees', 'attendance', 'payroll', 'overview', 'payslips', 'leave'],
   },
   biddrive: {
     components: [{ key: 'admin', icon: 'dashboard' }, { key: 'auctionWeb', icon: 'language' }],
     technologies: ['Vue', 'Quasar', 'JavaScript', 'Node.js', 'Express', 'Socket.IO', 'Git'],
+    technologiesToConfirm: ["HTML5","CSS3","Postman"],
     images: projectGallery,
     descriptionSections: ['admin', 'business', 'public', 'bidding', 'giveaway', 'architecture'],
   },
   solnorix: {
     components: [{ key: 'admin', icon: 'dashboard' }, { key: 'customer', icon: 'smartphone' }],
     technologies: ["Vue","Quasar","TypeScript","Node.js","NestJS","Express","PostgreSQL","Prisma","SQL","MongoDB","Mongoose","Socket.IO","Pinia","Vue Router","Vite","PWA","Workbox","Leaflet","Web Push","JWT","AWS SDK (S3)","Sharp","Swagger / OpenAPI","pnpm","Turborepo","Docker","Git","GitHub","Railway","Aiven","DigitalOcean","Linux","systemd","Vitest","Supertest","Oxlint","Prettier"],
+    technologiesToConfirm: ["Postman"],
     images: projectGallery,
     descriptionSections: ['admin', 'modules', 'architecture', 'storage', 'infra'],
   },
@@ -102,18 +109,21 @@ export const projectDetails: Record<FeaturedProject['id'], ProjectDetails> = {
     cover: 'logo.png',
     components: [{ key: 'admin', icon: 'dashboard' }, { key: 'web', icon: 'language' }, { key: 'customer', icon: 'smartphone' }, { key: 'delivery', icon: 'local_shipping' }],
     technologies: ['React', 'React Native', 'Expo', 'Node.js', 'SQL', 'MySQL', 'Sequelize', 'MySQL Workbench', 'Firebase', 'Stripe', 'PayPal', 'DigitalOcean', 'Git', 'GitHub'],
+    technologiesToConfirm: ["HTML5","CSS3","JavaScript","Express","SQLite","WordPress","Postman"],
     images: pharmacyGallery,
     descriptionSections: ['admin', 'commerce', 'customer', 'delivery', 'payments', 'workflow'],
   },
   aquamanager: {
     components: [{ key: 'admin', icon: 'dashboard' }, { key: 'customer', icon: 'smartphone' }],
     technologies: ['Vue', 'Quasar', 'TypeScript', 'Node.js', 'NestJS', 'Prisma', 'SQL', 'PostgreSQL', 'Docker', 'Git', 'GitHub', 'PWA', 'Railway', 'Leaflet', 'Socket.IO', 'DigitalOcean'],
+    technologiesToConfirm: ["Postman"],
     images: projectGallery,
     descriptionSections: ['admin', 'clients', 'routes', 'sales', 'containers', 'finance', 'cash', 'customer', 'architecture'],
   },
   creditflow: {
     components: [{ key: 'admin', icon: 'dashboard' }, { key: 'collector', icon: 'route' }],
     technologies: ['Vue', 'Quasar', 'TypeScript', 'Node.js', 'NestJS', 'Prisma', 'SQL', 'PostgreSQL', 'Docker', 'Git', 'GitHub', 'Leaflet', 'Socket.IO', 'DigitalOcean'],
+    technologiesToConfirm: ["Postman"],
     images: projectGallery,
     descriptionSections: ['admin', 'clients', 'requests', 'installments', 'amortization', 'payments', 'arrears', 'routes', 'collector', 'architecture'],
   },
@@ -121,6 +131,7 @@ export const projectDetails: Record<FeaturedProject['id'], ProjectDetails> = {
     cover: 'logo.png',
     components: [{ key: 'admin', icon: 'dashboard' }, { key: 'customer', icon: 'smartphone' }, { key: 'technician', icon: 'handyman' }],
     technologies: ['React', 'React Native', 'Expo', 'Node.js', 'SQL', 'MySQL', 'Sequelize', 'MySQL Workbench', 'DigitalOcean', 'Git', 'GitHub'],
+    technologiesToConfirm: ["HTML5","CSS3","JavaScript","Express","SQLite","WordPress","Postman"],
     images: [
       { file: 'Service Connect Dashboard Showcase-1.png', key: 'serviceDashboard' },
       { file: 'Service Connect_ Gestión Técnica Integral-2.png', key: 'serviceWorkflow' },
@@ -136,24 +147,28 @@ export const projectDetails: Record<FeaturedProject['id'], ProjectDetails> = {
   },
   beautybooking: {
     technologies: ['React Native', 'Expo', 'Vue', 'Quasar', 'Node.js', 'MongoDB', 'Socket.IO', 'DigitalOcean', 'Git', 'GitHub'],
+    technologiesToConfirm: ["Express","Postman"],
     images: mobileGallery,
     components: [{ key: 'admin', icon: 'dashboard' }, { key: 'customer', icon: 'smartphone' }],
     descriptionSections: ['admin', 'discovery', 'profiles', 'queue', 'appointments', 'notifications', 'cancellations', 'realtime'],
   },
   medicalcalendar: {
     technologies: ['Vue', 'Quasar', 'MongoDB', 'Socket.IO', 'Node.js', 'DigitalOcean', 'Git', 'GitHub'],
+    technologiesToConfirm: ["JavaScript","HTML5","CSS3","Express","Postman"],
     images: mobileGallery,
     components: [{ key: 'admin', icon: 'dashboard' }, { key: 'doctor', icon: 'medical_services' }, { key: 'patientWeb', icon: 'language' }],
     descriptionSections: ['admin', 'doctor', 'calendar', 'patient', 'telemedicine', 'records'],
   },
   homeassist: {
     technologies: ['BootstrapVue', 'Vue', 'Node.js', 'Socket.IO', 'DigitalOcean', 'Git', 'GitHub'],
+    technologiesToConfirm: ["Express","Postman"],
     images: projectGallery,
     components: [{ key: 'admin', icon: 'dashboard' }],
     descriptionSections: ['admin', 'search', 'conditions', 'scope'],
   },
   foodapp: {
-    technologies: ['React', 'React Native', 'Expo', 'Node.js', 'SQL', 'MySQL', 'Sequelize', 'MySQL Workbench', 'DigitalOcean', 'Git', 'GitHub'], images: mobileGallery,
+    technologies: ['React', 'React Native', 'Expo', 'Node.js', 'SQL', 'MySQL', 'Sequelize', 'MySQL Workbench', 'DigitalOcean', 'Git', 'GitHub'],
+    technologiesToConfirm: ["HTML5","CSS3","JavaScript","Express","SQLite","WordPress","Postman"], images: mobileGallery,
     components: [{ key: 'admin', icon: 'dashboard' }, { key: 'customer', icon: 'smartphone' }, { key: 'delivery', icon: 'local_shipping' }],
     descriptionSections: ['admin', 'customer', 'ordering', 'delivery', 'workflow'],
   },
