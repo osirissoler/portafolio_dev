@@ -1,4 +1,6 @@
 const businessProjects = [
+  { id: 'aeromaintain', icon: 'engineering', color: '#334e85', secondaryColor: '#38bdf8', category: 'maintenance' },
+  { id: 'peopleflow', icon: 'badge', color: '#0f766e', secondaryColor: '#84cc16', category: 'hr' },
   { id: 'biddrive', icon: 'gavel', color: '#0e7490', secondaryColor: '#d97706', category: 'auctions' },
   { id: 'solnorix', icon: 'hub', color: '#2563eb', category: 'platform' },
   { id: 'farmaplus', icon: 'local_pharmacy', color: '#079669', category: 'pharmacy' },
@@ -58,6 +60,18 @@ export interface ProjectDetails {
 
 // Only add technologies once the original stack or reconstruction stack is confirmed.
 export const projectDetails: Record<FeaturedProject['id'], ProjectDetails> = {
+  aeromaintain: {
+    components: [{ key: 'admin', icon: 'dashboard' }, { key: 'technicianWorkspace', icon: 'engineering' }],
+    technologies: [],
+    images: projectGallery,
+    descriptionSections: ['intake', 'workorders', 'progress', 'logs', 'inventory', 'costs', 'status'],
+  },
+  peopleflow: {
+    components: [{ key: 'admin', icon: 'dashboard' }, { key: 'employeePortal', icon: 'badge' }],
+    technologies: [],
+    images: projectGallery,
+    descriptionSections: ['employees', 'attendance', 'payroll', 'overview', 'payslips', 'leave'],
+  },
   biddrive: {
     components: [{ key: 'admin', icon: 'dashboard' }, { key: 'auctionWeb', icon: 'language' }],
     technologies: ['Vue', 'Quasar', 'JavaScript', 'Node.js', 'Express', 'Socket.IO', 'Git'],
@@ -132,6 +146,8 @@ export const projectDetails: Record<FeaturedProject['id'], ProjectDetails> = {
 };
 
 export const projectImageFolders: Record<FeaturedProject['id'], string> = {
+  aeromaintain: 'aero-maintain',
+  peopleflow: 'peopleflow-hr',
   biddrive: 'bid-drive',
   solnorix: 'solnorix',
   farmaplus: 'pharmacy-system',
