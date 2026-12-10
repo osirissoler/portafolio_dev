@@ -8,7 +8,9 @@
         </h2>
         <p class="featured-subtitle">{{ t('featured.subtitle') }}</p>
       </div>
-      <div class="col-auto row items-center no-wrap q-gutter-sm">
+      <div class="col-auto row items-center q-gutter-sm">
+        <q-btn outline no-caps color="primary" :icon="showAll ? 'view_carousel' : 'grid_view'" :label="t(showAll ? 'featured.viewCarousel' : 'featured.viewAll')" :aria-expanded="showAll" aria-controls="all-projects-grid" @click="showAll = !showAll" />
+        <template v-if="!showAll">
         <q-btn round flat :icon="paused ? 'play_arrow' : 'pause'" :aria-label="t(paused ? 'featured.resumeAuto' : 'featured.pauseAuto')" :aria-pressed="paused" @click="togglePause" />
         <q-btn
           round
@@ -24,10 +26,12 @@
           :aria-label="t('featured.next')"
           @click="scrollCards(1)"
         />
+        </template>
       </div>
     </div>
 
     <div
+      v-show="!showAll"
       ref="track"
       class="featured-track row no-wrap"
       tabindex="0"
@@ -43,12 +47,15 @@
         <FeaturedProjectCard :project="project" :tabindex="index >= count && index < count * 2 ? 0 : -1" @open="openProject(project)" />
       </div>
     </div>
+    <div v-if="showAll" id="all-projects-grid" class="all-projects-grid">
+      <FeaturedProjectCard v-for="project in featuredProjects" :key="project.id" :project="project" @open="openProject(project)" />
+    </div>
     <ProjectDetailsDialog v-if="selectedProject" :key="selectedProject.id" v-model="dialogOpen" :project="selectedProject" />
   </section>
 </template>
 
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted, ref } from 'vue';
+import { nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { featuredProjects, type FeaturedProject } from '@/constants/featured-projects';
 import ProjectDetailsDialog from '@/components/projects/ProjectDetailsDialog.vue';
@@ -57,6 +64,7 @@ import FeaturedProjectCard from '@/components/projects/FeaturedProjectCard.vue';
 const { t } = useI18n({ useScope: 'global' });
 const selectedProject = ref<FeaturedProject | null>(null);
 const dialogOpen = ref(false);
+const showAll = ref(false);
 function openProject(project: FeaturedProject) {
   selectedProject.value = project;
   dialogOpen.value = true;
@@ -172,7 +180,7 @@ function animate(now: number) {
   const el = track.value;
   const dt = previousTime ? Math.min((now - previousTime) / 1000, 0.05) : 0;
   previousTime = now;
-  if (el && initialized && !document.hidden && visible && !interacting.value && !dialogOpen.value) {
+  if (el && initialized && !showAll.value && !document.hidden && visible && !interacting.value && !dialogOpen.value) {
     if (manualTarget !== null) {
       const delta = manualTarget - position;
       const step = Math.sign(delta) * Math.min(Math.abs(delta), Math.max(1, Math.abs(delta) * dt * 12));
@@ -192,6 +200,11 @@ function animate(now: number) {
   }
   frame = requestAnimationFrame(animate);
 }
+
+watch(showAll, async (expanded) => {
+  manualTarget = null;
+  if (!expanded) { await nextTick(); measure(); }
+});
 
 onMounted(() => {
   motion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -263,6 +276,14 @@ onBeforeUnmount(() => {
 }
 
 .featured-track::-webkit-scrollbar { display: none; width: 0; height: 0; }
+
+.all-projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 16px;
+  padding: 16px 8px 20px;
+}
+.all-projects-grid > * { min-width: 0; }
 
 .featured-slide {
   flex: 0 0 calc((100% - 64px) / 5);
