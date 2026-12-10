@@ -99,7 +99,7 @@ export const projectDetails: Record<FeaturedProject['id'], ProjectDetails> = {
     descriptionSections: ['admin', 'discovery', 'profiles', 'queue', 'appointments', 'notifications', 'cancellations', 'realtime'],
   },
   medicalcalendar: {
-    technologies: [],
+    technologies: ['Vue', 'Quasar', 'MongoDB', 'Socket.IO'],
     images: mobileGallery,
     components: [{ key: 'admin', icon: 'dashboard' }, { key: 'doctor', icon: 'medical_services' }, { key: 'patientWeb', icon: 'language' }],
     descriptionSections: ['admin', 'doctor', 'calendar', 'patient', 'telemedicine', 'records'],
