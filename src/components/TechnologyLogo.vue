@@ -25,7 +25,6 @@ const failed = ref(false);
 watch(() => [props.name, $q.dark.isActive], () => { failed.value = false; });
 const logos: Record<string, string> = {
   "Postman": "postman/postman-original.svg",
-  "WordPress": "wordpress/wordpress-original.svg",
   "Symfony": "symfony/symfony-original.svg",
   "HTML5": "html5/html5-original.svg",
   "CSS3": "css3/css3-original.svg",
@@ -100,7 +99,7 @@ const source = computed(() => {
   return path ? 'https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/' + path : '';
 });
 const fallbackIcons: Record<string, string> = {
-  Postman: 'api', WordPress: 'web',
+  Postman: 'api',
   HTML5: 'html', CSS3: 'css', Sass: 'palette', Symfony: 'code',
   BootstrapVue: 'web', Vuetify: 'web', Vue: 'web', Quasar: 'web', React: 'web',
   'React Native': 'smartphone', Expo: 'smartphone', PWA: 'devices', Electron: 'desktop_windows',
@@ -122,7 +121,7 @@ const fallbackIcons: Record<string, string> = {
 const fallback = computed(() => fallbackIcons[props.name] ?? 'extension');
 const accents: Record<string, string> = { BootstrapVue: '#7952b3', Leaflet: '#199900', 'Socket.IO': '#64748b', Pinia: '#ffd859', Vite: '#646cff', TablePlus: '#f2c94c', pgAdmin: '#336791', SQLite: '#003b57', Jira: '#0052cc', Trello: '#0052cc', XAMPP: '#fb7a24', Netlify: '#00c7b7', Vuetify: '#1867c0', PHP: '#777bb4', 'C++': '#00599c', JavaScript: '#f7df1e', TypeScript: '#3178c6', Vue: '#42b883', Quasar: '#00b4ff', React: '#61dafb', 'React Native': '#61dafb', 'Node.js': '#83cd29', Python: '#3776ab', NestJS: '#e0234e', PostgreSQL: '#336791', MongoDB: '#47a248', Docker: '#2496ed', Git: '#f05032', AWS: '#ff9900', n8n: '#ea4b71', FastAPI: '#009688', Django: '#44b78b', Electron: '#47848f', Linux: '#fcc624', PWA: '#a78bfa', SQL: '#64748b', MySQL: '#00758f', Sequelize: '#52b0e7', 'MySQL Workbench': '#00758f', Firebase: '#ffca28', DigitalOcean: '#0080ff', Stripe: '#635bff', PayPal: '#0070ba' };
 Object.assign(accents, {
-  Postman: '#ff6c37', WordPress: '#21759b',
+  Postman: '#ff6c37',
   HTML5: '#e34f26', CSS3: '#1572b6', Sass: '#cc6699', Symfony: '#64748b',
   Mongoose: '#880000', 'Vue Router': '#42b883', Workbox: '#f04a5e', 'Web Push': '#0ea5e9',
   JWT: '#d63aff', 'Swagger / OpenAPI': '#85ea2d', pnpm: '#f69220', Turborepo: '#ef4444',
