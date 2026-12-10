@@ -386,7 +386,7 @@ export default {
   "description": "Employee administration, attendance, payroll and leave requests."
 },
       biddrive: {"title":"BidDrive","description":"Multi-business vehicle auctions with real-time bids and countdown timers."},
-      solnorix: { title: 'Solnoris', description: "Modular business ecosystem with centralized administration, an API and shared services." },
+      solnorix: { title: 'Solnorix', description: "Modular business ecosystem with centralized administration, an API and shared services." },
       homeassist: {
         title: "HomeAssist — Domestic Services",
         description: "Search and management of paid domestic services.",
