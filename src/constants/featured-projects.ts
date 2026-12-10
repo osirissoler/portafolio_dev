@@ -66,14 +66,14 @@ export const projectDetails: Record<FeaturedProject['id'], ProjectDetails> = {
   rentaccess: {
     components: [{ key: 'admin', icon: 'dashboard' }, { key: 'residentApp', icon: 'smartphone' }, { key: 'lobby', icon: 'verified_user' }],
     technologies: ['React', 'React Native', 'Expo'],
-    technologiesToConfirm: ["JavaScript","HTML5","CSS3","Node.js","Express","MySQL","SQLite","WordPress","SQL","Socket.IO","Git","Postman"],
+    technologiesToConfirm: ["JavaScript","HTML5","CSS3","Node.js","Express","MySQL","SQLite","SQL","Socket.IO","Git","Postman"],
     images: projectGallery,
     descriptionSections: ['admin', 'apartments', 'rent', 'visitors', 'lobby', 'events', 'mobile', 'architecture'],
   },
   surgilearn: {
     components: [{ key: 'admin', icon: 'dashboard' }, { key: 'courseWeb', icon: 'language' }, { key: 'courseApp', icon: 'smartphone' }],
     technologies: ['React', 'React Native', 'Expo', 'Node.js'],
-    technologiesToConfirm: ["JavaScript","HTML5","CSS3","Express","MySQL","SQLite","WordPress","SQL","Socket.IO","Git","Postman"],
+    technologiesToConfirm: ["JavaScript","HTML5","CSS3","Express","MySQL","SQLite","SQL","Socket.IO","Git","Postman"],
     images: projectGallery,
     descriptionSections: ['admin', 'mobile', 'web', 'forms', 'calendar', 'certificates', 'architecture'],
   },
@@ -109,7 +109,7 @@ export const projectDetails: Record<FeaturedProject['id'], ProjectDetails> = {
     cover: 'logo.png',
     components: [{ key: 'admin', icon: 'dashboard' }, { key: 'web', icon: 'language' }, { key: 'customer', icon: 'smartphone' }, { key: 'delivery', icon: 'local_shipping' }],
     technologies: ['React', 'React Native', 'Expo', 'Node.js', 'SQL', 'MySQL', 'Sequelize', 'MySQL Workbench', 'Firebase', 'Stripe', 'PayPal', 'DigitalOcean', 'Git', 'GitHub'],
-    technologiesToConfirm: ["HTML5","CSS3","JavaScript","Express","SQLite","WordPress","Postman"],
+    technologiesToConfirm: ["HTML5","CSS3","JavaScript","Express","SQLite","Postman"],
     images: pharmacyGallery,
     descriptionSections: ['admin', 'commerce', 'customer', 'delivery', 'payments', 'workflow'],
   },
@@ -131,7 +131,7 @@ export const projectDetails: Record<FeaturedProject['id'], ProjectDetails> = {
     cover: 'logo.png',
     components: [{ key: 'admin', icon: 'dashboard' }, { key: 'customer', icon: 'smartphone' }, { key: 'technician', icon: 'handyman' }],
     technologies: ['React', 'React Native', 'Expo', 'Node.js', 'SQL', 'MySQL', 'Sequelize', 'MySQL Workbench', 'DigitalOcean', 'Git', 'GitHub'],
-    technologiesToConfirm: ["HTML5","CSS3","JavaScript","Express","SQLite","WordPress","Postman"],
+    technologiesToConfirm: ["HTML5","CSS3","JavaScript","Express","SQLite","Postman"],
     images: [
       { file: 'Service Connect Dashboard Showcase-1.png', key: 'serviceDashboard' },
       { file: 'Service Connect_ Gestión Técnica Integral-2.png', key: 'serviceWorkflow' },
@@ -168,7 +168,7 @@ export const projectDetails: Record<FeaturedProject['id'], ProjectDetails> = {
   },
   foodapp: {
     technologies: ['React', 'React Native', 'Expo', 'Node.js', 'SQL', 'MySQL', 'Sequelize', 'MySQL Workbench', 'DigitalOcean', 'Git', 'GitHub'],
-    technologiesToConfirm: ["HTML5","CSS3","JavaScript","Express","SQLite","WordPress","Postman"], images: mobileGallery,
+    technologiesToConfirm: ["HTML5","CSS3","JavaScript","Express","SQLite","Postman"], images: mobileGallery,
     components: [{ key: 'admin', icon: 'dashboard' }, { key: 'customer', icon: 'smartphone' }, { key: 'delivery', icon: 'local_shipping' }],
     descriptionSections: ['admin', 'customer', 'ordering', 'delivery', 'workflow'],
   },
