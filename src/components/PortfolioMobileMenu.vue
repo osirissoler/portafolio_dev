@@ -10,13 +10,7 @@
     <div class="portfolio-drawer-panel column" @keydown.esc="open = false">
       <div class="row items-center justify-between q-pa-md">
         <div class="text-subtitle1 text-weight-bold">{{ t('header.menu') }}</div>
-        <q-btn
-          flat
-          round
-          icon="close"
-          :aria-label="t('header.closeMenu')"
-          @click="open = false"
-        />
+        <q-btn flat round icon="close" :aria-label="t('header.closeMenu')" @click="open = false" />
       </div>
 
       <q-separator />

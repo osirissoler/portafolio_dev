@@ -29,13 +29,18 @@ export default defineRouter((/* { store, ssrContext } */) => {
       if (savedPosition) return savedPosition;
 
       const section = to.path.replace(/^\/+|\/+$/g, '');
-      if (['projects', 'skills', 'about', 'contact'].includes(section) && typeof document !== 'undefined') {
+      if (
+        ['projects', 'skills', 'about', 'contact'].includes(section) &&
+        typeof document !== 'undefined'
+      ) {
         const headerHeight =
           document.querySelector('.portfolio-header')?.getBoundingClientRect().height ?? 76;
         return {
           el: '#' + section,
           top: headerHeight + 16,
-          behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+          behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches
+            ? 'auto'
+            : 'smooth',
         };
       }
       return { left: 0, top: 0 };

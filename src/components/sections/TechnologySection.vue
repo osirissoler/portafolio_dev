@@ -6,8 +6,14 @@
     <p class="section-subtitle" data-reveal>{{ t('skills.subtitle') }}</p>
     <div class="row q-col-gutter-md">
       <div v-for="(group, index) in groups" :key="group.key" class="col-12 col-sm-6 col-md-4">
-        <div class="tech-panel portfolio-panel" data-reveal :style="{ '--reveal-delay': (index % 3) * 65 + 'ms', '--tech-accent': group.color }">
-          <h3 class="row items-center no-wrap"><q-icon :name="group.icon" size="24px" /> {{ t('skills.' + group.key) }}</h3>
+        <div
+          class="tech-panel portfolio-panel"
+          data-reveal
+          :style="{ '--reveal-delay': (index % 3) * 65 + 'ms', '--tech-accent': group.color }"
+        >
+          <h3 class="row items-center no-wrap">
+            <q-icon :name="group.icon" size="24px" /> {{ t('skills.' + group.key) }}
+          </h3>
           <div class="row q-col-gutter-sm">
             <div v-for="skill in group.items" :key="skill" class="col-4 col-sm-3 col-md-4 col-lg-3">
               <TechnologyLogo :name="skill" :level="technologyLevels[skill]" />
@@ -26,19 +32,88 @@ import { technologyLevels } from '@/constants/technology-levels';
 import TechnologyLogo from '@/components/TechnologyLogo.vue';
 const { t } = useI18n({ useScope: 'global' });
 const groups = [
-  { key: 'frontend', icon: 'web', color: '#38bdf8', items: ['HTML5', 'CSS3', 'Sass', 'JavaScript', 'TypeScript', 'Vue', 'Quasar', 'Vuetify', 'BootstrapVue', 'React', 'Next.js'] },
+  {
+    key: 'frontend',
+    icon: 'web',
+    color: '#38bdf8',
+    items: [
+      'HTML5',
+      'CSS3',
+      'Sass',
+      'JavaScript',
+      'TypeScript',
+      'Vue',
+      'Quasar',
+      'Vuetify',
+      'BootstrapVue',
+      'React',
+      'Next.js',
+    ],
+  },
   { key: 'backend', icon: 'dns', color: '#a78bfa', items: ['Node.js', 'Express', 'PHP', 'C++'] },
-  { key: 'database', icon: 'storage', color: '#2dd4bf', items: ['PostgreSQL', 'MongoDB', 'Prisma', 'SQL', 'MySQL', 'SQLite', 'MySQL Workbench', 'Firebase', 'TablePlus', 'pgAdmin'] },
-  { key: 'mobile', icon: 'devices', color: '#f472b6', items: ['React Native', 'Expo', 'PWA', 'Electron'] },
-  { key: 'infra', icon: 'cloud_queue', color: '#60a5fa', items: ['Git', 'GitHub', 'Railway', 'DigitalOcean', 'XAMPP', 'Netlify', 'Postman'] },
-  { key: 'integrations', icon: 'payments', color: '#34d399', items: ['Stripe', 'PayPal', 'Socket.IO'] },
+  {
+    key: 'database',
+    icon: 'storage',
+    color: '#2dd4bf',
+    items: [
+      'PostgreSQL',
+      'MongoDB',
+      'Prisma',
+      'SQL',
+      'MySQL',
+      'SQLite',
+      'MySQL Workbench',
+      'Firebase',
+      'TablePlus',
+      'pgAdmin',
+    ],
+  },
+  {
+    key: 'mobile',
+    icon: 'devices',
+    color: '#f472b6',
+    items: ['React Native', 'Expo', 'PWA', 'Electron'],
+  },
+  {
+    key: 'infra',
+    icon: 'cloud_queue',
+    color: '#60a5fa',
+    items: ['Git', 'GitHub', 'Railway', 'DigitalOcean', 'XAMPP', 'Netlify', 'Postman'],
+  },
+  {
+    key: 'integrations',
+    icon: 'payments',
+    color: '#34d399',
+    items: ['Stripe', 'PayPal', 'Socket.IO'],
+  },
   { key: 'management', icon: 'view_kanban', color: '#0ea5e9', items: ['Jira', 'Trello'] },
-  { key: 'learning', icon: 'school', color: '#fbbf24', items: ['Python', 'NestJS', 'AWS', 'FastAPI', 'Django', 'CI/CD', 'n8n', 'Linux', 'Docker'] },
+  {
+    key: 'learning',
+    icon: 'school',
+    color: '#fbbf24',
+    items: ['Python', 'NestJS', 'AWS', 'FastAPI', 'Django', 'CI/CD', 'n8n', 'Linux', 'Docker'],
+  },
 ];
 </script>
 
 <style scoped lang="scss">
-.tech-panel { height: 100%; padding: 20px; background: linear-gradient(145deg, color-mix(in srgb, var(--tech-accent) 12%, var(--portfolio-glass)), var(--portfolio-glass)); }
-.tech-panel h3 { margin: 0 0 16px; gap: 10px; font-size: 1.05rem; font-weight: 700; line-height: 1.3; }
-.tech-panel h3 .q-icon { color: var(--portfolio-active); }
+.tech-panel {
+  height: 100%;
+  padding: 20px;
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--tech-accent) 12%, var(--portfolio-glass)),
+    var(--portfolio-glass)
+  );
+}
+.tech-panel h3 {
+  margin: 0 0 16px;
+  gap: 10px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.tech-panel h3 .q-icon {
+  color: var(--portfolio-active);
+}
 </style>

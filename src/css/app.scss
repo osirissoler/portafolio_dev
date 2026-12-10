@@ -77,17 +77,69 @@ html {
   scrollbar-color: #8b5cf6 var(--portfolio-bg);
 }
 
-::-webkit-scrollbar { width: 8px; height: 6px; }
-::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: linear-gradient(#a855f7, #3b82f6); border-radius: 12px; }
+::-webkit-scrollbar {
+  width: 8px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(#a855f7, #3b82f6);
+  border-radius: 12px;
+}
 
-.portfolio-content-section { padding-block: clamp(24px, 4vw, 56px); }
-.portfolio-panel { border-radius: 18px; background: var(--portfolio-glass); }
-.section-heading { display: flex; align-items: center; gap: 12px; margin: 0 0 12px; font-size: clamp(1.5rem, 2.6vw, 2.1rem); font-weight: 800; line-height: 1.2; }
-.section-heading .q-icon { color: var(--portfolio-active); }
-.section-subtitle { color: var(--portfolio-muted); margin: 0 0 20px; line-height: 1.5; }
-.reveal-pending { opacity: 0; transform: translateY(22px); }
-.reveal-pending:focus-within { opacity: 1; transform: none; }
-.reveal-visible { animation: portfolio-reveal 440ms cubic-bezier(.2,.7,.2,1) both; animation-delay: var(--reveal-delay, 0ms); }
-@keyframes portfolio-reveal { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
-@media (prefers-reduced-motion: reduce) { .reveal-pending, .reveal-visible { opacity: 1; transform: none; animation: none; } }
+.portfolio-content-section {
+  padding-block: clamp(24px, 4vw, 56px);
+}
+.portfolio-panel {
+  border-radius: 18px;
+  background: var(--portfolio-glass);
+}
+.section-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 12px;
+  font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+  font-weight: 800;
+  line-height: 1.2;
+}
+.section-heading .q-icon {
+  color: var(--portfolio-active);
+}
+.section-subtitle {
+  color: var(--portfolio-muted);
+  margin: 0 0 20px;
+  line-height: 1.5;
+}
+.reveal-pending {
+  opacity: 0;
+  transform: translateY(22px);
+}
+.reveal-pending:focus-within {
+  opacity: 1;
+  transform: none;
+}
+.reveal-visible {
+  animation: portfolio-reveal 440ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: var(--reveal-delay, 0ms);
+}
+@keyframes portfolio-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal-pending,
+  .reveal-visible {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+}

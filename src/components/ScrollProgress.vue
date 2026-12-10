@@ -1,5 +1,9 @@
 <template>
-  <div class="scroll-progress" aria-hidden="true" :style="{ transform: 'scaleX(' + progress + ')' }" />
+  <div
+    class="scroll-progress"
+    aria-hidden="true"
+    :style="{ transform: 'scaleX(' + progress + ')' }"
+  />
 </template>
 
 <script setup lang="ts">
@@ -28,5 +32,13 @@ onBeforeUnmount(() => {
 </script>
 
 <style scoped>
-.scroll-progress { position: fixed; inset: 0 0 auto; height: 3px; z-index: 3000; background: linear-gradient(90deg, #a855f7, #38bdf8); transform-origin: left center; pointer-events: none; }
+.scroll-progress {
+  position: fixed;
+  inset: 0 0 auto;
+  height: 3px;
+  z-index: 3000;
+  background: linear-gradient(90deg, #a855f7, #38bdf8);
+  transform-origin: left center;
+  pointer-events: none;
+}
 </style>

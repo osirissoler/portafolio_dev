@@ -39,9 +39,32 @@ interface Spacecraft {
   nextShot: number;
 }
 
-interface Pulse { x: number; y: number; vx: number; vy: number; age: number; }
-interface Creature { hits: number; x: number; y: number; offsetX: number; offsetY: number; phase: number; age: number; duration: number; direction: number; vertical: number; size: number; hit: boolean; }
-interface Spark { x: number; y: number; age: number; }
+interface Pulse {
+  x: number;
+  y: number;
+  vx: number;
+  vy: number;
+  age: number;
+}
+interface Creature {
+  hits: number;
+  x: number;
+  y: number;
+  offsetX: number;
+  offsetY: number;
+  phase: number;
+  age: number;
+  duration: number;
+  direction: number;
+  vertical: number;
+  size: number;
+  hit: boolean;
+}
+interface Spark {
+  x: number;
+  y: number;
+  age: number;
+}
 
 const canvas = ref<HTMLCanvasElement | null>(null);
 const $q = useQuasar();
@@ -93,7 +116,10 @@ function resize() {
   element.height = Math.round(height * ratio);
   ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
 
-  const count = Math.min(width < 600 ? 45 : 125, Math.max(22, Math.round(width * height / 10500)));
+  const count = Math.min(
+    width < 600 ? 45 : 125,
+    Math.max(22, Math.round((width * height) / 10500)),
+  );
   particles = Array.from({ length: count }, () => ({
     x: random(0, width),
     y: random(0, height),
@@ -127,23 +153,59 @@ function spawnMeteor() {
   });
 }
 
-function drawSpacecraft(context: CanvasRenderingContext2D, ship: Spacecraft, dt: number, dark: boolean) {
+function drawSpacecraft(
+  context: CanvasRenderingContext2D,
+  ship: Spacecraft,
+  dt: number,
+  dark: boolean,
+) {
   ship.age += dt;
   const progress = ship.age / ship.duration;
   if (progress >= 1) return;
   const margin = 100;
   const travel = -margin + progress * (width + margin * 2);
   const rise = -margin + progress * (height + margin * 2);
-  const angle = Math.atan2(ship.vertical * (height + margin * 2), ship.direction * (width + margin * 2));
-  const dx = Math.cos(angle), dy = Math.sin(angle);
+  const angle = Math.atan2(
+    ship.vertical * (height + margin * 2),
+    ship.direction * (width + margin * 2),
+  );
+  const dx = Math.cos(angle),
+    dy = Math.sin(angle);
   const x = (ship.direction > 0 ? travel : width - travel) - dx * ship.offsetX - dy * ship.offsetY;
-  const y = (ship.vertical > 0 ? rise : height - rise) - dy * ship.offsetX + dx * ship.offsetY + Math.sin(progress * Math.PI * 2 + ship.phase) * 8;
-  if (dt > 0 && ship.age >= ship.nextShot && x > 0 && x < width && y > 0 && y < height && pulses.length < 32) {
-    const target = swarm.filter(c => !c.hit && c.x >= 0 && c.x <= width && c.y >= 0 && c.y <= height && (c.x - x) * dx + (c.y - y) * dy > 12)
-      .sort((a,b) => Math.hypot(a.x-x,a.y-y) - Math.hypot(b.x-x,b.y-y))[0];
+  const y =
+    (ship.vertical > 0 ? rise : height - rise) -
+    dy * ship.offsetX +
+    dx * ship.offsetY +
+    Math.sin(progress * Math.PI * 2 + ship.phase) * 8;
+  if (
+    dt > 0 &&
+    ship.age >= ship.nextShot &&
+    x > 0 &&
+    x < width &&
+    y > 0 &&
+    y < height &&
+    pulses.length < 32
+  ) {
+    const target = swarm
+      .filter(
+        (c) =>
+          !c.hit &&
+          c.x >= 0 &&
+          c.x <= width &&
+          c.y >= 0 &&
+          c.y <= height &&
+          (c.x - x) * dx + (c.y - y) * dy > 12,
+      )
+      .sort((a, b) => Math.hypot(a.x - x, a.y - y) - Math.hypot(b.x - x, b.y - y))[0];
     if (target) {
-      const aim = Math.atan2(target.y-y, target.x-x);
-      pulses.push({ x: x + dx * 22 * ship.size, y: y + dy * 22 * ship.size, vx: Math.cos(aim)*600, vy: Math.sin(aim)*600, age: 0 });
+      const aim = Math.atan2(target.y - y, target.x - x);
+      pulses.push({
+        x: x + dx * 22 * ship.size,
+        y: y + dy * 22 * ship.size,
+        vx: Math.cos(aim) * 600,
+        vy: Math.sin(aim) * 600,
+        age: 0,
+      });
     }
     ship.nextShot = ship.age + random(0.65, 1.3);
   }
@@ -203,7 +265,10 @@ function drawSwarm(context: CanvasRenderingContext2D, dt: number, dark: boolean)
     const y = -margin + p * (height + margin * 2);
     c.x = (c.direction > 0 ? x : width - x) + c.offsetX + Math.sin(elapsed * 3 + c.phase) * 15;
     c.y = (c.vertical > 0 ? y : height - y) + c.offsetY + Math.cos(elapsed * 4 + c.phase) * 12;
-    const angle = Math.atan2(c.vertical * (height + margin * 2), c.direction * (width + margin * 2));
+    const angle = Math.atan2(
+      c.vertical * (height + margin * 2),
+      c.direction * (width + margin * 2),
+    );
     context.save();
     context.translate(c.x, c.y);
     context.rotate(angle);
@@ -232,7 +297,7 @@ function drawSwarm(context: CanvasRenderingContext2D, dt: number, dark: boolean)
     context.fillRect(6, 1, 3, 2);
     context.restore();
   }
-  swarm = swarm.filter(c => c.age < c.duration && !c.hit);
+  swarm = swarm.filter((c) => c.age < c.duration && !c.hit);
 }
 function draw(dt: number) {
   const context = ctx;
@@ -269,8 +334,8 @@ function draw(dt: number) {
     const fade = Math.max(0, Math.sin(Math.PI * Math.min(1, star.age / star.life)));
     const alpha = fade * (dark ? 0.95 : 1);
     const speed = Math.hypot(star.vx, star.vy);
-    const tx = star.x - star.vx / speed * star.length;
-    const ty = star.y - star.vy / speed * star.length;
+    const tx = star.x - (star.vx / speed) * star.length;
+    const ty = star.y - (star.vy / speed) * star.length;
     const color = palette[star.color] ?? palette[0];
     const gradient = context.createLinearGradient(tx, ty, star.x, star.y);
     gradient.addColorStop(0, 'rgba(' + color + ',0)');
@@ -290,14 +355,27 @@ function draw(dt: number) {
   meteors = meteors.filter((star) => star.age < star.life);
   drawSwarm(context, dt, dark);
   for (const ship of spacecraft) drawSpacecraft(context, ship, dt, dark);
-  spacecraft = spacecraft.filter(ship => ship.age < ship.duration);
+  spacecraft = spacecraft.filter((ship) => ship.age < ship.duration);
   for (const pulse of pulses) {
     pulse.age += dt;
-    const oldX = pulse.x, oldY = pulse.y;
+    const oldX = pulse.x,
+      oldY = pulse.y;
     pulse.x += pulse.vx * dt;
     pulse.y += pulse.vy * dt;
-    const hit = swarm.find(c => !c.hit && c.age >= 0 && Math.hypot(c.x - (oldX+pulse.x)/2, c.y - (oldY+pulse.y)/2) < 13*c.size + Math.hypot(pulse.x-oldX,pulse.y-oldY)/2);
-    if (dt > 0 && hit) { hit.hits++; hit.hit = hit.hits >= 3; pulse.age = 2; sparks.push({x:hit.x,y:hit.y,age:0}); continue; }
+    const hit = swarm.find(
+      (c) =>
+        !c.hit &&
+        c.age >= 0 &&
+        Math.hypot(c.x - (oldX + pulse.x) / 2, c.y - (oldY + pulse.y) / 2) <
+          13 * c.size + Math.hypot(pulse.x - oldX, pulse.y - oldY) / 2,
+    );
+    if (dt > 0 && hit) {
+      hit.hits++;
+      hit.hit = hit.hits >= 3;
+      pulse.age = 2;
+      sparks.push({ x: hit.x, y: hit.y, age: 0 });
+      continue;
+    }
     context.save();
     context.globalAlpha = Math.max(0, 1 - pulse.age / 1.2);
     context.strokeStyle = dark ? '#67e8f9' : '#0369a1';
@@ -311,7 +389,14 @@ function draw(dt: number) {
     context.stroke();
     context.restore();
   }
-  pulses = pulses.filter(pulse => pulse.age < 1.2 && pulse.x > -30 && pulse.x < width + 30 && pulse.y > -30 && pulse.y < height + 30);
+  pulses = pulses.filter(
+    (pulse) =>
+      pulse.age < 1.2 &&
+      pulse.x > -30 &&
+      pulse.x < width + 30 &&
+      pulse.y > -30 &&
+      pulse.y < height + 30,
+  );
   for (const spark of sparks) {
     spark.age += dt;
     context.save();
@@ -319,16 +404,16 @@ function draw(dt: number) {
     context.strokeStyle = dark ? '#f9a8d4' : '#9333ea';
     context.lineWidth = 1.5;
     for (let i = 0; i < 6; i++) {
-      const a = i * Math.PI / 3;
+      const a = (i * Math.PI) / 3;
       const radius = 3 + spark.age * 38;
       context.beginPath();
-      context.moveTo(spark.x + Math.cos(a)*radius, spark.y + Math.sin(a)*radius);
-      context.lineTo(spark.x + Math.cos(a)*(radius+4), spark.y + Math.sin(a)*(radius+4));
+      context.moveTo(spark.x + Math.cos(a) * radius, spark.y + Math.sin(a) * radius);
+      context.lineTo(spark.x + Math.cos(a) * (radius + 4), spark.y + Math.sin(a) * (radius + 4));
       context.stroke();
     }
     context.restore();
   }
-  sparks = sparks.filter(spark => spark.age < 0.35);
+  sparks = sparks.filter((spark) => spark.age < 0.35);
 }
 
 function tick(now: number) {
@@ -342,7 +427,14 @@ function tick(now: number) {
     burstRemaining--;
     nextMeteor = elapsed + (burstRemaining ? random(0.12, 0.35) : random(1.2, 2.8));
   }
-  if (spaceEnabled && !spacecraft.length && !swarm.length && elapsed >= nextSpacecraft && width > 0 && height > 0) {
+  if (
+    spaceEnabled &&
+    !spacecraft.length &&
+    !swarm.length &&
+    elapsed >= nextSpacecraft &&
+    width > 0 &&
+    height > 0
+  ) {
     const duration = random(18, 22);
     const corner = nextCorner();
     const direction = corner % 2 === 0 ? 1 : -1;
@@ -352,19 +444,31 @@ function tick(now: number) {
     for (let i = 0; i < count; i++) {
       const rank = Math.ceil(i / 2);
       spacecraft.push({
-        age: 0, duration, direction, vertical, size,
+        age: 0,
+        duration,
+        direction,
+        vertical,
+        size,
         offsetX: rank * 36 * size,
         offsetY: (i % 2 ? -1 : 1) * rank * 30 * size,
-        phase: i * 0.65, nextShot: random(1.2, 3),
+        phase: i * 0.65,
+        nextShot: random(1.2, 3),
       });
     }
     for (let i = 0; i < (width < 600 ? 12 : 22); i++) {
       swarm.push({
-        x: -500, y: -500, direction, vertical, duration,
-        age: random(1.1, 2.4), size: random(0.7, 1.05) * size,
+        x: -500,
+        y: -500,
+        direction,
+        vertical,
+        duration,
+        age: random(1.1, 2.4),
+        size: random(0.7, 1.05) * size,
         offsetX: random(-85, 85) * size,
         offsetY: random(-85, 85) * size,
-        phase: random(0, Math.PI*2), hit: false, hits: 0,
+        phase: random(0, Math.PI * 2),
+        hit: false,
+        hits: 0,
       });
     }
     nextSpacecraft = elapsed + duration + random(2, 4);
@@ -391,7 +495,11 @@ function syncMotion() {
 }
 
 function syncSpacePreference() {
-  try { spaceEnabled = localStorage.getItem('portfolio-spacecraft') !== 'off'; } catch { /* retain current preference */ }
+  try {
+    spaceEnabled = localStorage.getItem('portfolio-spacecraft') !== 'off';
+  } catch {
+    /* retain current preference */
+  }
   spacecraft = [];
   pulses = [];
   swarm = [];
@@ -404,8 +512,8 @@ function onSpacePreference(event: Event) {
     spaceEnabled = event.detail;
     spacecraft = [];
     pulses = [];
-  swarm = [];
-  sparks = [];
+    swarm = [];
+    sparks = [];
     nextSpacecraft = elapsed + 0.8;
     draw(0);
   }
@@ -413,7 +521,10 @@ function onSpacePreference(event: Event) {
 function onStorage(event: StorageEvent) {
   if (event.key === 'portfolio-spacecraft') syncSpacePreference();
 }
-watch(() => $q.dark.isActive, () => draw(0));
+watch(
+  () => $q.dark.isActive,
+  () => draw(0),
+);
 
 onMounted(() => {
   ctx = canvas.value?.getContext('2d') ?? null;

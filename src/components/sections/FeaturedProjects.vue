@@ -1,32 +1,59 @@
 <template>
-  <section id="projects" aria-labelledby="featured-title" class="featured-projects" @pointerenter="onPointerEnter" @pointerleave="onPointerLeave" @keydown.tab="keyboardFocus = true" @focusout="onFocusOut">
+  <section
+    id="projects"
+    aria-labelledby="featured-title"
+    class="featured-projects"
+    @pointerenter="onPointerEnter"
+    @pointerleave="onPointerLeave"
+    @keydown.tab="keyboardFocus = true"
+    @focusout="onFocusOut"
+  >
     <div class="row items-center justify-between q-col-gutter-sm" data-reveal>
       <div class="col-12 col-sm">
         <h2 id="featured-title" class="featured-title row items-center no-wrap">
           <q-icon name="grid_view" class="featured-icon" />
-          <span>{{ t('featured.title') }} <span class="featured-accent">{{ t('featured.titleAccent') }}</span></span>
+          <span
+            >{{ t('featured.title') }}
+            <span class="featured-accent">{{ t('featured.titleAccent') }}</span></span
+          >
         </h2>
         <p class="featured-subtitle">{{ t('featured.subtitle') }}</p>
       </div>
       <div class="col-auto row items-center q-gutter-sm">
         <template v-if="!showAll">
-        <q-btn round flat :icon="paused ? 'play_arrow' : 'pause'" :aria-label="t(paused ? 'featured.resumeAuto' : 'featured.pauseAuto')" :aria-pressed="paused" @click="togglePause" />
-        <q-btn
-          round
-          flat
-          icon="chevron_left"
-          :aria-label="t('featured.previous')"
-          @click="scrollCards(-1)"
-        />
-        <q-btn
-          round
-          flat
-          icon="chevron_right"
-          :aria-label="t('featured.next')"
-          @click="scrollCards(1)"
-        />
+          <q-btn
+            round
+            flat
+            :icon="paused ? 'play_arrow' : 'pause'"
+            :aria-label="t(paused ? 'featured.resumeAuto' : 'featured.pauseAuto')"
+            :aria-pressed="paused"
+            @click="togglePause"
+          />
+          <q-btn
+            round
+            flat
+            icon="chevron_left"
+            :aria-label="t('featured.previous')"
+            @click="scrollCards(-1)"
+          />
+          <q-btn
+            round
+            flat
+            icon="chevron_right"
+            :aria-label="t('featured.next')"
+            @click="scrollCards(1)"
+          />
         </template>
-        <q-btn outline no-caps color="primary" :icon="showAll ? 'view_carousel' : 'grid_view'" :label="t(showAll ? 'featured.viewCarousel' : 'featured.viewAll')" :aria-expanded="showAll" aria-controls="all-projects-grid" @click="showAll = !showAll" />
+        <q-btn
+          outline
+          no-caps
+          color="primary"
+          :icon="showAll ? 'view_carousel' : 'grid_view'"
+          :label="t(showAll ? 'featured.viewCarousel' : 'featured.viewAll')"
+          :aria-expanded="showAll"
+          aria-controls="all-projects-grid"
+          @click="showAll = !showAll"
+        />
       </div>
     </div>
 
@@ -43,14 +70,32 @@
       @keydown.left.self.prevent="scrollCards(-1)"
       @keydown.right.self.prevent="scrollCards(1)"
     >
-      <div v-for="(project, index) in loopProjects" :key="index + '-' + project.id" class="featured-slide">
-        <FeaturedProjectCard :project="project" :tabindex="index >= count && index < count * 2 ? 0 : -1" @open="openProject(project)" />
+      <div
+        v-for="(project, index) in loopProjects"
+        :key="index + '-' + project.id"
+        class="featured-slide"
+      >
+        <FeaturedProjectCard
+          :project="project"
+          :tabindex="index >= count && index < count * 2 ? 0 : -1"
+          @open="openProject(project)"
+        />
       </div>
     </div>
     <div v-if="showAll" id="all-projects-grid" class="all-projects-grid">
-      <FeaturedProjectCard v-for="project in featuredProjects" :key="project.id" :project="project" @open="openProject(project)" />
+      <FeaturedProjectCard
+        v-for="project in featuredProjects"
+        :key="project.id"
+        :project="project"
+        @open="openProject(project)"
+      />
     </div>
-    <ProjectDetailsDialog v-if="selectedProject" :key="selectedProject.id" v-model="dialogOpen" :project="selectedProject" />
+    <ProjectDetailsDialog
+      v-if="selectedProject"
+      :key="selectedProject.id"
+      v-model="dialogOpen"
+      :project="selectedProject"
+    />
   </section>
 </template>
 
@@ -91,7 +136,7 @@ let writing = false;
 
 function normalize(value: number) {
   if (cycle <= 0) return value;
-  return ((value % cycle) + cycle) % cycle + cycle;
+  return (((value % cycle) + cycle) % cycle) + cycle;
 }
 
 function measure() {
@@ -103,7 +148,7 @@ function measure() {
   const oldCycle = cycle;
   cycle = second.getBoundingClientRect().left - first.getBoundingClientRect().left;
   if (cycle <= 0) return;
-  position = initialized && oldCycle > 0 ? normalize(position / oldCycle * cycle) : cycle;
+  position = initialized && oldCycle > 0 ? normalize((position / oldCycle) * cycle) : cycle;
   initialized = true;
   manualTarget = null;
   el.scrollLeft = position;
@@ -180,16 +225,31 @@ function animate(now: number) {
   const el = track.value;
   const dt = previousTime ? Math.min((now - previousTime) / 1000, 0.05) : 0;
   previousTime = now;
-  if (el && initialized && !showAll.value && !document.hidden && visible && !interacting.value && !dialogOpen.value) {
+  if (
+    el &&
+    initialized &&
+    !showAll.value &&
+    !document.hidden &&
+    visible &&
+    !interacting.value &&
+    !dialogOpen.value
+  ) {
     if (manualTarget !== null) {
       const delta = manualTarget - position;
-      const step = Math.sign(delta) * Math.min(Math.abs(delta), Math.max(1, Math.abs(delta) * dt * 12));
+      const step =
+        Math.sign(delta) * Math.min(Math.abs(delta), Math.max(1, Math.abs(delta) * dt * 12));
       position += step;
       if (Math.abs(manualTarget - position) < 1) {
         position = normalize(manualTarget);
         manualTarget = null;
       }
-    } else if (!hovered.value && !keyboardFocus.value && !paused.value && !motion?.matches && now >= resumeAt) {
+    } else if (
+      !hovered.value &&
+      !keyboardFocus.value &&
+      !paused.value &&
+      !motion?.matches &&
+      now >= resumeAt
+    ) {
       position = normalize(position + 34 * dt);
     }
     if (Math.abs(el.scrollLeft - position) >= 0.5) {
@@ -203,7 +263,10 @@ function animate(now: number) {
 
 watch(showAll, async (expanded) => {
   manualTarget = null;
-  if (!expanded) { await nextTick(); measure(); }
+  if (!expanded) {
+    await nextTick();
+    measure();
+  }
 });
 
 onMounted(() => {
@@ -213,7 +276,9 @@ onMounted(() => {
     resizeObserver = new ResizeObserver(measure);
     resizeObserver.observe(track.value);
     if ('IntersectionObserver' in window) {
-      visibilityObserver = new IntersectionObserver(([entry]) => { visible = entry?.isIntersecting ?? false; });
+      visibilityObserver = new IntersectionObserver(([entry]) => {
+        visible = entry?.isIntersecting ?? false;
+      });
       visibilityObserver.observe(track.value);
     }
   }
@@ -275,7 +340,11 @@ onBeforeUnmount(() => {
   overscroll-behavior-inline: contain;
 }
 
-.featured-track::-webkit-scrollbar { display: none; width: 0; height: 0; }
+.featured-track::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
 
 .all-projects-grid {
   display: grid;
@@ -283,12 +352,13 @@ onBeforeUnmount(() => {
   gap: 16px;
   padding: 16px 8px 20px;
 }
-.all-projects-grid > * { min-width: 0; }
+.all-projects-grid > * {
+  min-width: 0;
+}
 
 .featured-slide {
   flex: 0 0 calc((100% - 64px) / 5);
   min-width: 220px;
-
 }
 
 @media (max-width: $breakpoint-md-max) {
@@ -310,5 +380,4 @@ onBeforeUnmount(() => {
     max-width: 300px;
   }
 }
-
 </style>

@@ -153,7 +153,9 @@ const imageUnavailable = ref(false);
   background: linear-gradient(105deg, #a64dff, #7838ed 50%, #1489e8);
   color: #fff;
   border: 1px solid rgb(216 180 254 / 65%);
-  box-shadow: inset 0 1px 4px rgb(255 255 255 / 42%), 0 5px 20px rgb(124 58 237 / 24%);
+  box-shadow:
+    inset 0 1px 4px rgb(255 255 255 / 42%),
+    0 5px 20px rgb(124 58 237 / 24%);
 }
 
 .portfolio-hero__secondary {
@@ -185,7 +187,14 @@ const imageUnavailable = ref(false);
   object-fit: cover;
   object-position: center 32%;
   mask-image:
-    linear-gradient(to right, transparent 0%, rgb(0 0 0 / 8%) 12%, #000 48%, #000 97%, transparent 100%),
+    linear-gradient(
+      to right,
+      transparent 0%,
+      rgb(0 0 0 / 8%) 12%,
+      #000 48%,
+      #000 97%,
+      transparent 100%
+    ),
     linear-gradient(to bottom, transparent 0%, #000 7%, #000 88%, transparent 100%);
   mask-composite: intersect;
 }
@@ -261,13 +270,41 @@ const imageUnavailable = ref(false);
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .portfolio-hero__copy > * { animation: hero-enter 480ms cubic-bezier(.2,.7,.2,1) both; }
-  .portfolio-hero__copy > :nth-child(2) { animation-delay: 60ms; }
-  .portfolio-hero__copy > :nth-child(3) { animation-delay: 120ms; }
-  .portfolio-hero__copy > :nth-child(4) { animation-delay: 180ms; }
-  .portfolio-hero__copy > :nth-child(5) { animation-delay: 240ms; }
-  .portfolio-hero__image { animation: hero-image-enter 650ms ease-out both; }
+  .portfolio-hero__copy > * {
+    animation: hero-enter 480ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .portfolio-hero__copy > :nth-child(2) {
+    animation-delay: 60ms;
+  }
+  .portfolio-hero__copy > :nth-child(3) {
+    animation-delay: 120ms;
+  }
+  .portfolio-hero__copy > :nth-child(4) {
+    animation-delay: 180ms;
+  }
+  .portfolio-hero__copy > :nth-child(5) {
+    animation-delay: 240ms;
+  }
+  .portfolio-hero__image {
+    animation: hero-image-enter 650ms ease-out both;
+  }
 }
-@keyframes hero-enter { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
-@keyframes hero-image-enter { from { opacity: 0; } to { opacity: 1; } }
+@keyframes hero-enter {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes hero-image-enter {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
 </style>
