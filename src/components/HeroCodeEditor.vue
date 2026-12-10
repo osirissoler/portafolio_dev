@@ -6,6 +6,30 @@
         <span>{{ example.file }}</span>
         <span class="editor-language">{{ example.short }}</span>
       </div>
+      <div class="editor-tabs">
+        <div v-for="(tab, index) in examples" :key="tab.file" class="editor-tab" :class="{ 'editor-tab--active': index === exampleIndex }">
+          <svg v-if="tab.short === 'TS' || tab.short === 'JS'" viewBox="0 0 24 24" class="tab-icon">
+            <rect width="24" height="24" rx="2" :fill="tab.short === 'TS' ? '#3178c6' : '#f7df1e'" />
+            <text x="21" y="19" text-anchor="end" font-size="13" font-weight="bold" font-family="Arial,sans-serif" :fill="tab.short === 'TS' ? '#fff' : '#151515'">{{ tab.short }}</text>
+          </svg>
+          <svg v-else-if="tab.short === 'VUE'" viewBox="0 0 24 24" class="tab-icon">
+            <path fill="#42b883" d="M0 2h5l7 12 7-12h5L12 23z"/>
+            <path fill="#35495e" d="M5 2h4l3 5 3-5h4l-7 12z"/>
+          </svg>
+          <svg v-else-if="tab.short === 'TSX'" viewBox="0 0 24 24" class="tab-icon" fill="none" stroke="#61dafb" stroke-width="1.25">
+            <ellipse cx="12" cy="12" rx="11" ry="4.3"/>
+            <ellipse cx="12" cy="12" rx="11" ry="4.3" transform="rotate(60 12 12)"/>
+            <ellipse cx="12" cy="12" rx="11" ry="4.3" transform="rotate(120 12 12)"/>
+            <circle cx="12" cy="12" r="1.8" fill="#61dafb" stroke="none"/>
+          </svg>
+          <svg v-else viewBox="0 0 24 24" class="tab-icon" fill="none" stroke="#93c5fd" stroke-width="1.7">
+            <ellipse cx="12" cy="5" rx="8.5" ry="3.5"/>
+            <path d="M3.5 5v14c0 4.6 17 4.6 17 0V5M3.5 12c0 4.6 17 4.6 17 0"/>
+          </svg>
+          <span class="tab-filename">{{ tab.file }}</span>
+          <span v-if="index === exampleIndex" class="tab-active-dot"></span>
+        </div>
+      </div>
       <div class="editor-workspace">
         <div class="editor-sidebar">
           <b>EXPLORER</b>
@@ -317,6 +341,13 @@ onBeforeUnmount(() => {
 .editor-dots i:nth-child(2) { background:#facc15; }
 .editor-dots i:nth-child(3) { background:#4ade80; }
 .editor-language { margin-left:auto;color:#67e8f9; }
+.editor-tabs { display:flex; align-items:stretch; background:#111827; border-bottom:1px solid #47556955; min-width:0; }
+.editor-tab { display:flex; flex:1 1 0; min-width:0; align-items:center; gap:5px; padding:7px 6px; color:#94a3b8; border-top:2px solid transparent; border-right:1px solid #47556945; font-size:.85em; }
+.editor-tab--active { flex:1.45 1 0; background:#192235; border-top-color:#60a5fa; color:#f1f5f9; }
+.tab-icon { flex:0 0 14px; width:14px; height:14px; }
+.tab-filename { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.tab-active-dot { flex:0 0 4px; width:4px;height:4px;border-radius:50%;background:#93c5fd; }
+@media (max-width:599px) { .editor-tab { padding:4px 5px; justify-content:center; } .editor-tab:not(.editor-tab--active) .tab-filename { display:none; } .editor-tab--active { flex:3 1 0; } .tab-icon { width:12px;height:12px;flex-basis:12px; } }
 .editor-workspace { display:grid; grid-template-columns:minmax(0,29%) minmax(0,1fr); }
 .editor-sidebar { display:flex; flex-direction:column; gap:8px; padding:10px 6px; background:#151d2d; color:#94a3b8; overflow:hidden; white-space:nowrap; font-size:.85em; }
 .editor-sidebar b { font-size:.86em; letter-spacing:.06em; }
