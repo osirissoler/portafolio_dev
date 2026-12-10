@@ -47,6 +47,10 @@ export default {
     technologiesPending: 'Tecnologías pendientes de confirmar.',
     galleryNotice: 'Presentación ilustrativa del portafolio. No incluye activos empresariales originales.',
     galleryLabels: {
+      serviceDashboard: 'Panel administrativo y aplicaciones',
+      serviceWorkflow: 'Gestión técnica integral',
+      serviceCustomer: 'Aplicación de clientes',
+      serviceTechnician: 'Aplicación de técnicos',
       pharmacyDashboard: "Dashboard",
       pharmacyProducts: "Productos",
       pharmacyInventory: "Inventario",
@@ -67,7 +71,7 @@ export default {
       module: 'Módulo',
     },
     componentsTitle: "Componentes del sistema",
-    componentLabels: {"admin":"Panel administrativo","web":"Tienda web","customer":"Aplicación de clientes","delivery":"Aplicación de repartidores"},
+    componentLabels: {"admin":"Panel administrativo","web":"Tienda web","customer":"Aplicación de clientes","delivery":"Aplicación de repartidores","technician":"Aplicación de técnicos"},
     systemSections: {
       farmaplus: {
       admin: {
@@ -95,6 +99,12 @@ export default {
         body: "El proceso conecta la selección de farmacia y productos con la creación de la orden, el pago, la recepción de la solicitud en el panel, la preparación y el despacho. Las solicitudes pueden finalizar con la entrega a domicilio o con el retiro del producto en la farmacia. Las imágenes y los datos de ejemplo son ilustrativos; no representan métricas ni recursos del sistema empresarial original.",
       },
       },
+      serviceconnect: {
+        admin: { title: 'Panel administrativo centralizado', body: 'Entorno de gestión para organizar clientes, técnicos, categorías de servicios y solicitudes de asistencia. Permite coordinar la asignación de trabajos, consultar su estado y supervisar el progreso de la operación desde un único punto.' },
+        customer: { title: 'Aplicación móvil de clientes', body: 'Canal de atención desde el que los clientes pueden consultar los servicios disponibles, registrar una solicitud indicando sus necesidades, consultar el técnico asignado y dar seguimiento al trabajo hasta su finalización. Facilita la comunicación de las necesidades del cliente y la consulta de sus solicitudes anteriores.' },
+        technician: { title: 'Aplicación móvil de técnicos', body: 'Herramienta de trabajo para consultar solicitudes asignadas, revisar los datos del servicio y las necesidades del cliente, organizar las visitas y actualizar el estado de cada intervención. Centraliza la información necesaria para gestionar los trabajos pendientes y completados.' },
+        workflow: { title: 'Flujo integral de servicios', body: 'La solicitud comienza en la aplicación del cliente, se recibe y coordina desde el panel administrativo y se canaliza hacia el técnico correspondiente. El técnico gestiona la intervención y comunica su progreso, permitiendo al cliente y a la administración consultar el estado del servicio. Las imágenes representan una reconstrucción ilustrativa del sistema.' },
+      },
       foodapp: {
         admin: { title: "Panel administrativo", body: "Área de gestión de pedidos y coordinación de la operación gastronómica y las entregas." },
         customer: { title: "Aplicación móvil de clientes", body: "Canal de compra desde el que los clientes realizan pedidos de comida y consultan su progreso." },
@@ -108,7 +118,7 @@ export default {
       farmaplus: "Plataforma integral para una red de farmacias, formada por cuatro componentes conectados: un panel administrativo centralizado, una tienda web de comercio electrónico, una aplicación móvil para clientes y una aplicación móvil independiente para repartidores. El sistema integra las compras digitales y presenciales, la preparación de pedidos, los pagos y el despacho a domicilio o retiro en farmacia. FarmaPlus es la identidad ficticia utilizada para presentar una reconstrucción visual independiente del proyecto.",
       aquamanager: 'Sistema de gestión para operaciones de distribución de agua, incluyendo clientes, pedidos, rutas y facturación.',
       creditflow: 'Sistema para organizar préstamos, calendarios de pagos y cobros.',
-      serviceconnect: 'Plataforma para conectar solicitudes de servicios con profesionales.',
+      serviceconnect: 'Plataforma integral de gestión de servicios técnicos que conecta tres componentes: un panel administrativo centralizado, una aplicación móvil para clientes y una aplicación móvil independiente para técnicos. Su objetivo es organizar las solicitudes de asistencia, coordinar la atención y facilitar el seguimiento de cada trabajo desde su registro hasta su cierre.',
       icpstudio: 'Herramienta de presentación de escritorio para iglesias, diseñada para utilizar recursos multimedia sin internet.',
     },
     title: 'Proyectos',
@@ -158,7 +168,7 @@ export default {
       },
       serviceconnect: {
         title: 'Aplicación de servicios',
-        description: 'Solicitudes de servicios y plataforma de profesionales.',
+        description: 'Gestión de servicios técnicos: panel administrativo, aplicación de clientes y aplicación de técnicos.',
       },
       icpstudio: {
         title: 'ICP Studio',
