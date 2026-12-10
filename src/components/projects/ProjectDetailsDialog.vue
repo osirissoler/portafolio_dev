@@ -2,7 +2,7 @@
   <q-dialog v-model="open" transition-show="scale" transition-hide="fade">
     <q-card class="project-dialog" :style="{ '--project-accent': project.color }">
       <q-card-section class="row items-center no-wrap dialog-header">
-        <img v-if="details.cover" :src="projectImageUrl(project.id, details.cover)" class="dialog-logo" alt="" />
+        <img v-if="details.cover && !coverFailed" :src="projectImageUrl(project.id, details.cover)" @error="coverFailed = true" class="dialog-logo" alt="" />
         <q-icon v-else :name="project.icon" size="32px" class="dialog-accent" />
         <div class="col q-ml-md">
           <div class="text-caption">{{ t('featured.categories.' + project.category) }}</div>
@@ -13,36 +13,40 @@
       <q-card-section class="dialog-body">
         <div class="project-content-grid">
           <div class="gallery-column">
-            <div class="gallery-frame" @keydown.left.prevent="move(-1)" @keydown.right.prevent="move(1)">
+            <div v-if="availableImages.length" class="gallery-frame" @keydown.left.prevent="move(-1)" @keydown.right.prevent="move(1)">
               <q-carousel
                 v-model="active"
-                animated swipeable arrows infinite
+                animated swipeable
+                :arrows="availableImages.length > 1" :infinite="availableImages.length > 1"
                 :height="isMobileProject(project.id) ? 'clamp(220px, 45dvh, 420px)' : 'clamp(180px, 42dvh, 370px)'"
                 class="project-carousel" :class="{ 'mobile-carousel': isMobileProject(project.id) }"
-                :prev-icon="'chevron_left'"
-                :next-icon="'chevron_right'"
+                prev-icon="chevron_left" next-icon="chevron_right"
               >
-                <q-carousel-slide v-for="image in details.images" :key="image.file" :name="image.file" class="gallery-slide q-pa-none">
-                  <img v-if="!failed[image.file]" :src="projectImageUrl(project.id, image.file)" :alt="imageLabel(image)" @error="failed[image.file] = true" />
-                  <div v-else class="gallery-empty column flex-center text-center">
-                    <q-icon :name="project.icon" size="56px" class="dialog-accent" />
-                    <strong>{{ imageLabel(image) }}</strong>
-                    <span>{{ t('featured.previewPending') }}</span>
-                  </div>
+                <q-carousel-slide v-for="image in availableImages" :key="image.file" :name="image.file" class="gallery-slide q-pa-none">
+                  <img :src="projectImageUrl(project.id, image.file)" :alt="imageLabel(image)" @error="markFailed(image.file)" />
                 </q-carousel-slide>
               </q-carousel>
             </div>
-            <div class="row items-center justify-between q-mt-sm">
-              <span class="text-caption">{{ currentIndex + 1 }} / {{ details.images.length }}</span>
-              <q-btn flat no-caps dense icon="fullscreen" :label="t('featured.enlarge')" :disable="!!failed[active]" @click="zoom = true" />
+            <div v-else class="gallery-frame gallery-reserved column flex-center text-center">
+              <q-icon name="lock_outline" size="48px" class="dialog-accent" />
+              <template v-if="!checkingImages">
+                <strong>{{ t('featured.restrictedPreviewTitle') }}</strong>
+                <p>{{ t('featured.restrictedPreviewText') }}</p>
+              </template>
+              <q-spinner v-else color="primary" size="24px" />
             </div>
-            <div ref="thumbnailTrack" class="thumbnail-track project-scroll row no-wrap q-mt-sm">
-              <button v-for="image in details.images" :key="image.file" type="button" class="thumbnail" :class="{ 'thumbnail--active': active === image.file }" :aria-label="imageLabel(image)" :aria-pressed="active === image.file" @click="active = image.file">
-                <img v-if="!failed[image.file]" loading="lazy" decoding="async" :src="projectImageUrl(project.id, image.file)" alt="" @error="failed[image.file] = true" />
-                <q-icon v-else name="image" size="25px" />
-                <span>{{ imageLabel(image) }}</span>
-              </button>
-            </div>
+            <template v-if="availableImages.length">
+              <div class="row items-center justify-between q-mt-sm">
+                <span class="text-caption">{{ currentIndex + 1 }} / {{ availableImages.length }}</span>
+                <q-btn flat no-caps dense icon="fullscreen" :label="t('featured.enlarge')" @click="zoom = true" />
+              </div>
+              <div ref="thumbnailTrack" class="thumbnail-track project-scroll row no-wrap q-mt-sm">
+                <button v-for="image in availableImages" :key="image.file" type="button" class="thumbnail" :class="{ 'thumbnail--active': active === image.file }" :aria-label="imageLabel(image)" :aria-pressed="active === image.file" @click="active = image.file">
+                  <img loading="lazy" decoding="async" :src="projectImageUrl(project.id, image.file)" alt="" @error="markFailed(image.file)" />
+                  <span>{{ imageLabel(image) }}</span>
+                </button>
+              </div>
+            </template>
           </div>
           <div class="description-column">
             <div class="description-scroll project-scroll" ref="descriptionScroll" tabindex="0" role="region" :aria-label="t('featured.descriptionTitle')">
@@ -67,7 +71,7 @@
               <div v-for="technology in details.technologies" :key="technology" class="project-technology-item"><TechnologyLogo :name="technology" compact /></div>
             </div>
             <p v-else class="detail-copy">{{ t('featured.technologiesPending') }}</p>
-            <div class="project-disclaimer q-mt-lg">{{ t('featured.galleryNotice') }}</div>
+            <div v-if="availableImages.length" class="project-disclaimer q-mt-lg">{{ t('featured.galleryNotice') }}</div>
             </div>
           </div>
         </div>
@@ -78,8 +82,8 @@
     <q-card class="zoom-card column">
       <q-toolbar><q-toolbar-title>{{ title }}</q-toolbar-title><q-btn flat round icon="close" v-close-popup :aria-label="t('featured.closeDetails')" /></q-toolbar>
       <div class="zoom-content col relative-position flex flex-center">
-        <img v-if="!failed[active]" :src="projectImageUrl(project.id, active)" :alt="title" @error="failed[active] = true" />
-        <div v-else class="column items-center q-gutter-sm"><q-icon name="image" size="48px" /><span>{{ t('featured.previewPending') }}</span></div>
+        <img v-if="availableImages.length && !failed[active]" :src="projectImageUrl(project.id, active)" :alt="title" @error="markFailed(active)" />
+        <div v-else class="column items-center q-gutter-sm"><q-icon name="image" size="48px" /><span>{{ t('featured.restrictedPreviewText') }}</span></div>
         <q-btn class="zoom-prev" round color="dark" icon="chevron_left" :aria-label="t('featured.previous')" @click="move(-1)" />
         <q-btn class="zoom-next" round color="dark" icon="chevron_right" :aria-label="t('featured.next')" @click="move(1)" />
       </div>
@@ -100,6 +104,32 @@ const details = computed(() => projectDetails[props.project.id]);
 const title = computed(() => t('featured.items.' + props.project.id + '.title'));
 const active = ref(details.value.images[0]?.file ?? 'cover.png');
 const failed = ref<Record<string, boolean>>({});
+const coverFailed = ref(false);
+const checkingImages = ref(true);
+const loadedImages = ref<string[]>([]);
+const availableImages = computed(() => details.value.images.filter(image => loadedImages.value.includes(image.file) && !failed.value[image.file]));
+let probeVersion = 0;
+function markFailed(file: string) {
+  failed.value[file] = true;
+  if (active.value === file) active.value = availableImages.value[0]?.file ?? '';
+  if (!availableImages.value.length) zoom.value = false;
+}
+async function probeImages() {
+  const version = ++probeVersion;
+  checkingImages.value = true;
+  loadedImages.value = [];
+  failed.value = {};
+  const results = await Promise.all(details.value.images.map(image => new Promise<string | null>(resolve => {
+    const probe = new Image();
+    probe.onload = () => resolve(image.file);
+    probe.onerror = () => resolve(null);
+    probe.src = projectImageUrl(props.project.id, image.file);
+  })));
+  if (version !== probeVersion) return;
+  loadedImages.value = results.filter((file): file is string => file !== null);
+  active.value = availableImages.value[0]?.file ?? '';
+  checkingImages.value = false;
+}
 const zoom = ref(false);
 const thumbnailTrack = ref<HTMLElement | null>(null);
 const descriptionScroll = ref<HTMLElement | null>(null);
@@ -113,13 +143,14 @@ watch(active, async () => {
   if (inner.left < outer.left) track.scrollLeft += inner.left - outer.left - 8;
   else if (inner.right > outer.right) track.scrollLeft += inner.right - outer.right + 8;
 });
-const currentIndex = computed(() => details.value.images.findIndex((image) => image.file === active.value));
+const currentIndex = computed(() => availableImages.value.findIndex((image) => image.file === active.value));
 function imageLabel(image: { file: string; key: string }) {
   const suffix = image.key === 'module' ? ' ' + image.file.match(/\d+/)?.[0] : '';
   return t('featured.galleryLabels.' + image.key) + suffix;
 }
 function move(direction: number) {
-  const images = details.value.images;
+  const images = availableImages.value;
+  if (!images.length) return;
   const index = (currentIndex.value + direction + images.length) % images.length;
   const image = images[index];
   if (image) active.value = image.file;
@@ -127,13 +158,14 @@ function move(direction: number) {
 watch(open, (visible) => {
   if (visible) {
     active.value = details.value.images[0]?.file ?? 'cover.png';
-    failed.value = {};
+    coverFailed.value = false;
+    void probeImages();
     void nextTick(() => {
       if (descriptionScroll.value) descriptionScroll.value.scrollTop = 0;
       if (thumbnailTrack.value) thumbnailTrack.value.scrollLeft = 0;
     });
   }
-  else zoom.value = false;
+  else { ++probeVersion; zoom.value = false; }
 }, { immediate: true });
 </script>
 
@@ -179,6 +211,9 @@ watch(open, (visible) => {
 }
 .gallery-frame { overflow: hidden; border-radius: 14px; background: var(--portfolio-bg); }
 .project-carousel { background: transparent; }
+.gallery-reserved { min-height: clamp(240px, 42dvh, 370px); padding: 28px; gap: 14px; background: color-mix(in srgb, var(--project-accent) 9%, var(--portfolio-bg)); }
+.gallery-reserved strong { font-size: 1.1rem; }
+.gallery-reserved p { max-width: 380px; margin: 0; color: var(--portfolio-muted); line-height: 1.6; }
 .gallery-slide { display: flex; align-items: center; justify-content: center; }
 .gallery-slide img { width: 100%; height: 100%; object-fit: contain; }
 .gallery-empty { width: 100%; height: 100%; gap: 10px; background: color-mix(in srgb, var(--project-accent) 9%, var(--portfolio-bg)); color: var(--portfolio-text); }
