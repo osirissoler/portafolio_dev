@@ -370,7 +370,7 @@ onBeforeUnmount(() => {
 .output-error { color:#fca5a5; }
 .output-success { color:#86efac; }
 .editor-status { display:flex; justify-content:space-between; gap:5px; background:#243857; padding:4px 8px; color:#dbeafe; font-size:.8em; }
-@media (max-width:1023px) { .editor-scene { inset:3% 5%; } .editor-window { font-size:clamp(8px,1.3vw,12px); } }
-@media (max-width:599px) { .editor-scene { inset:1% 3%; } .editor-window { font-size:clamp(7px,1.85vw,10px); } .editor-workspace { grid-template-columns:minmax(0,1fr); } .editor-sidebar { display:none; } .editor-titlebar { height:22px; } .editor-code { padding:4px; height:calc(19 * 1.25em + 8px); } .editor-terminal { min-height:35px; padding:4px 6px; } .editor-status { padding:3px 6px; } }
+@media (max-width:1023px) { .editor-scene { position:relative; inset:auto; width:100%; min-width:0; padding-inline:3%; box-sizing:border-box; } .editor-window { font-size:clamp(8px,1.3vw,12px); } }
+@media (max-width:599px) { .editor-scene { padding-inline:0; } .editor-window { font-size:clamp(7px,1.85vw,10px); } .editor-workspace { grid-template-columns:minmax(0,1fr); } .editor-sidebar { display:none; } .editor-titlebar { height:22px; } .editor-code { padding:4px; height:calc(19 * 1.25em + 8px); } .editor-terminal { min-height:35px; padding:4px 6px; } .editor-status { padding:3px 6px; } }
 @media (prefers-reduced-motion:reduce) { .editor-scene { display:none; } }
 </style>
