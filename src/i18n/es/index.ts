@@ -73,6 +73,13 @@ export default {
     componentsTitle: "Componentes del sistema",
     componentLabels: {"admin":"Panel administrativo","web":"Tienda web","customer":"Aplicación de clientes","delivery":"Aplicación de repartidores","technician":"Aplicación de técnicos","collector":"Área de cobradores","doctor":"Área de médicos","patientWeb":"Aplicación web de pacientes"},
     systemSections: {
+      solnorix: {
+        admin: { title: "Administración centralizada", body: "Organiza empresas, usuarios, permisos y acceso a los sistemas de negocio desde un entorno administrativo común." },
+        modules: { title: "Sistemas empresariales", body: "Integra soluciones especializadas como distribución de agua y gestión de préstamos, separadas por dominio funcional." },
+        architecture: { title: "Arquitectura modular y monorepo", body: "Monorepo con pnpm y Turborepo, frontend Vue y Quasar, API NestJS, PostgreSQL y Prisma. Las aplicaciones cliente consumen servicios compartidos y utilizan comunicación en tiempo real." },
+        storage: { title: "Servicio de almacenamiento", body: "Solnorix Storage es un servicio independiente en desarrollo con NestJS, MongoDB, Mongoose y Sharp, orientado a gestionar archivos e imágenes por proyecto." },
+        infra: { title: "Infraestructura y seguridad", body: "Control de versiones con Git y GitHub, entornos de despliegue, autenticación JWT, notificaciones web push e integración de almacenamiento compatible con S3." },
+      },
       medicalcalendar: {
         admin: { title: "Panel administrativo y gestión médica", body: "Permite supervisar médicos registrados, pacientes, citas y actividad de la plataforma, consultar qué pacientes están asociados a cada médico y gestionar el soporte y la operación general." },
         doctor: { title: "Área de trabajo del médico", body: "Cada profesional puede consultar sus pacientes, revisar solicitudes de citas, responderlas y acceder a su agenda y a la información clínica correspondiente." },
@@ -170,6 +177,7 @@ export default {
       },
     },
     projectDetails: {
+      solnorix: "Plataforma empresarial multipropósito en desarrollo que centraliza la administración de empresas y sus sistemas especializados mediante una arquitectura modular compartida. Integra un panel administrativo, una API y aplicaciones cliente; Aqua y el sistema de préstamos son ejemplos de soluciones de negocio dentro del ecosistema.",
       homeassist: "Proyecto de plataforma web para conectar personas que necesitan ayuda doméstica remunerada con personas que ofrecen estos servicios. El alcance trabajado fue el panel web de búsqueda y gestión; HomeAssist es una identidad ficticia para el portafolio.",
       beautybooking: "Plataforma de gestión y reservas para negocios de belleza y cuidado personal, que conecta un panel administrativo de establecimientos y profesionales con una aplicación móvil de clientes. Permite localizar negocios cercanos, explorar perfiles y reservar turnos en tiempo real o citas programadas según la modalidad de atención de cada profesional.",
       medicalcalendar: "Plataforma de gestión médica y telemedicina con panel administrativo para la organización de médicos y pacientes, áreas de trabajo para profesionales y aplicaciones web para pacientes. Integra citas, calendarios, expedientes clínicos y consultas por videollamada.",
@@ -190,6 +198,7 @@ export default {
     demoTag: 'Presentación',
     demoSoon: 'Demo próximamente',
     categories: {
+      platform: "Plataforma empresarial",
       beauty: 'Belleza y cuidado personal',
       healthcare: 'Salud',
       food: 'Gastronomía',
@@ -201,6 +210,7 @@ export default {
       desktop: 'Escritorio',
     },
     items: {
+      solnorix: { title: 'Solnoris', description: "Ecosistema empresarial modular con administración centralizada, API y servicios compartidos." },
       homeassist: {
         title: "HomeAssist — Servicios domésticos",
         description: "Búsqueda y gestión de servicios domésticos remunerados.",
