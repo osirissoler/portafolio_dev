@@ -38,6 +38,8 @@ export default {
     languageNames: 'English & Spanish',
   },
   featured: {
+    viewAll: 'View all projects',
+    viewCarousel: 'Back to carousel',
     pauseAuto: "Pause automatic scrolling",
     resumeAuto: "Resume automatic scrolling",
     mobileTag: "Mobile app",
@@ -306,6 +308,11 @@ export default {
     growthText: 'Improving my skills through practice.',
   },
   contact: {
+    projectTitle: 'Have an idea? Let’s make it happen.',
+    projectDescription: 'Tell me what you need to build. Let’s discuss your project and possible solutions.',
+    startProject: 'Start a project',
+    projectSubject: 'New project inquiry',
+    projectMessage: 'Hello Osiris, I would like to discuss a software project with you.',
     whatsapp: "Chat on WhatsApp",
     whatsappPending: "WhatsApp number pending",
     whatsappMessage: "Hello Osiris, I saw your portfolio and would like to connect.",
