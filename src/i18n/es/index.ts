@@ -319,7 +319,7 @@ export default {
     description: '¿Tienes un proyecto o una oportunidad profesional? Explora mi perfil de GitHub y conecta conmigo.',
     email: 'Correo electrónico',
     cv: 'Descargar CV',
-    pending: 'Los enlaces de correo y CV se habilitarán cuando estén confirmados.',
+    pending: 'Puedes contactarme por correo electrónico o WhatsApp.',
     top: 'Volver arriba',
   },
   notFound: {
