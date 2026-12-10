@@ -73,6 +73,34 @@ export default {
     componentsTitle: "Componentes del sistema",
     componentLabels: {"admin":"Panel administrativo","web":"Tienda web","customer":"Aplicación de clientes","delivery":"Aplicación de repartidores","technician":"Aplicación de técnicos"},
     systemSections: {
+      aquamanager: {
+        clients: { title: "Clientes y solicitudes", body: "Registro de clientes, ubicaciones, datos de contacto y clasificación de revendedores. Recepción de solicitudes de agua, seguimiento de estados e historial de pedidos." },
+        routes: { title: "Despacho y rutas de distribución", body: "Asignación de solicitudes a rutas, coordinación del despacho, seguimiento de entregas parciales o completas y consulta de la productividad por ruta y fecha." },
+        sales: { title: "Ventas y facturación", body: "Registro de ventas directas y entregas, cobros en efectivo, ventas a crédito, aplicación de fondos disponibles y cálculo de cambio. Generación de facturas y consulta del historial comercial." },
+        containers: { title: "Control automático de botellones", body: "Registro del inventario inicial y movimientos de salida, devolución y recogida de envases. Control de botellones en poder del negocio y de los clientes, condiciones de los envases y diferencias de inventario, con trazabilidad cronológica." },
+        finance: { title: "Abonos, fondos y cuentas por cobrar", body: "Registro de abonos totales o parciales, aplicación de pagos a deudas, manejo de saldos a favor y fondos para compras futuras. Consulta del balance de cada cliente y sus movimientos financieros." },
+        cash: { title: "Caja, reportes y contratos", body: "Control de apertura de caja y movimientos asociados a las operaciones, reportes de ventas, abonos, gastos, rutas y envases, exportaciones PDF y Excel y gestión del ciclo de contratos." },
+        customer: { title: "Aplicación de clientes (PWA)", body: "Acceso mediante identificación y PIN, solicitudes de agua, consulta de estados e información comercial; funcionalidades específicas para revendedores y acceso desde dispositivos móviles." },
+        architecture: { title: "Arquitectura y persistencia", body: "Frontend con Vue y Quasar, API modular en NestJS y TypeScript, persistencia relacional con PostgreSQL y Prisma, migraciones SQL y herramientas de desarrollo y despliegue." },
+      },
+      creditflow: {
+        clients: { title: "Clientes y perfil financiero", body: "Registro de clientes, consulta de sus préstamos, deudas, pagos y movimientos históricos para conocer su situación financiera." },
+        requests: { title: "Solicitudes y otorgamiento de préstamos", body: "Gestión de solicitudes, revisión de información, procesamiento y registro de préstamos según planes y condiciones configuradas." },
+        installments: { title: "Planes, intereses y cuotas", body: "Configuración de planes y frecuencias de pago, organización de calendarios de cuotas y consulta de capital, intereses, vencimientos y saldo pendiente según las condiciones del préstamo." },
+        payments: { title: "Abonos, pagos y recibos", body: "Registro de pagos completos o parciales, métodos de pago, aplicación de abonos a obligaciones, manejo de pagos anticipados según las políticas configuradas y generación de comprobantes." },
+        arrears: { title: "Moras y recuperación de cartera", body: "Configuración de reglas de mora, registro de cargos por atraso y seguimiento de cuotas vencidas, cobros y recuperaciones mediante historiales operativos." },
+        admin: { title: "Panel administrativo y contratos", body: "Dashboard, administración de préstamos, solicitudes, clientes, cobros y contratos; configuración de empleados, roles, permisos y políticas de pago." },
+        architecture: { title: "Arquitectura y datos", body: "Panel con Vue y Quasar, backend NestJS con TypeScript, PostgreSQL y Prisma para persistencia y migraciones SQL, con herramientas compartidas de desarrollo y control de versiones." },
+      },
+      icpstudio: {
+        songs: { title: "Alabanzas y biblioteca bíblica", body: "Organización de canciones y letras, búsqueda y selección de pasajes bíblicos y preparación de contenido para proyectarlo durante el servicio." },
+        media: { title: "Recursos multimedia", body: "Gestión de imágenes, videos y documentos para preparar presentaciones y utilizar recursos locales sin depender de conectividad a internet." },
+        live: { title: "Servicio en vivo y multipantalla", body: "Preparación de listas de servicio, selección de recursos y control de la presentación en vivo desde una interfaz de operador separada de la pantalla de proyección." },
+        remote: { title: "Control remoto desde el celular", body: "Conexión por red local mediante código QR para facilitar el control de la presentación desde un dispositivo móvil compatible." },
+        calendar: { title: "Calendario y actividades", body: "Organización de actividades mediante calendario, seguimiento de eventos pendientes, completados o cancelados y preparación de actividades para su presentación." },
+        tools: { title: "Juegos bíblicos y herramientas", body: "Recursos interactivos para actividades de iglesia, incluyendo juegos bíblicos y herramientas como la ruleta." },
+        architecture: { title: "Arquitectura de escritorio", body: "Aplicación construida con Vue 3, Quasar, TypeScript y Electron, con Node.js, Pinia y Vite como parte del entorno de desarrollo y ejecución." },
+      },
       farmaplus: {
       admin: {
         title: "Panel administrativo centralizado",
@@ -116,10 +144,10 @@ export default {
       medicalcalendar: 'Aplicación móvil orientada a organizar citas médicas mediante un calendario de turnos con profesionales de la salud.',
       foodapp: "Experiencia en soluciones para pedidos de comida que integran un panel administrativo, una aplicación móvil para clientes y una aplicación de repartidores. La gestión de entregas forma parte del sistema y no constituye un proyecto independiente. Los detalles específicos de cada implementación se documentarán al revisar los proyectos correspondientes.",
       farmaplus: "Plataforma integral para una red de farmacias, formada por cuatro componentes conectados: un panel administrativo centralizado, una tienda web de comercio electrónico, una aplicación móvil para clientes y una aplicación móvil independiente para repartidores. El sistema integra las compras digitales y presenciales, la preparación de pedidos, los pagos y el despacho a domicilio o retiro en farmacia. FarmaPlus es la identidad ficticia utilizada para presentar una reconstrucción visual independiente del proyecto.",
-      aquamanager: 'Sistema de gestión para operaciones de distribución de agua, incluyendo clientes, pedidos, rutas y facturación.',
-      creditflow: 'Sistema para organizar préstamos, calendarios de pagos y cobros.',
+      aquamanager: "Sistema integral de gestión para plantas purificadoras y negocios de distribución de agua. Conecta el panel administrativo, la aplicación de clientes y la API para centralizar las operaciones comerciales, logísticas y financieras, con control automático de los movimientos de botellones.",
+      creditflow: "Sistema administrativo para gestionar el ciclo de vida de préstamos, desde la solicitud y evaluación hasta el desembolso, seguimiento de cuotas, cobro y cierre. Centraliza la información financiera de los clientes, las obligaciones pendientes y las reglas de recuperación de cartera.",
       serviceconnect: 'Plataforma integral de gestión de servicios técnicos que conecta tres componentes: un panel administrativo centralizado, una aplicación móvil para clientes y una aplicación móvil independiente para técnicos. Su objetivo es organizar las solicitudes de asistencia, coordinar la atención y facilitar el seguimiento de cada trabajo desde su registro hasta su cierre.',
-      icpstudio: 'Herramienta de presentación de escritorio para iglesias, diseñada para utilizar recursos multimedia sin internet.',
+      icpstudio: "Aplicación de escritorio para iglesias y equipos de multimedia, diseñada para organizar y proyectar contenido durante cultos, reuniones y actividades sin depender de internet. Separa el control del operador de la salida de proyección y ofrece herramientas de presentación y planificación en un mismo entorno.",
     },
     title: 'Proyectos',
     titleAccent: 'destacados',
@@ -160,11 +188,11 @@ export default {
       },
       aquamanager: {
         title: 'Distribución de agua',
-        description: 'Gestión de clientes, entregas y facturación.',
+        description: "Ventas, control de botellones, rutas, facturación y cuentas por cobrar.",
       },
       creditflow: {
         title: 'Sistema de préstamos',
-        description: 'Gestión de préstamos, cuotas y cobros.',
+        description: "Solicitudes, préstamos, cuotas, abonos, moras y recuperación de cartera.",
       },
       serviceconnect: {
         title: 'Aplicación de servicios',
@@ -172,7 +200,7 @@ export default {
       },
       icpstudio: {
         title: 'ICP Studio',
-        description: 'Presentación y herramientas multimedia para iglesias sin internet.',
+        description: "Presentación multimedia sin internet, Biblia, alabanzas y control remoto.",
       },
     },
   },
