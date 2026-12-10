@@ -71,9 +71,24 @@ export default {
       module: 'Module',
     },
     componentsTitle: "System components",
-    componentLabels: {"admin":"Administration panel","web":"Web storefront","customer":"Customer application","delivery":"Courier application","technician":"Technician application"},
+    componentLabels: {"admin":"Administration panel","web":"Web storefront","customer":"Customer application","delivery":"Courier application","technician":"Technician application","collector":"Collector workspace","doctor":"Doctor workspace","patientWeb":"Patient web application"},
     systemSections: {
+      medicalcalendar: {
+        admin: { title: "Administration panel and medical management", body: "Monitor registered doctors, patients, appointments and platform activity, review which patients are associated with each doctor, and manage support and general operations." },
+        doctor: { title: "Doctor workspace", body: "Professionals can review their patients, view and respond to appointment requests, and access their schedules and relevant clinical information." },
+        calendar: { title: "Medical calendar and appointments", body: "Organize appointments by date and time, review availability and track scheduled consultations through the professional calendar." },
+        patient: { title: "Patient web application", body: "Patients can browse doctors, request appointments, review their bookings and access online consultations." },
+        telemedicine: { title: "Video consultations", body: "Enables direct communication between doctors and patients through video calls for remote consultations within the platform." },
+        records: { title: "Patient records", body: "Doctors can access their patients' medical records, review recorded details and medical history, and consult information related to patient care." },
+      },
+      homeassist: {
+        admin: { title: "Web management panel", body: "An administrative interface for organizing and reviewing information about domestic service providers and people seeking household help, facilitating platform management and support." },
+        search: { title: "Domestic worker search", body: "Browse people available for paid household work and review their service conditions and information before hiring." },
+        conditions: { title: "Service conditions", body: "Organize information about live-in or non-live-in arrangements, number of days, availability and agreed compensation for domestic services." },
+        scope: { title: "Scope and technology", body: "The work focused on the web panel using BootstrapVue and Vue for the interface, Node.js and Socket.IO for system functionality. No additional applications are presented as developed. The database engine remains to be confirmed." },
+      },
       aquamanager: {
+        admin: { title: "Administration panel and business oversight", body: "Owners and administrators can monitor operations, registered customers, requests, sales, payments, debts, routes, container movements and reports. The panel centralizes management and user support." },
         clients: { title: "Customers and requests", body: "Customer registration, locations, contact details and reseller classification. Water requests, status tracking and order history." },
         routes: { title: "Dispatch and delivery routes", body: "Assign requests to routes, coordinate dispatch, track partial or completed deliveries and review productivity by route and date." },
         sales: { title: "Sales and invoicing", body: "Record direct sales and deliveries, cash payments, credit sales, use of available customer funds and change calculations. Generate invoices and review sales history." },
@@ -89,7 +104,7 @@ export default {
         installments: { title: "Plans, interest and installments", body: "Configure plans and payment frequencies, organize installment schedules and review principal, interest, due dates and outstanding balances according to loan terms." },
         payments: { title: "Payments and receipts", body: "Record full or partial payments, payment methods, allocation to obligations and advance payments under configured policies, with payment receipts." },
         arrears: { title: "Late fees and portfolio recovery", body: "Configure late fee rules, record overdue charges, track overdue installments, collections and recoveries through operational histories." },
-        admin: { title: "Administration panel and contracts", body: "Dashboard, loans, requests, customers, collections and contracts; employee, role, permission and payment policy configuration." },
+        admin: { title: "Administration panel and financial oversight", body: "Dashboard for owners and administrators covering customers, applications, loans, installments, collections, late fees, contracts and balances. It supports oversight of collectors, routes and outcomes, employee, role, permission and payment policy configuration, and operational support." },
         architecture: { title: "Architecture and real-time communication", body: "Vue and Quasar administration panel, NestJS and TypeScript API, PostgreSQL persistence with Prisma and SQL migrations. Leaflet displays locations and collection routes, while Socket.IO supports real-time information updates." },
         amortization: { title: "Customer amortization schedule", body: "Organize the amortization schedule with installments, principal, interest and remaining balance. As payments and collections are recorded, the tracking of obligations is updated to provide customers with information about their loan." },
         routes: { title: "Collection routes and geolocation", body: "Organize customers by routes and geographic locations using maps. Collectors can progress from one route to another as collections are completed, review pending visits and record their outcomes." },
@@ -131,13 +146,13 @@ export default {
       },
       },
       serviceconnect: {
-        admin: { title: 'Centralized administration panel', body: 'A management environment for organizing customers, technicians, service categories and assistance requests. It supports job assignment, status monitoring and oversight of operational progress from a single location.' },
+        admin: { title: "Centralized administration panel", body: "Owners and administrators can monitor registered customers, professionals and technicians, categories, requests, assignments, job statuses and commercial activity, including payments where applicable. It centralizes coordination, service tracking and support for customers and technicians." },
         customer: { title: 'Customer mobile application', body: 'A customer-facing channel for browsing available services, submitting requests with details of customer needs, reviewing the assigned technician and following the job through completion. It facilitates communication of service needs and access to previous requests.' },
         technician: { title: 'Technician mobile application', body: 'An operational tool for reviewing assigned requests, accessing service details and customer needs, organizing visits and updating the status of each intervention. It centralizes the information needed to manage pending and completed jobs.' },
         workflow: { title: 'End-to-end service workflow', body: 'A request originates in the customer application, is received and coordinated through the administration panel, and is routed to the appropriate technician. The technician manages the intervention and reports progress so that customers and administrators can review service status. The images are an illustrative reconstruction of the system.' },
       },
       beautybooking: {
-        admin: { title: "Administration panel and businesses", body: "Centralize beauty establishments, barbershops, salons, nail studios and spas, together with professionals, services, schedules and service models. Businesses can organize their availability and offered appointment slots." },
+        admin: { title: "Administration panel and businesses", body: "Centralizes barbershops, salons, nail studios and spas, professionals, registered customers, services, schedules, queues and appointments. It supports activity monitoring, payments and penalties where applicable, availability management and support for businesses and customers." },
         discovery: { title: "Location-based discovery", body: "Customers can find establishments near their location, compare options, review services and opening hours, and select a business or professional." },
         profiles: { title: "Profiles, galleries and ratings", body: "Profiles display business or professional information, posts, galleries of completed work and star ratings to help customers make informed choices before booking." },
         queue: { title: "Real-time queue management", body: "Before joining a queue, customers can see how many people are waiting. The queue updates as services progress, allowing customers to follow their position without remaining at the establishment." },
@@ -147,6 +162,7 @@ export default {
         realtime: { title: "Real-time communication", body: "Socket.IO keeps queue progress and status changes synchronized between business operations and the customer application." },
       },
       foodapp: {
+        admin: { title: "React administration panel", body: "Owners and administrators can monitor registered customer counts, couriers and service providers, registered restaurants, orders, delivery statuses and customer payments. It centralizes commercial management, revenue monitoring and user support." },
         customer: { title: "Customer application", body: "Customers can browse the restaurant and its food offerings, explore the menu, select products and place orders for home delivery." },
         ordering: { title: "Ordering workflow", body: "Customers select food items, organize their order and provide delivery information. The workflow connects purchasing with order preparation and dispatch." },
         delivery: { title: "Courier application", body: "Couriers can manage orders for delivery, review the information needed to pick them up and deliver them to customers, and communicate delivery progress." },
@@ -154,9 +170,10 @@ export default {
       },
     },
     projectDetails: {
+      homeassist: "A web platform project connecting people seeking paid household help with people offering domestic services. The work focused on the search and management web panel; HomeAssist is a fictional portfolio identity.",
       beautybooking: "A management and booking platform for beauty and personal care businesses, connecting an administration panel for establishments and professionals with a customer mobile application. Customers can find nearby businesses, explore profiles and book real-time queue positions or scheduled appointments according to each provider's service model.",
-      medicalcalendar: 'A mobile application for organizing medical appointments through a calendar of consultations with healthcare professionals.',
-      foodapp: "A food delivery ordering system originally developed for a pizzeria, with a purchasing workflow similar to delivery platforms. It consists of two mobile applications, one for customers and one for couriers, and can be adapted to different cuisines and restaurants.",
+      medicalcalendar: "A medical management and telemedicine platform with an administration panel for doctors and patients, professional workspaces and patient web applications. It integrates appointment booking, calendars, patient records and video consultations.",
+      foodapp: "A food delivery ordering system originally developed for a pizzeria and adaptable to other restaurants. It integrates a React administration panel and two mobile applications: one for customers and one for couriers. It connects food selection, orders, commercial management and home delivery.",
       farmaplus: "An integrated platform for a pharmacy network, consisting of four connected components: a centralized administration panel, a web e-commerce storefront, a customer mobile app and a separate courier mobile app. The system integrates online and in-store purchases, order preparation, payments, home delivery and pharmacy pickup. FarmaPlus is the fictional identity used for an independent visual reconstruction of the project.",
       aquamanager: "An integrated management system for water purification plants and distribution businesses. It connects an administration panel, customer application and API to centralize commercial, logistics and financial operations, with automated tracking of water container movements.",
       creditflow: "An administration system for the loan lifecycle, from application and review to disbursement, installment tracking, collections and closure. It centralizes customer financial information, outstanding obligations and portfolio recovery rules.",
@@ -184,17 +201,21 @@ export default {
       desktop: 'Desktop',
     },
     items: {
+      homeassist: {
+        title: "HomeAssist — Domestic Services",
+        description: "Search and management of paid domestic services.",
+      },
       beautybooking: {
         title: 'Beauty Booking',
         description: "Barbershops, salons, spas and nail studios: live queues and location-based appointments.",
       },
       medicalcalendar: {
         title: 'Medical Calendar',
-        description: 'Scheduling medical appointments and consultations.',
+        description: "Medical panel, appointments, patient records and video consultations.",
       },
       foodapp: {
         title: 'Food Ordering Systems',
-        description: "Restaurant orders and home delivery through two mobile applications.",
+        description: "React administration panel, customer orders and courier application.",
       },
       farmaplus: {
         title: 'Pharmacy System',
