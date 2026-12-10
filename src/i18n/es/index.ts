@@ -38,6 +38,8 @@ export default {
     languageNames: 'Inglés y español',
   },
   featured: {
+    technologiesReviewTitle: 'Herramientas y tecnologías por confirmar',
+    technologiesReviewNote: 'Tecnologías habituales en estos proyectos; su uso específico en este sistema está pendiente de validación.',
     viewAll: 'Ver todos los proyectos',
     viewCarousel: 'Volver al carrusel',
     pauseAuto: "Pausar desplazamiento automático",
