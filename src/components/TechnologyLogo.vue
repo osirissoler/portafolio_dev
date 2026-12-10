@@ -1,21 +1,30 @@
 <template>
-  <span class="technology-logo column items-center justify-center no-wrap" :class="{ 'technology-logo--compact': compact }" :style="{ '--logo-accent': accent }">
+  <span class="technology-logo column items-center justify-center no-wrap" :class="{ 'technology-logo--compact': compact, 'technology-logo--rated': level !== undefined, 'technology-logo--tapped': tapped }" :tabindex="level !== undefined ? 0 : undefined" :aria-label="level !== undefined ? name + ': ' + level + '% (' + t('skills.selfAssessed') + ')' : undefined" @click="toggleTouch" @blur="tapped = false" :style="{ '--logo-accent': accent, '--skill-level': (level ?? 0) + '%' }">
     <span class="technology-logo__tile flex flex-center" aria-hidden="true">
       <img v-if="source && !failed" :src="source" alt="" width="38" height="38" loading="lazy" decoding="async" @error="failed = true" />
       <q-icon v-else :name="fallback" size="26px" />
     </span>
     <span class="technology-logo__label">{{ name }}</span>
+    <span v-if="level !== undefined" class="technology-logo__rating" aria-hidden="true">
+      <strong>{{ level }}%</strong>
+      <span class="technology-logo__meter"><span></span></span>
+    </span>
   </span>
 </template>
 
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue';
 import { useQuasar } from 'quasar';
+import { useI18n } from 'vue-i18n';
+const { t } = useI18n({ useScope: 'global' });
 const $q = useQuasar();
-const props = defineProps<{ name: string; compact?: boolean }>();
+const props = defineProps<{ name: string; compact?: boolean; level?: number | undefined }>();
+const tapped = ref(false);
+function toggleTouch() { if (props.level !== undefined && window.matchMedia('(hover: none)').matches) tapped.value = !tapped.value; }
 const failed = ref(false);
 watch(() => [props.name, $q.dark.isActive], () => { failed.value = false; });
 const logos: Record<string, string> = {
+  "Symfony": "symfony/symfony-original.svg",
   "HTML5": "html5/html5-original.svg",
   "CSS3": "css3/css3-original.svg",
   "Sass": "sass/sass-original.svg",
@@ -61,7 +70,7 @@ const logos: Record<string, string> = {
   "n8n": ""
 };
 const source = computed(() => {
-  const monochrome: Record<string, string> = { 'Next.js': 'nextdotjs', Express: 'express', GitHub: 'github', Expo: 'expo', Railway: 'railway', Prisma: 'prisma', 'Socket.IO': 'socketdotio' };
+  const monochrome: Record<string, string> = { 'Next.js': 'nextdotjs', Express: 'express', GitHub: 'github', Expo: 'expo', Railway: 'railway', Prisma: 'prisma', 'Socket.IO': 'socketdotio', Symfony: 'symfony' };
   const slug = monochrome[props.name];
   if (slug) return 'https://cdn.simpleicons.org/' + slug + '/' + ($q.dark.isActive ? 'F1F5F9' : '172033');
   if (props.name === 'BootstrapVue') return 'https://cdn.simpleicons.org/bootstrap/7952B3';
@@ -89,7 +98,7 @@ const source = computed(() => {
   return path ? 'https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/' + path : '';
 });
 const fallbackIcons: Record<string, string> = {
-  HTML5: 'html', CSS3: 'css', Sass: 'palette',
+  HTML5: 'html', CSS3: 'css', Sass: 'palette', Symfony: 'code',
   BootstrapVue: 'web', Vuetify: 'web', Vue: 'web', Quasar: 'web', React: 'web',
   'React Native': 'smartphone', Expo: 'smartphone', PWA: 'devices', Electron: 'desktop_windows',
   'Next.js': 'web', 'Vue Router': 'alt_route', Leaflet: 'map', 'Socket.IO': 'sync_alt',
@@ -110,7 +119,7 @@ const fallbackIcons: Record<string, string> = {
 const fallback = computed(() => fallbackIcons[props.name] ?? 'extension');
 const accents: Record<string, string> = { BootstrapVue: '#7952b3', Leaflet: '#199900', 'Socket.IO': '#64748b', Pinia: '#ffd859', Vite: '#646cff', TablePlus: '#f2c94c', pgAdmin: '#336791', SQLite: '#003b57', Jira: '#0052cc', Trello: '#0052cc', XAMPP: '#fb7a24', Netlify: '#00c7b7', Vuetify: '#1867c0', PHP: '#777bb4', 'C++': '#00599c', JavaScript: '#f7df1e', TypeScript: '#3178c6', Vue: '#42b883', Quasar: '#00b4ff', React: '#61dafb', 'React Native': '#61dafb', 'Node.js': '#83cd29', Python: '#3776ab', NestJS: '#e0234e', PostgreSQL: '#336791', MongoDB: '#47a248', Docker: '#2496ed', Git: '#f05032', AWS: '#ff9900', n8n: '#ea4b71', FastAPI: '#009688', Django: '#44b78b', Electron: '#47848f', Linux: '#fcc624', PWA: '#a78bfa', SQL: '#64748b', MySQL: '#00758f', Sequelize: '#52b0e7', 'MySQL Workbench': '#00758f', Firebase: '#ffca28', DigitalOcean: '#0080ff', Stripe: '#635bff', PayPal: '#0070ba' };
 Object.assign(accents, {
-  HTML5: '#e34f26', CSS3: '#1572b6', Sass: '#cc6699',
+  HTML5: '#e34f26', CSS3: '#1572b6', Sass: '#cc6699', Symfony: '#64748b',
   Mongoose: '#880000', 'Vue Router': '#42b883', Workbox: '#f04a5e', 'Web Push': '#0ea5e9',
   JWT: '#d63aff', 'Swagger / OpenAPI': '#85ea2d', pnpm: '#f69220', Turborepo: '#ef4444',
   Aiven: '#ff6a00', Sharp: '#99cc00', Vitest: '#6e9f18', Supertest: '#22c55e',
@@ -121,6 +130,8 @@ const accent = computed(() => accents[props.name] ?? '#94a3b8');
 
 <style scoped lang="scss">
 .technology-logo {
+  position: relative;
+  overflow: hidden;
   gap: 8px;
   min-width: 0;
   min-height: 88px;
@@ -131,6 +142,23 @@ const accent = computed(() => accents[props.name] ?? '#94a3b8');
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--logo-accent) 18%, transparent);
   transition: transform 120ms ease-out;
 }
+.technology-logo__rating {
+  position: absolute; inset: auto 3px 3px; padding: 4px 5px;
+  display: flex; flex-direction: column; align-items: center; gap: 3px;
+  border-radius: 7px; background: var(--portfolio-header);
+  color: var(--portfolio-text); font-size: .72rem; line-height: 1.2;
+  opacity: 0; transform: translateY(5px); pointer-events: none;
+  transition: opacity .18s ease, transform .18s ease;
+}
+.technology-logo__meter { width: 100%; height: 4px; border-radius: 4px; overflow: hidden; background: color-mix(in srgb, var(--logo-accent) 18%, var(--portfolio-glass)); }
+.technology-logo__meter > span { display: block; width: 0; height: 100%; background: var(--logo-accent); border-radius: inherit; transition: width .6s cubic-bezier(.2,.7,.2,1); }
+.technology-logo--rated:focus-visible .technology-logo__rating, .technology-logo--tapped .technology-logo__rating { opacity: 1; transform: none; }
+.technology-logo--rated:focus-visible .technology-logo__meter > span, .technology-logo--tapped .technology-logo__meter > span { width: var(--skill-level); }
+@media (hover: hover) and (pointer: fine) {
+  .technology-logo--rated:hover .technology-logo__rating { opacity: 1; transform: none; }
+  .technology-logo--rated:hover .technology-logo__meter > span { width: var(--skill-level); }
+}
+@media (prefers-reduced-motion: reduce) { .technology-logo__rating, .technology-logo__meter > span { transition: none; } }
 .technology-logo__tile {
   width: 40px;
   height: 40px;
