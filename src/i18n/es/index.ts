@@ -194,7 +194,10 @@ export default {
     previous: 'Proyectos anteriores',
     next: 'Proyectos siguientes',
     carousel: 'Tarjetas de proyectos destacados',
-    previewPending: 'Vista previa próximamente',
+    previewPending: 'Vista previa no disponible',
+    restrictedPreviewTitle: 'Contenido visual reservado',
+    restrictedPreviewText: 'Las imágenes del sistema no se muestran por respeto a la confidencialidad y los derechos de sus propietarios. Solo se publicará material autorizado.',
+    restrictedPreviewShort: 'Imágenes reservadas por confidencialidad y derechos de propiedad.',
     demoTag: 'Presentación',
     demoSoon: 'Demo próximamente',
     categories: {
