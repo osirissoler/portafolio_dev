@@ -51,6 +51,7 @@
             <q-icon name="image" size="34px" />
             <span class="q-mt-sm">{{ t('hero.imagePlaceholder') }}</span>
           </div>
+          <HeroCodeEditor />
         </div>
       </div>
     </div>
@@ -59,6 +60,7 @@
 
 <script setup lang="ts">
 import { ref } from 'vue';
+import HeroCodeEditor from '@/components/HeroCodeEditor.vue';
 import { useI18n } from 'vue-i18n';
 
 const { t } = useI18n({ useScope: 'global' });
