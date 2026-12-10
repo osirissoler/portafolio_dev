@@ -70,7 +70,7 @@ import { ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import PortfolioVisualIcon from '@/components/PortfolioVisualIcon.vue';
 const { t } = useI18n({ useScope: 'global' });
-const profileSrc = import.meta.env.BASE_URL + 'images/profile/about-profile.jpg';
+const profileSrc = import.meta.env.BASE_URL + 'images/profile/photo.png';
 const profileUnavailable = ref(false);
 const domains = [
   { key: 'pharmacy' }, { key: 'finance' }, { key: 'water' },
