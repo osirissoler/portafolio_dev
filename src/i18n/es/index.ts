@@ -75,8 +75,34 @@ export default {
       module: 'Módulo',
     },
     componentsTitle: "Componentes del sistema",
-    componentLabels: {"admin":"Panel administrativo","web":"Tienda web","customer":"Aplicación de clientes","delivery":"Aplicación de repartidores","technician":"Aplicación de técnicos","collector":"Área de cobradores","doctor":"Área de médicos","patientWeb":"Aplicación web de pacientes"},
+    componentLabels: {"auctionWeb":"Portal web de subastas","admin":"Panel administrativo","web":"Tienda web","customer":"Aplicación de clientes","delivery":"Aplicación de repartidores","technician":"Aplicación de técnicos","collector":"Área de cobradores","doctor":"Área de médicos","patientWeb":"Aplicación web de pacientes"},
     systemSections: {
+      biddrive: {
+  "admin": {
+    "title": "Panel administrativo centralizado",
+    "body": "Administración de múltiples negocios, sus catálogos de vehículos y productos destinados a subasta, y gestión de las subastas correspondientes a cada negocio."
+  },
+  "business": {
+    "title": "Portales independientes por negocio",
+    "body": "Cada negocio disponía de una página web propia generada por la plataforma, desde la cual los visitantes podían consultar sus productos y subastas activas."
+  },
+  "public": {
+    "title": "Consulta pública y cuenta regresiva",
+    "body": "Los visitantes podían consultar los vehículos en subasta y visualizar el tiempo restante sin necesidad de registrarse para pujar."
+  },
+  "bidding": {
+    "title": "Pujas en tiempo real",
+    "body": "Los participantes registrados podían introducir el importe de su oferta desde la interfaz de subasta, consultar el tiempo restante y observar las pujas en vivo. La comunicación mediante sockets permitía actualizar las ofertas en tiempo real."
+  },
+  "giveaway": {
+    "title": "Sorteos (alcance no activado)",
+    "body": "La plataforma también contemplaba una modalidad de giveaway o sorteos, que no llegó a ponerse en funcionamiento. La experiencia operativa correspondió al módulo de subastas."
+  },
+  "architecture": {
+    "title": "Arquitectura web",
+    "body": "Frontend basado en Quasar y Vue, servicios backend con Node.js y Express, comunicación en tiempo real mediante Socket.IO y control de versiones con Git."
+  }
+},
       solnorix: {
         admin: { title: "Administración centralizada", body: "Organiza empresas, usuarios, permisos y acceso a los sistemas de negocio desde un entorno administrativo común." },
         modules: { title: "Sistemas empresariales", body: "Integra soluciones especializadas como distribución de agua y gestión de préstamos, separadas por dominio funcional." },
@@ -181,6 +207,7 @@ export default {
       },
     },
     projectDetails: {
+      biddrive: "Plataforma web de subastas de vehículos en la que participé. Centralizaba la gestión de múltiples negocios y ofrecía a cada uno su propia página pública de subastas. El módulo de subastas llegó a funcionar; la modalidad de sorteos (giveaway) formaba parte del alcance, pero no se puso en funcionamiento.",
       solnorix: "Plataforma empresarial multipropósito en desarrollo que centraliza la administración de empresas y sus sistemas especializados mediante una arquitectura modular compartida. Integra un panel administrativo, una API y aplicaciones cliente; Aqua y el sistema de préstamos son ejemplos de soluciones de negocio dentro del ecosistema.",
       homeassist: "Proyecto de plataforma web para conectar personas que necesitan ayuda doméstica remunerada con personas que ofrecen estos servicios. El alcance trabajado fue el panel web de búsqueda y gestión; HomeAssist es una identidad ficticia para el portafolio.",
       beautybooking: "Plataforma de gestión y reservas para negocios de belleza y cuidado personal, que conecta un panel administrativo de establecimientos y profesionales con una aplicación móvil de clientes. Permite localizar negocios cercanos, explorar perfiles y reservar turnos en tiempo real o citas programadas según la modalidad de atención de cada profesional.",
@@ -205,6 +232,7 @@ export default {
     demoTag: 'Presentación',
     demoSoon: 'Demo próximamente',
     categories: {
+      auctions: "Subastas en vivo",
       platform: "Plataforma empresarial",
       beauty: 'Belleza y cuidado personal',
       healthcare: 'Salud',
@@ -217,6 +245,7 @@ export default {
       desktop: 'Escritorio',
     },
     items: {
+      biddrive: {"title":"BidDrive","description":"Subastas de vehículos multinegocio con pujas en tiempo real y cuenta regresiva."},
       solnorix: { title: 'Solnoris', description: "Ecosistema empresarial modular con administración centralizada, API y servicios compartidos." },
       homeassist: {
         title: "HomeAssist — Servicios domésticos",
