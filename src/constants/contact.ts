@@ -5,7 +5,7 @@ export const contact = {
   whatsapp: '18294925716', // International format, digits only, e.g. 1809XXXXXXX.
   // Google Drive file IDs for public PDF files; leave empty until supplied.
   documents: {
-    cv: { es: '', en: '' },
+    cv: { es: '1UUJ3AmFUj7UB2j1tP-jnkWuTUHmKOZ16', en: '1UUJ3AmFUj7UB2j1tP-jnkWuTUHmKOZ16' },
     coverLetter: { es: '12LA4Zs7GVFMfu2XVPL3BrEp8GHlMOlwI', en: '1GddDy7PRaiQVE7lsFtQbkj_cZywZTZ6s' },
   },
 };
