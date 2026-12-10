@@ -62,8 +62,16 @@ export const projectDetails: Record<FeaturedProject['id'], ProjectDetails> = {
     images: pharmacyGallery,
     descriptionSections: ['admin', 'commerce', 'customer', 'delivery', 'payments', 'workflow'],
   },
-  aquamanager: { technologies: [], images: projectGallery },
-  creditflow: { technologies: [], images: projectGallery },
+  aquamanager: {
+    technologies: ['Vue', 'Quasar', 'TypeScript', 'Node.js', 'NestJS', 'Prisma', 'SQL', 'PostgreSQL', 'Docker', 'Git', 'GitHub', 'PWA', 'Railway', 'Leaflet', 'Socket.IO'],
+    images: projectGallery,
+    descriptionSections: ['clients', 'routes', 'sales', 'containers', 'finance', 'cash', 'customer', 'architecture'],
+  },
+  creditflow: {
+    technologies: ['Vue', 'Quasar', 'TypeScript', 'Node.js', 'NestJS', 'Prisma', 'SQL', 'PostgreSQL', 'Docker', 'Git', 'GitHub'],
+    images: projectGallery,
+    descriptionSections: ['clients', 'requests', 'installments', 'payments', 'arrears', 'admin', 'architecture'],
+  },
   serviceconnect: {
     cover: 'logo.png',
     components: [{ key: 'admin', icon: 'dashboard' }, { key: 'customer', icon: 'smartphone' }, { key: 'technician', icon: 'handyman' }],
@@ -76,7 +84,11 @@ export const projectDetails: Record<FeaturedProject['id'], ProjectDetails> = {
     ],
     descriptionSections: ['admin', 'customer', 'technician', 'workflow'],
   },
-  icpstudio: { technologies: [], images: projectGallery },
+  icpstudio: {
+    technologies: ['Vue', 'Quasar', 'TypeScript', 'Electron', 'Node.js', 'Pinia', 'Vite', 'Git', 'GitHub'],
+    images: projectGallery,
+    descriptionSections: ['songs', 'media', 'live', 'remote', 'calendar', 'tools', 'architecture'],
+  },
   beautybooking: { technologies: [], images: mobileGallery },
   medicalcalendar: { technologies: [], images: mobileGallery },
   foodapp: {
