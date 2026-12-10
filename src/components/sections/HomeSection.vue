@@ -198,44 +198,39 @@ const imageUnavailable = ref(false);
   padding: 24px;
 }
 
-@media (max-width: $breakpoint-sm-max) {
-  .portfolio-hero__row {
-    min-height: 0;
-  }
-
+@media (max-width: 1023px) {
   .portfolio-hero {
-    padding-bottom: 40px;
+    padding-bottom: 48px;
   }
 
   .portfolio-hero__row {
-    row-gap: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    min-height: 0;
+    row-gap: 32px;
   }
 
-  .portfolio-hero__copy {
-    padding-bottom: 0;
+  .portfolio-hero__copy,
+  .portfolio-hero__media {
+    flex: none;
+    width: 100%;
+    min-width: 0;
   }
 
   .portfolio-hero__media {
     position: relative;
     inset: auto;
-    width: 100%;
     z-index: 0;
   }
 
   .portfolio-hero__visual {
     height: auto;
-    aspect-ratio: 16 / 9;
-    min-height: 340px;
-    display: grid;
+    min-height: 300px;
+    display: flex;
     align-items: center;
-  }
-
-  .portfolio-hero__visual :deep(.editor-scene) {
-    position: relative;
-    inset: auto;
-    width: 100%;
-    padding: 12px 3%;
-    box-sizing: border-box;
+    justify-content: center;
+    padding-block: 12px;
   }
 
   .portfolio-hero__image {
@@ -250,7 +245,6 @@ const imageUnavailable = ref(false);
 @media (max-width: $breakpoint-xs-max) {
   .portfolio-hero__visual {
     min-height: 280px;
-    aspect-ratio: auto;
   }
 
   .portfolio-hero__name {
