@@ -25,7 +25,7 @@ import { useI18n } from 'vue-i18n';
 import TechnologyLogo from '@/components/TechnologyLogo.vue';
 const { t } = useI18n({ useScope: 'global' });
 const groups = [
-  { key: 'frontend', icon: 'web', color: '#38bdf8', items: ['JavaScript', 'TypeScript', 'Vue', 'Quasar', 'Vuetify', 'BootstrapVue', 'React', 'Next.js'] },
+  { key: 'frontend', icon: 'web', color: '#38bdf8', items: ['HTML5', 'CSS3', 'Sass', 'JavaScript', 'TypeScript', 'Vue', 'Quasar', 'Vuetify', 'BootstrapVue', 'React', 'Next.js'] },
   { key: 'backend', icon: 'dns', color: '#a78bfa', items: ['Node.js', 'Express', 'PHP', 'C++'] },
   { key: 'database', icon: 'storage', color: '#2dd4bf', items: ['PostgreSQL', 'MongoDB', 'Prisma', 'SQL', 'MySQL', 'SQLite', 'MySQL Workbench', 'Firebase', 'TablePlus', 'pgAdmin'] },
   { key: 'mobile', icon: 'devices', color: '#f472b6', items: ['React Native', 'Expo', 'PWA', 'Electron'] },
