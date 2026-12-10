@@ -22,6 +22,27 @@ const { t } = useI18n({ useScope: 'global' });
 const visible = ref(false);
 const storageKey = 'portfolio-project-invite-dismissed';
 let timer: ReturnType<typeof setTimeout> | undefined;
+let contactObserver: IntersectionObserver | undefined;
+let contactInView = false;
+let observedContact: HTMLElement | null = null;
+let mutationObserver: MutationObserver | undefined;
+function observeContact() {
+  const section = document.getElementById('contact');
+  if (section === observedContact) return;
+  contactObserver?.disconnect();
+  observedContact = section;
+  contactInView = false;
+  if (!section || !('IntersectionObserver' in window)) return;
+  contactObserver = new IntersectionObserver(([entry]) => {
+    const inside = !!entry?.isIntersecting;
+    if (inside && !contactInView && !visible.value) {
+      if (timer !== undefined) clearTimeout(timer);
+      visible.value = true;
+    }
+    contactInView = inside;
+  }, { rootMargin: '-15% 0px -20% 0px', threshold: 0 });
+  contactObserver.observe(section);
+}
 const projectUrl = computed(() => /^\d{8,15}$/.test(contact.whatsapp)
   ? 'https://wa.me/' + contact.whatsapp + '?text=' + encodeURIComponent(t('contact.projectMessage'))
   : 'mailto:' + contact.email + '?subject=' + encodeURIComponent(t('contact.projectSubject')) + '&body=' + encodeURIComponent(t('contact.projectMessage')));
@@ -30,10 +51,18 @@ function dismiss() {
   try { sessionStorage.setItem(storageKey, '1'); } catch { /* session storage unavailable */ }
 }
 onMounted(() => {
-  try { if (sessionStorage.getItem(storageKey) === '1') return; } catch { /* session storage unavailable */ }
-  timer = setTimeout(() => { visible.value = true; }, 6500);
+  let dismissed = false;
+  try { dismissed = sessionStorage.getItem(storageKey) === '1'; } catch { /* session storage unavailable */ }
+  if (!dismissed) timer = setTimeout(() => { visible.value = true; }, 6500);
+  observeContact();
+  mutationObserver = new MutationObserver(observeContact);
+  mutationObserver.observe(document.body, { childList: true, subtree: true });
 });
-onBeforeUnmount(() => { if (timer !== undefined) clearTimeout(timer); });
+onBeforeUnmount(() => {
+  if (timer !== undefined) clearTimeout(timer);
+  contactObserver?.disconnect();
+  mutationObserver?.disconnect();
+});
 </script>
 
 <style scoped lang="scss">
