@@ -19,7 +19,11 @@ const mobileProjects = [
   { id: 'foodapp', icon: 'restaurant', color: '#f59e0b', category: 'food' },
 ] as const;
 
-export const featuredProjects = [...businessProjects, ...mobileProjects] as const;
+const allProjects = [...businessProjects, ...mobileProjects] as const;
+const projectPriority = ["farmaplus","serviceconnect","solnorix","aquamanager","creditflow","aeromaintain","peopleflow","biddrive","surgilearn","rentaccess","icpstudio","medicalcalendar","foodapp","beautybooking","homeassist"] as const;
+export const featuredProjects = [...allProjects].sort(
+  (a, b) => projectPriority.indexOf(a.id) - projectPriority.indexOf(b.id),
+);
 
 export const mobileGallery = [
   { file: 'cover.png', key: 'cover' },
