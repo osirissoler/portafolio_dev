@@ -75,8 +75,38 @@ export default {
       module: 'Module',
     },
     componentsTitle: "System components",
-    componentLabels: {"technicianWorkspace":"Technician workspace","employeePortal":"Employee portal","auctionWeb":"Auction web portal","admin":"Administration panel","web":"Web storefront","customer":"Customer application","delivery":"Courier application","technician":"Technician application","collector":"Collector workspace","doctor":"Doctor workspace","patientWeb":"Patient web application"},
+    componentLabels: {"courseWeb":"Web portal & landing page","courseApp":"Mobile course application","technicianWorkspace":"Technician workspace","employeePortal":"Employee portal","auctionWeb":"Auction web portal","admin":"Administration panel","web":"Web storefront","customer":"Customer application","delivery":"Courier application","technician":"Technician application","collector":"Collector workspace","doctor":"Doctor workspace","patientWeb":"Patient web application"},
     systemSections: {
+      surgilearn: {
+  "admin": {
+    "title": "Administration panel",
+    "body": "Management of courses, workshops, purchases and enrollments. Scheduling course start and end dates, managing appointments and generating certificates."
+  },
+  "mobile": {
+    "title": "Mobile application",
+    "body": "An application for surgeons to browse and purchase available courses and workshops."
+  },
+  "web": {
+    "title": "Landing page and web portal",
+    "body": "A public informational website with authenticated access to course details, certificates and a personal calendar of activities and appointments."
+  },
+  "forms": {
+    "title": "Forms and enrollment",
+    "body": "Collection of required information through forms associated with enrollment and certification processes."
+  },
+  "calendar": {
+    "title": "Calendar and appointments",
+    "body": "Organization and review of course and workshop dates, along with appointments related to education and certification."
+  },
+  "certificates": {
+    "title": "Certification management",
+    "body": "Administrative generation of certificates and access to corresponding documents through the participant portal."
+  },
+  "architecture": {
+    "title": "Cross-platform architecture",
+    "body": "React web interfaces, a React Native and Expo mobile application, and Node.js backend services."
+  }
+},
       aeromaintain: {
   "intake": {
     "title": "Equipment intake and diagnostics",
@@ -263,6 +293,7 @@ export default {
       },
     },
     projectDetails: {
+      surgilearn: "A professional education platform I contributed to, developed for a school of surgeons in Puerto Rico. It integrated an administration panel, web portal and mobile application to sell courses and workshops, coordinate educational activities and manage certifications.",
       aeromaintain: "A maintenance management system primarily intended for aviation equipment and engines, adaptable to vehicles, generators and other mechanical equipment. I started its development and advanced it to approximately 90% during my involvement; its final status after my departure is unknown.",
       peopleflow: "An employee management system I worked on, designed to centralize employee records, attendance tracking, payroll calculations and leave requests. It supported accrued compensation tracking and individual payslip generation.",
       biddrive: "A vehicle auction web platform I contributed to. It centralized management of multiple businesses and provided each with its own public auction page. The auction module was operational; giveaways were within the scope but were never put into operation.",
@@ -290,6 +321,7 @@ export default {
     demoTag: 'Showcase',
     demoSoon: 'Demo coming soon',
     categories: {
+      medicalEducation: "Medical education",
       maintenance: "Technical maintenance",
       hr: "Human resources & payroll",
       auctions: "Live auctions",
@@ -305,6 +337,7 @@ export default {
       desktop: 'Desktop',
     },
     items: {
+      surgilearn: {"title":"SurgiLearn","description":"Professional education platform for surgeons in Puerto Rico: courses, workshops and certifications."},
       aeromaintain: {
   "title": "AeroMaintain",
   "description": "Mechanical maintenance management, work orders, warehouses and costs."
