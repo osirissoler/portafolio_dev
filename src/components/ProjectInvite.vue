@@ -19,9 +19,7 @@ import { contact } from '@/constants/contact';
 
 defineProps<{ suppressed?: boolean }>();
 const { t } = useI18n({ useScope: 'global' });
-const visible = ref(false);
-const storageKey = 'portfolio-project-invite-dismissed';
-let timer: ReturnType<typeof setTimeout> | undefined;
+const visible = ref(true);
 let contactObserver: IntersectionObserver | undefined;
 let contactInView = false;
 let observedContact: HTMLElement | null = null;
@@ -36,7 +34,6 @@ function observeContact() {
   contactObserver = new IntersectionObserver(([entry]) => {
     const inside = !!entry?.isIntersecting;
     if (inside && !contactInView && !visible.value) {
-      if (timer !== undefined) clearTimeout(timer);
       visible.value = true;
     }
     contactInView = inside;
@@ -48,18 +45,13 @@ const projectUrl = computed(() => /^\d{8,15}$/.test(contact.whatsapp)
   : 'mailto:' + contact.email + '?subject=' + encodeURIComponent(t('contact.projectSubject')) + '&body=' + encodeURIComponent(t('contact.projectMessage')));
 function dismiss() {
   visible.value = false;
-  try { sessionStorage.setItem(storageKey, '1'); } catch { /* session storage unavailable */ }
 }
 onMounted(() => {
-  let dismissed = false;
-  try { dismissed = sessionStorage.getItem(storageKey) === '1'; } catch { /* session storage unavailable */ }
-  if (!dismissed) timer = setTimeout(() => { visible.value = true; }, 6500);
   observeContact();
   mutationObserver = new MutationObserver(observeContact);
   mutationObserver.observe(document.body, { childList: true, subtree: true });
 });
 onBeforeUnmount(() => {
-  if (timer !== undefined) clearTimeout(timer);
   contactObserver?.disconnect();
   mutationObserver?.disconnect();
 });
