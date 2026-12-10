@@ -38,7 +38,7 @@ const { t } = useI18n({ useScope: 'global' });
 const metrics = [
   { value: '30+', key: 'highlights.projects', icon: 'layers' },
   { value: '10+', key: 'highlights.domains', icon: 'groups' },
-  { value: '5+', key: 'highlights.years', icon: 'code' },
+  { value: '6+', key: 'highlights.years', icon: 'code' },
   { value: '100%', key: 'highlights.focus', icon: 'star_outline' },
 ] as const;
 </script>
