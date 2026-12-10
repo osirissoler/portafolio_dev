@@ -9,11 +9,12 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from 'vue';
+import { computed, ref, watch } from 'vue';
 import { useQuasar } from 'quasar';
 const $q = useQuasar();
 const props = defineProps<{ name: string; compact?: boolean }>();
 const failed = ref(false);
+watch(() => [props.name, $q.dark.isActive], () => { failed.value = false; });
 const logos: Record<string, string> = {
   "BootstrapVue": "bootstrap/bootstrap-original.svg",
   "Vuetify": "vuetify/vuetify-original.svg",
@@ -68,6 +69,15 @@ const source = computed(() => {
   if (additionalIcons[props.name]) return 'https://cdn.simpleicons.org/' + additionalIcons[props.name];
   if (props.name === 'Stripe') return 'https://cdn.simpleicons.org/stripe/635BFF';
   if (props.name === 'PayPal') return 'https://cdn.simpleicons.org/paypal/0070BA';
+  const projectIcons: Record<string, string> = {
+    Mongoose: 'mongoose/880000', 'Vue Router': 'vuedotjs/42B883',
+    Vite: 'vite/646CFF', Workbox: 'workbox/F04A5E', JWT: 'jsonwebtokens/D63AFF',
+    'Swagger / OpenAPI': 'swagger/85EA2D', pnpm: 'pnpm/F69220', Turborepo: 'turborepo/EF4444',
+    Aiven: 'aiven/FF6A00', Sharp: 'sharp/99CC00', Vitest: 'vitest/6E9F18',
+    Prettier: 'prettier/F7B93E', Oxlint: 'oxc/60A5FA',
+  };
+  if (props.name === 'AWS SDK (S3)') return 'https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/amazonwebservices/amazonwebservices-original-wordmark.svg';
+  if (projectIcons[props.name]) return 'https://cdn.simpleicons.org/' + projectIcons[props.name];
   if (props.name === 'SQL') return '';
   if (props.name === 'n8n') return 'https://cdn.simpleicons.org/n8n/EA4B71';
   if (props.name === 'PWA') return 'https://cdn.simpleicons.org/pwa/5A0FC8';
@@ -75,8 +85,32 @@ const source = computed(() => {
   const path = logos[props.name];
   return path ? 'https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/' + path : '';
 });
-const fallback = computed(() => props.name === 'BootstrapVue' ? 'web' : props.name === 'Leaflet' ? 'map' : props.name === 'Socket.IO' ? 'sync_alt' : props.name === 'Pinia' ? 'storage' : props.name === 'Vite' ? 'bolt' : props.name === 'CI/CD' ? 'sync' : props.name === 'SQL' || props.name === 'MySQL Workbench' ? 'storage' : props.name === 'Stripe' || props.name === 'PayPal' ? 'payments' : 'code');
+const fallbackIcons: Record<string, string> = {
+  BootstrapVue: 'web', Vuetify: 'web', Vue: 'web', Quasar: 'web', React: 'web',
+  'React Native': 'smartphone', Expo: 'smartphone', PWA: 'devices', Electron: 'desktop_windows',
+  'Next.js': 'web', 'Vue Router': 'alt_route', Leaflet: 'map', 'Socket.IO': 'sync_alt',
+  Pinia: 'storage', Vite: 'bolt', Workbox: 'offline_bolt', 'Web Push': 'notifications_active',
+  JWT: 'verified_user', 'Swagger / OpenAPI': 'api', 'Node.js': 'dns', NestJS: 'dns', Express: 'dns',
+  SQL: 'storage', PostgreSQL: 'storage', MongoDB: 'storage', Mongoose: 'storage', MySQL: 'storage',
+  SQLite: 'storage', Prisma: 'storage', Sequelize: 'storage', 'MySQL Workbench': 'storage',
+  TablePlus: 'table_chart', pgAdmin: 'storage', Firebase: 'local_fire_department',
+  Git: 'alt_route', GitHub: 'source', 'CI/CD': 'sync', Docker: 'inventory_2',
+  Railway: 'cloud_queue', DigitalOcean: 'cloud_queue', Aiven: 'cloud_queue', AWS: 'cloud_queue',
+  'AWS SDK (S3)': 'cloud_upload', Linux: 'terminal', systemd: 'settings_suggest',
+  Sharp: 'image', pnpm: 'inventory_2', Turborepo: 'account_tree', Vitest: 'science',
+  Supertest: 'fact_check', Oxlint: 'rule', Prettier: 'format_align_left',
+  Stripe: 'payments', PayPal: 'payments', Jira: 'view_kanban', Trello: 'view_kanban',
+  XAMPP: 'dns', Netlify: 'cloud_queue', n8n: 'account_tree', FastAPI: 'api', Django: 'dns',
+  JavaScript: 'javascript', TypeScript: 'integration_instructions', PHP: 'php', 'C++': 'memory', Python: 'terminal',
+};
+const fallback = computed(() => fallbackIcons[props.name] ?? 'extension');
 const accents: Record<string, string> = { BootstrapVue: '#7952b3', Leaflet: '#199900', 'Socket.IO': '#64748b', Pinia: '#ffd859', Vite: '#646cff', TablePlus: '#f2c94c', pgAdmin: '#336791', SQLite: '#003b57', Jira: '#0052cc', Trello: '#0052cc', XAMPP: '#fb7a24', Netlify: '#00c7b7', Vuetify: '#1867c0', PHP: '#777bb4', 'C++': '#00599c', JavaScript: '#f7df1e', TypeScript: '#3178c6', Vue: '#42b883', Quasar: '#00b4ff', React: '#61dafb', 'React Native': '#61dafb', 'Node.js': '#83cd29', Python: '#3776ab', NestJS: '#e0234e', PostgreSQL: '#336791', MongoDB: '#47a248', Docker: '#2496ed', Git: '#f05032', AWS: '#ff9900', n8n: '#ea4b71', FastAPI: '#009688', Django: '#44b78b', Electron: '#47848f', Linux: '#fcc624', PWA: '#a78bfa', SQL: '#64748b', MySQL: '#00758f', Sequelize: '#52b0e7', 'MySQL Workbench': '#00758f', Firebase: '#ffca28', DigitalOcean: '#0080ff', Stripe: '#635bff', PayPal: '#0070ba' };
+Object.assign(accents, {
+  Mongoose: '#880000', 'Vue Router': '#42b883', Workbox: '#f04a5e', 'Web Push': '#0ea5e9',
+  JWT: '#d63aff', 'Swagger / OpenAPI': '#85ea2d', pnpm: '#f69220', Turborepo: '#ef4444',
+  Aiven: '#ff6a00', Sharp: '#99cc00', Vitest: '#6e9f18', Supertest: '#22c55e',
+  Oxlint: '#60a5fa', Prettier: '#f7b93e', systemd: '#64748b', 'AWS SDK (S3)': '#ff9900',
+});
 const accent = computed(() => accents[props.name] ?? '#94a3b8');
 </script>
 
@@ -97,7 +131,7 @@ const accent = computed(() => accents[props.name] ?? '#94a3b8');
   height: 40px;
   flex: 0 0 40px;
   background: transparent;
-  color: var(--portfolio-active);
+  color: var(--logo-accent);
 }
 .technology-logo__tile img {
   object-fit: contain;
