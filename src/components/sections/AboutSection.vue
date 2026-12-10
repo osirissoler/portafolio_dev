@@ -98,7 +98,7 @@ const values = [
 .about-panel p { font-size: 1rem; line-height: 1.7; color: var(--portfolio-text); }
 .about-side { gap: 8px; height: 100%; }
 .profile-panel { position: relative; flex: 1 0 260px; min-height: 260px; margin: 0; overflow: hidden; border-radius: 16px; }
-.profile-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 35%; }
+.profile-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: center; }
 .profile-placeholder { position: absolute; inset: 0; gap: 10px; color: var(--portfolio-muted); background: linear-gradient(145deg, color-mix(in srgb, #8b5cf6 12%, var(--portfolio-glass)), var(--portfolio-glass)); }
 .profile-placeholder .q-icon { color: var(--portfolio-active); }
 .profile-placeholder strong { color: var(--portfolio-text); font-size: 1.15rem; }
