@@ -12,7 +12,7 @@
             </a>
           </div>
           <div class="col-12 col-sm-4">
-            <q-btn flat no-caps class="contact-link full-width" :disable="!contact.email" @click="emailOpen = true">
+            <q-btn flat no-caps class="contact-link full-width" :disable="!contact.email" :href="contact.email ? 'mailto:' + contact.email : undefined">
               <div class="column items-center q-gutter-xs">
                 <PortfolioVisualIcon name="email" /><strong>{{ t('contact.email') }}</strong>
                 <span class="contact-link__hint">{{ t(contact.email ? 'contact.writeMessage' : 'contact.soon') }}</span>
@@ -34,22 +34,6 @@
         <ContactOrbit />
       </div>
     </div>
-    <q-dialog v-model="emailOpen">
-      <q-card class="email-card q-pa-md">
-        <q-card-section class="row items-center justify-between">
-          <div class="text-h6">{{ t('contact.writeMessage') }}</div>
-          <q-btn flat round icon="close" v-close-popup :aria-label="t('header.closeMenu')" />
-        </q-card-section>
-        <q-form class="q-pa-md q-gutter-md" @submit="composeEmail">
-          <q-input v-model="sender" outlined :label="t('contact.name')" :rules="[required]" />
-          <q-input v-model="reply" outlined type="email" :label="t('contact.replyEmail')" :rules="[required, validEmail]" />
-          <q-input v-model="subject" outlined :label="t('contact.subject')" :rules="[required]" />
-          <q-input v-model="message" outlined type="textarea" :label="t('contact.message')" :rules="[required]" />
-          <p class="text-caption">{{ t('contact.mailNote') }}</p>
-          <q-btn type="submit" color="primary" no-caps :label="t('contact.openMail')" icon="send" />
-        </q-form>
-      </q-card>
-    </q-dialog>
     <q-dialog v-model="documentsOpen">
       <q-card class="email-card q-pa-md">
         <q-card-section class="row items-center justify-between">
@@ -88,7 +72,6 @@ import ContactOrbit from '@/components/ContactOrbit.vue';
 import { contact } from '@/constants/contact';
 import PortfolioVisualIcon from '@/components/PortfolioVisualIcon.vue';
 const { t, locale } = useI18n({ useScope: 'global' });
-const emailOpen = ref(false);
 const documentsOpen = ref(false);
 const documentLanguage = computed(() => locale.value.toLowerCase().startsWith('es') ? 'es' : 'en');
 const documents = [
@@ -98,17 +81,6 @@ const documents = [
 function documentUrl(key: keyof typeof contact.documents) {
   const id = contact.documents[key][documentLanguage.value];
   return id ? 'https://drive.google.com/uc?export=download&id=' + encodeURIComponent(id) : '';
-}
-const sender = ref('');
-const reply = ref('');
-const subject = ref('');
-const message = ref('');
-const required = (value: string) => !!value?.trim() || t('contact.required');
-const validEmail = (value: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value) || t('contact.invalidEmail');
-function composeEmail() {
-  if (!contact.email) return;
-  const body = sender.value + '\n' + reply.value + '\n\n' + message.value;
-  window.location.href = 'mailto:' + contact.email + '?subject=' + encodeURIComponent(subject.value) + '&body=' + encodeURIComponent(body);
 }
 const year = new Date().getFullYear();
 </script>
