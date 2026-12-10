@@ -10,7 +10,7 @@
           <h3 class="row items-center no-wrap"><q-icon :name="group.icon" size="24px" /> {{ t('skills.' + group.key) }}</h3>
           <div class="row q-col-gutter-sm">
             <div v-for="skill in group.items" :key="skill" class="col-4 col-sm-3 col-md-4 col-lg-3">
-              <TechnologyLogo :name="skill" />
+              <TechnologyLogo :name="skill" :level="technologyLevels[skill]" />
             </div>
           </div>
         </div>
@@ -22,11 +22,12 @@
 
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n';
+import { technologyLevels } from '@/constants/technology-levels';
 import TechnologyLogo from '@/components/TechnologyLogo.vue';
 const { t } = useI18n({ useScope: 'global' });
 const groups = [
   { key: 'frontend', icon: 'web', color: '#38bdf8', items: ['HTML5', 'CSS3', 'Sass', 'JavaScript', 'TypeScript', 'Vue', 'Quasar', 'Vuetify', 'BootstrapVue', 'React', 'Next.js'] },
-  { key: 'backend', icon: 'dns', color: '#a78bfa', items: ['Node.js', 'Express', 'PHP', 'C++'] },
+  { key: 'backend', icon: 'dns', color: '#a78bfa', items: ['Node.js', 'Express', 'PHP', 'Symfony', 'C++'] },
   { key: 'database', icon: 'storage', color: '#2dd4bf', items: ['PostgreSQL', 'MongoDB', 'Prisma', 'SQL', 'MySQL', 'SQLite', 'MySQL Workbench', 'Firebase', 'TablePlus', 'pgAdmin'] },
   { key: 'mobile', icon: 'devices', color: '#f472b6', items: ['React Native', 'Expo', 'PWA', 'Electron'] },
   { key: 'infra', icon: 'cloud_queue', color: '#60a5fa', items: ['Git', 'GitHub', 'Railway', 'DigitalOcean', 'XAMPP', 'Netlify'] },
