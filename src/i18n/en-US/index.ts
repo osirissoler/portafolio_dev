@@ -257,6 +257,7 @@ export default {
     },
   },
   skills: {
+    selfAssessed: 'Self-assessed proficiency',
     management: 'Project management',
     integrations: 'Payments & integrations',
     subtitle: 'Technologies I have worked with, explored through projects or am currently learning.',
@@ -266,7 +267,7 @@ export default {
     mobile: 'Mobile & desktop',
     infra: 'Tools & infrastructure',
     learning: 'Currently learning',
-    note: 'Technology list is provisional; professional experience and assisted project use will be distinguished as the portfolio is completed.',
+    note: 'Percentages represent self-assessed proficiency, not certification or years of experience.',
   },
   about: {
     heading: 'From business needs to software solutions',
