@@ -9,7 +9,6 @@
         <p class="featured-subtitle">{{ t('featured.subtitle') }}</p>
       </div>
       <div class="col-auto row items-center q-gutter-sm">
-        <q-btn outline no-caps color="primary" :icon="showAll ? 'view_carousel' : 'grid_view'" :label="t(showAll ? 'featured.viewCarousel' : 'featured.viewAll')" :aria-expanded="showAll" aria-controls="all-projects-grid" @click="showAll = !showAll" />
         <template v-if="!showAll">
         <q-btn round flat :icon="paused ? 'play_arrow' : 'pause'" :aria-label="t(paused ? 'featured.resumeAuto' : 'featured.pauseAuto')" :aria-pressed="paused" @click="togglePause" />
         <q-btn
@@ -27,6 +26,7 @@
           @click="scrollCards(1)"
         />
         </template>
+        <q-btn outline no-caps color="primary" :icon="showAll ? 'view_carousel' : 'grid_view'" :label="t(showAll ? 'featured.viewCarousel' : 'featured.viewAll')" :aria-expanded="showAll" aria-controls="all-projects-grid" @click="showAll = !showAll" />
       </div>
     </div>
 
