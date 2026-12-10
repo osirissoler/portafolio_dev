@@ -1,4 +1,5 @@
 const businessProjects = [
+  { id: 'solnorix', icon: 'hub', color: '#2563eb', category: 'platform' },
   { id: 'farmaplus', icon: 'local_pharmacy', color: '#079669', category: 'pharmacy' },
   { id: 'aquamanager', icon: 'water_drop', color: '#38bdf8', category: 'water' },
   { id: 'creditflow', icon: 'payments', color: '#a78bfa', category: 'finance' },
@@ -56,6 +57,12 @@ export interface ProjectDetails {
 
 // Only add technologies once the original stack or reconstruction stack is confirmed.
 export const projectDetails: Record<FeaturedProject['id'], ProjectDetails> = {
+  solnorix: {
+    components: [{ key: 'admin', icon: 'dashboard' }, { key: 'customer', icon: 'smartphone' }],
+    technologies: ["Vue","Quasar","TypeScript","Node.js","NestJS","Express","PostgreSQL","Prisma","SQL","MongoDB","Mongoose","Socket.IO","Pinia","Vue Router","Vite","PWA","Workbox","Leaflet","Web Push","JWT","AWS SDK (S3)","Sharp","Swagger / OpenAPI","pnpm","Turborepo","Docker","Git","GitHub","Railway","Aiven","DigitalOcean","Linux","systemd","Vitest","Supertest","Oxlint","Prettier"],
+    images: [],
+    descriptionSections: ['admin', 'modules', 'architecture', 'storage', 'infra'],
+  },
   farmaplus: {
     cover: 'logo.png',
     components: [{ key: 'admin', icon: 'dashboard' }, { key: 'web', icon: 'language' }, { key: 'customer', icon: 'smartphone' }, { key: 'delivery', icon: 'local_shipping' }],
@@ -118,6 +125,7 @@ export const projectDetails: Record<FeaturedProject['id'], ProjectDetails> = {
 };
 
 export const projectImageFolders: Record<FeaturedProject['id'], string> = {
+  solnorix: 'solnorix',
   farmaplus: 'pharmacy-system',
   aquamanager: 'water-distribution',
   creditflow: 'loan-system',
