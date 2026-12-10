@@ -21,8 +21,9 @@
         @error="imageUnavailable = true"
       />
       <div v-else class="project-card__placeholder column flex-center">
-        <q-icon :name="project.icon" size="38px" />
-        
+        <q-icon name="lock_outline" size="24px" />
+        <strong>{{ t('featured.restrictedPreviewTitle') }}</strong>
+        <span>{{ t('featured.restrictedPreviewShort') }}</span>
       </div>
     </div>
 
@@ -162,5 +163,8 @@ const imageSrc = computed(
 }
 
 .mobile-preview img, .project-card__preview--logo img { object-fit: contain; }
-.project-card__placeholder { color: var(--project-accent); }
+.project-card__placeholder { padding: 8px; gap: 4px; text-align: center; background: color-mix(in srgb, var(--project-accent) 9%, var(--portfolio-glass)); }
+.project-card__placeholder .q-icon { color: var(--project-accent); }
+.project-card__placeholder strong { font-size: .75rem; line-height: 1.2; }
+.project-card__placeholder span { color: var(--portfolio-muted); font-size: .68rem; line-height: 1.25; max-width: 220px; }
 </style>
