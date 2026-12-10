@@ -1,5 +1,9 @@
 // Self-assessed proficiency percentages; unlisted technologies have no rating yet.
 export const technologyLevels: Partial<Record<string, number>> = {
+  "HTML5": 90,
+  "CSS3": 85,
+  "Sass": 85,
+  "C++": 50,
   "JavaScript": 90,
   "TypeScript": 85,
   "Vue": 90,
@@ -10,8 +14,7 @@ export const technologyLevels: Partial<Record<string, number>> = {
   "Next.js": 75,
   "Node.js": 85,
   "Express": 85,
-  "PHP": 70,
-  "Symfony": 60,
+  "PHP": 50,
   "PostgreSQL": 70,
   "MongoDB": 85,
   "Prisma": 70,
