@@ -6,6 +6,6 @@ export const contact = {
   // Google Drive file IDs for public PDF files; leave empty until supplied.
   documents: {
     cv: { es: '', en: '' },
-    coverLetter: { es: '', en: '' },
+    coverLetter: { es: '12LA4Zs7GVFMfu2XVPL3BrEp8GHlMOlwI', en: '1GddDy7PRaiQVE7lsFtQbkj_cZywZTZ6s' },
   },
 };
