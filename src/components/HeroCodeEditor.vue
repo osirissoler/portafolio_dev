@@ -34,11 +34,11 @@
         <div class="editor-sidebar">
           <b>EXPLORER</b>
           <span class="editor-folder">▾ src</span>
-          <span class="editor-folder">　▾ {{ example.folder }}</span>
-          <span class="editor-selected">　 {{ example.short }} {{ example.file }}</span>
-          <span v-for="file in example.files" :key="file">　 {{ file }}</span>
+          <span class="editor-folder">&#12288;▾ {{ example.folder }}</span>
+          <span class="editor-selected">&#12288; {{ example.short }} {{ example.file }}</span>
+          <span v-for="file in example.files" :key="file">&#12288; {{ file }}</span>
           <span class="editor-folder">▸ tests</span>
-          <span>　 package.json</span>
+          <span>&#12288; package.json</span>
         </div>
         <div class="editor-code">
           <div v-for="(line, index) in visibleLines" :key="index" class="editor-line">
