@@ -75,8 +75,42 @@ export default {
       module: 'Módulo',
     },
     componentsTitle: "Componentes del sistema",
-    componentLabels: {"courseWeb":"Portal web y landing page","courseApp":"Aplicación móvil de cursos","technicianWorkspace":"Área de trabajo de técnicos","employeePortal":"Portal del empleado","auctionWeb":"Portal web de subastas","admin":"Panel administrativo","web":"Tienda web","customer":"Aplicación de clientes","delivery":"Aplicación de repartidores","technician":"Aplicación de técnicos","collector":"Área de cobradores","doctor":"Área de médicos","patientWeb":"Aplicación web de pacientes"},
+    componentLabels: {"residentApp":"Aplicación móvil de residentes","lobby":"Área de recepción y control de acceso","courseWeb":"Portal web y landing page","courseApp":"Aplicación móvil de cursos","technicianWorkspace":"Área de trabajo de técnicos","employeePortal":"Portal del empleado","auctionWeb":"Portal web de subastas","admin":"Panel administrativo","web":"Tienda web","customer":"Aplicación de clientes","delivery":"Aplicación de repartidores","technician":"Aplicación de técnicos","collector":"Área de cobradores","doctor":"Área de médicos","patientWeb":"Aplicación web de pacientes"},
     systemSections: {
+      rentaccess: {
+  "admin": {
+    "title": "Panel administrativo",
+    "body": "Gestión centralizada de apartamentos, inquilinos, alquileres, pagos mensuales y consultas relacionadas con la ocupación de las viviendas."
+  },
+  "apartments": {
+    "title": "Apartamentos e inquilinos",
+    "body": "Registro de información de cada apartamento, sus condiciones de alquiler y las personas que residen en él."
+  },
+  "rent": {
+    "title": "Control de rentas y pagos",
+    "body": "Seguimiento de los alquileres y de los pagos mensuales asociados a cada apartamento e inquilino."
+  },
+  "visitors": {
+    "title": "Notificación y autorización de visitas",
+    "body": "Los residentes podían comunicar anticipadamente las visitas que esperaban recibir. El sistema permitía consultar si una persona estaba autorizada a acceder a un apartamento determinado."
+  },
+  "lobby": {
+    "title": "Control de acceso desde el lobby",
+    "body": "El personal de recepción podía verificar la información de las visitas y su autorización antes de permitir el acceso a las viviendas."
+  },
+  "events": {
+    "title": "Eventos y actividades residenciales",
+    "body": "Registro y notificación anticipada de eventos o actividades programadas en los apartamentos para facilitar su coordinación con la administración."
+  },
+  "mobile": {
+    "title": "Aplicación móvil para residentes",
+    "body": "Interfaz móvil vinculada al sistema de gestión residencial para facilitar la comunicación de los inquilinos y el acceso a la información correspondiente."
+  },
+  "architecture": {
+    "title": "Arquitectura de interfaces",
+    "body": "Panel web desarrollado con React y aplicación móvil con React Native y Expo."
+  }
+},
       surgilearn: {
   "admin": {
     "title": "Panel administrativo",
@@ -293,6 +327,7 @@ export default {
       },
     },
     projectDetails: {
+      rentaccess: "Sistema de administración residencial orientado al alquiler de apartamentos y al control de los inquilinos que los ocupan. Centralizaba la información de las unidades, los pagos mensuales, las visitas notificadas y las actividades programadas en las viviendas, conectando la administración con los residentes y el personal del lobby.",
       surgilearn: "Plataforma de formación profesional en la que participé, desarrollada para una escuela de cirujanos en Puerto Rico. Integraba un panel administrativo, un portal web y una aplicación móvil para comercializar cursos y talleres, coordinar actividades formativas y gestionar certificaciones.",
       aeromaintain: "Sistema de gestión de mantenimiento orientado principalmente a equipos aeronáuticos y motores, adaptable a vehículos, plantas y otros equipos mecánicos. Inicié su desarrollo y lo avancé aproximadamente al 90 % durante mi participación; desconozco su estado final tras mi salida.",
       peopleflow: "Sistema de gestión de personal en el que trabajé, orientado a centralizar los expedientes de empleados, el control de asistencia, los cálculos de nómina y las solicitudes de permisos. Permitía consultar remuneraciones acumuladas y generar volantes de pago individuales.",
@@ -321,6 +356,7 @@ export default {
     demoTag: 'Presentación',
     demoSoon: 'Demo próximamente',
     categories: {
+      propertyManagement: "Gestión inmobiliaria",
       medicalEducation: "Educación médica",
       maintenance: "Mantenimiento técnico",
       hr: "Recursos humanos y nómina",
@@ -337,6 +373,7 @@ export default {
       desktop: 'Escritorio',
     },
     items: {
+      rentaccess: {"title":"RentAccess","description":"Gestión de alquileres de apartamentos, pagos mensuales, residentes y visitas autorizadas."},
       surgilearn: {"title":"SurgiLearn","description":"Plataforma de formación para cirujanos en Puerto Rico: cursos, talleres y certificaciones."},
       aeromaintain: {
   "title": "AeroMaintain",
