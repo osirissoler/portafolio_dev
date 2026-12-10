@@ -3,6 +3,7 @@ const businessProjects = [
   { id: 'aquamanager', icon: 'water_drop', color: '#38bdf8', category: 'water' },
   { id: 'creditflow', icon: 'payments', color: '#a78bfa', category: 'finance' },
   { id: 'serviceconnect', icon: 'handyman', color: '#087ee5', secondaryColor: '#ff9700', category: 'services' },
+  { id: 'homeassist', icon: 'home_work', color: '#0d9488', category: 'services' },
   { id: 'icpstudio', icon: 'desktop_windows', color: '#f59e0b', category: 'desktop' },
 ] as const;
 
@@ -63,14 +64,16 @@ export const projectDetails: Record<FeaturedProject['id'], ProjectDetails> = {
     descriptionSections: ['admin', 'commerce', 'customer', 'delivery', 'payments', 'workflow'],
   },
   aquamanager: {
+    components: [{ key: 'admin', icon: 'dashboard' }, { key: 'customer', icon: 'smartphone' }],
     technologies: ['Vue', 'Quasar', 'TypeScript', 'Node.js', 'NestJS', 'Prisma', 'SQL', 'PostgreSQL', 'Docker', 'Git', 'GitHub', 'PWA', 'Railway', 'Leaflet', 'Socket.IO'],
     images: projectGallery,
-    descriptionSections: ['clients', 'routes', 'sales', 'containers', 'finance', 'cash', 'customer', 'architecture'],
+    descriptionSections: ['admin', 'clients', 'routes', 'sales', 'containers', 'finance', 'cash', 'customer', 'architecture'],
   },
   creditflow: {
+    components: [{ key: 'admin', icon: 'dashboard' }, { key: 'collector', icon: 'route' }],
     technologies: ['Vue', 'Quasar', 'TypeScript', 'Node.js', 'NestJS', 'Prisma', 'SQL', 'PostgreSQL', 'Docker', 'Git', 'GitHub', 'Leaflet', 'Socket.IO'],
     images: projectGallery,
-    descriptionSections: ['clients', 'requests', 'installments', 'amortization', 'payments', 'arrears', 'routes', 'collector', 'admin', 'architecture'],
+    descriptionSections: ['admin', 'clients', 'requests', 'installments', 'amortization', 'payments', 'arrears', 'routes', 'collector', 'architecture'],
   },
   serviceconnect: {
     cover: 'logo.png',
@@ -95,11 +98,22 @@ export const projectDetails: Record<FeaturedProject['id'], ProjectDetails> = {
     components: [{ key: 'admin', icon: 'dashboard' }, { key: 'customer', icon: 'smartphone' }],
     descriptionSections: ['admin', 'discovery', 'profiles', 'queue', 'appointments', 'notifications', 'cancellations', 'realtime'],
   },
-  medicalcalendar: { technologies: [], images: mobileGallery },
+  medicalcalendar: {
+    technologies: [],
+    images: mobileGallery,
+    components: [{ key: 'admin', icon: 'dashboard' }, { key: 'doctor', icon: 'medical_services' }, { key: 'patientWeb', icon: 'language' }],
+    descriptionSections: ['admin', 'doctor', 'calendar', 'patient', 'telemedicine', 'records'],
+  },
+  homeassist: {
+    technologies: ['BootstrapVue', 'Vue', 'Node.js', 'Socket.IO'],
+    images: projectGallery,
+    components: [{ key: 'admin', icon: 'dashboard' }],
+    descriptionSections: ['admin', 'search', 'conditions', 'scope'],
+  },
   foodapp: {
-    technologies: [], images: mobileGallery,
-    components: [{ key: 'customer', icon: 'smartphone' }, { key: 'delivery', icon: 'local_shipping' }],
-    descriptionSections: ['customer', 'ordering', 'delivery', 'workflow'],
+    technologies: ['React'], images: mobileGallery,
+    components: [{ key: 'admin', icon: 'dashboard' }, { key: 'customer', icon: 'smartphone' }, { key: 'delivery', icon: 'local_shipping' }],
+    descriptionSections: ['admin', 'customer', 'ordering', 'delivery', 'workflow'],
   },
 };
 
@@ -112,6 +126,7 @@ export const projectImageFolders: Record<FeaturedProject['id'], string> = {
   beautybooking: 'beauty-booking',
   medicalcalendar: 'medical-calendar',
   foodapp: 'food-application',
+  homeassist: 'home-assist',
 };
 
 export function projectImageUrl(id: FeaturedProject['id'], file: string) {
