@@ -1,4 +1,5 @@
 const businessProjects = [
+  { id: 'surgilearn', icon: 'school', color: '#1d4ed8', secondaryColor: '#14b8a6', category: 'medicalEducation' },
   { id: 'aeromaintain', icon: 'engineering', color: '#334e85', secondaryColor: '#38bdf8', category: 'maintenance' },
   { id: 'peopleflow', icon: 'badge', color: '#0f766e', secondaryColor: '#84cc16', category: 'hr' },
   { id: 'biddrive', icon: 'gavel', color: '#0e7490', secondaryColor: '#d97706', category: 'auctions' },
@@ -60,6 +61,12 @@ export interface ProjectDetails {
 
 // Only add technologies once the original stack or reconstruction stack is confirmed.
 export const projectDetails: Record<FeaturedProject['id'], ProjectDetails> = {
+  surgilearn: {
+    components: [{ key: 'admin', icon: 'dashboard' }, { key: 'courseWeb', icon: 'language' }, { key: 'courseApp', icon: 'smartphone' }],
+    technologies: ['React', 'React Native', 'Expo', 'Node.js'],
+    images: projectGallery,
+    descriptionSections: ['admin', 'mobile', 'web', 'forms', 'calendar', 'certificates', 'architecture'],
+  },
   aeromaintain: {
     components: [{ key: 'admin', icon: 'dashboard' }, { key: 'technicianWorkspace', icon: 'engineering' }],
     technologies: [],
@@ -146,6 +153,7 @@ export const projectDetails: Record<FeaturedProject['id'], ProjectDetails> = {
 };
 
 export const projectImageFolders: Record<FeaturedProject['id'], string> = {
+  surgilearn: 'surgi-learn',
   aeromaintain: 'aero-maintain',
   peopleflow: 'peopleflow-hr',
   biddrive: 'bid-drive',
