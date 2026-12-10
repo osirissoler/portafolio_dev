@@ -27,6 +27,14 @@ interface Meteor {
   color: number;
 }
 
+interface Spacecraft {
+  age: number;
+  duration: number;
+  direction: number;
+  y: number;
+  size: number;
+}
+
 const canvas = ref<HTMLCanvasElement | null>(null);
 const $q = useQuasar();
 let ctx: CanvasRenderingContext2D | null = null;
@@ -40,6 +48,8 @@ let burstRemaining = 0;
 let motion: MediaQueryList | undefined;
 let particles: Particle[] = [];
 let meteors: Meteor[] = [];
+let spacecraft: Spacecraft | null = null;
+let nextSpacecraft = 5;
 
 const darkPalette = ['192,132,252', '96,165,250', '103,232,249', '241,245,249'];
 const lightPalette = ['91,33,182', '29,78,216', '14,116,144', '79,70,229'];
@@ -66,6 +76,7 @@ function resize() {
     color: Math.floor(random(0, 4)),
   }));
   meteors = [];
+  spacecraft = null;
   draw(0);
 }
 
@@ -83,6 +94,64 @@ function spawnMeteor() {
     length: random(55, width < 600 ? 100 : 165),
     color: Math.floor(random(0, 4)),
   });
+}
+
+function drawSpacecraft(context: CanvasRenderingContext2D, dt: number, dark: boolean) {
+  const ship = spacecraft;
+  if (!ship) return;
+  ship.age += dt;
+  const progress = ship.age / ship.duration;
+  if (progress >= 1) {
+    spacecraft = null;
+    return;
+  }
+  const margin = 100;
+  const travel = -margin + progress * (width + margin * 2);
+  const x = ship.direction > 0 ? travel : width - travel;
+  const y = ship.y + Math.sin(progress * Math.PI * 2) * 12;
+  context.save();
+  context.translate(x, y);
+  context.scale(ship.direction * ship.size, ship.size);
+  context.globalAlpha = dark ? 0.95 : 0.85;
+  const glow = context.createLinearGradient(-76, 0, -13, 0);
+  glow.addColorStop(0, 'rgba(56,189,248,0)');
+  glow.addColorStop(0.7, dark ? 'rgba(129,140,248,0.35)' : 'rgba(99,102,241,0.25)');
+  glow.addColorStop(1, dark ? 'rgba(103,232,249,0.95)' : 'rgba(37,99,235,0.85)');
+  context.fillStyle = glow;
+  context.beginPath();
+  context.moveTo(-14, -5);
+  context.lineTo(-76 - Math.sin(elapsed * 15) * 7, 0);
+  context.lineTo(-14, 5);
+  context.closePath();
+  context.fill();
+  const hull = context.createLinearGradient(0, -15, 0, 15);
+  hull.addColorStop(0, dark ? '#e2e8f0' : '#64748b');
+  hull.addColorStop(0.5, dark ? '#94a3b8' : '#cbd5e1');
+  hull.addColorStop(1, '#475569');
+  context.fillStyle = hull;
+  context.strokeStyle = dark ? '#c4b5fd' : '#4338ca';
+  context.lineWidth = 0.9;
+  context.beginPath();
+  context.moveTo(23, 0);
+  context.quadraticCurveTo(10, -8, -4, -8);
+  context.lineTo(-18, -16);
+  context.lineTo(-13, -4);
+  context.lineTo(-22, -4);
+  context.lineTo(-22, 4);
+  context.lineTo(-13, 4);
+  context.lineTo(-18, 16);
+  context.lineTo(-4, 8);
+  context.quadraticCurveTo(10, 8, 23, 0);
+  context.closePath();
+  context.fill();
+  context.stroke();
+  context.fillStyle = dark ? '#67e8f9' : '#0369a1';
+  context.beginPath();
+  context.ellipse(7, 0, 6, 3.5, 0, 0, Math.PI * 2);
+  context.fill();
+  context.fillStyle = dark ? '#e0f2fe' : '#2563eb';
+  context.fillRect(-23, -3, 4, 6);
+  context.restore();
 }
 
 function draw(dt: number) {
@@ -139,6 +208,7 @@ function draw(dt: number) {
     context.fill();
   }
   meteors = meteors.filter((star) => star.age < star.life);
+  drawSpacecraft(context, dt, dark);
 }
 
 function tick(now: number) {
@@ -152,6 +222,17 @@ function tick(now: number) {
     burstRemaining--;
     nextMeteor = elapsed + (burstRemaining ? random(0.12, 0.35) : random(1.2, 2.8));
   }
+  if (!spacecraft && elapsed >= nextSpacecraft && width > 0 && height > 0) {
+    const duration = random(7, 10);
+    spacecraft = {
+      age: 0,
+      duration,
+      direction: Math.random() < 0.5 ? -1 : 1,
+      y: random(height * 0.16, height * 0.78),
+      size: width < 600 ? 0.65 : 1,
+    };
+    nextSpacecraft = elapsed + duration + random(15, 25);
+  }
   draw(dt);
   frame = window.requestAnimationFrame(tick);
 }
@@ -162,6 +243,8 @@ function syncMotion() {
   last = 0;
   if (document.hidden || motion?.matches) {
     meteors = [];
+    spacecraft = null;
+    nextSpacecraft = elapsed + 5;
     draw(0);
     return;
   }
