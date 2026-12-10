@@ -68,9 +68,9 @@ export const projectDetails: Record<FeaturedProject['id'], ProjectDetails> = {
     descriptionSections: ['clients', 'routes', 'sales', 'containers', 'finance', 'cash', 'customer', 'architecture'],
   },
   creditflow: {
-    technologies: ['Vue', 'Quasar', 'TypeScript', 'Node.js', 'NestJS', 'Prisma', 'SQL', 'PostgreSQL', 'Docker', 'Git', 'GitHub'],
+    technologies: ['Vue', 'Quasar', 'TypeScript', 'Node.js', 'NestJS', 'Prisma', 'SQL', 'PostgreSQL', 'Docker', 'Git', 'GitHub', 'Leaflet', 'Socket.IO'],
     images: projectGallery,
-    descriptionSections: ['clients', 'requests', 'installments', 'payments', 'arrears', 'admin', 'architecture'],
+    descriptionSections: ['clients', 'requests', 'installments', 'amortization', 'payments', 'arrears', 'routes', 'collector', 'admin', 'architecture'],
   },
   serviceconnect: {
     cover: 'logo.png',
@@ -85,16 +85,21 @@ export const projectDetails: Record<FeaturedProject['id'], ProjectDetails> = {
     descriptionSections: ['admin', 'customer', 'technician', 'workflow'],
   },
   icpstudio: {
-    technologies: ['Vue', 'Quasar', 'TypeScript', 'Electron', 'Node.js', 'Pinia', 'Vite', 'Git', 'GitHub'],
+    technologies: ['Vue', 'Quasar', 'TypeScript', 'Electron', 'Pinia', 'Vite', 'Git', 'GitHub'],
     images: projectGallery,
     descriptionSections: ['songs', 'media', 'live', 'remote', 'calendar', 'tools', 'architecture'],
   },
-  beautybooking: { technologies: [], images: mobileGallery },
+  beautybooking: {
+    technologies: ['Socket.IO'],
+    images: mobileGallery,
+    components: [{ key: 'admin', icon: 'dashboard' }, { key: 'customer', icon: 'smartphone' }],
+    descriptionSections: ['admin', 'discovery', 'profiles', 'queue', 'appointments', 'notifications', 'cancellations', 'realtime'],
+  },
   medicalcalendar: { technologies: [], images: mobileGallery },
   foodapp: {
     technologies: [], images: mobileGallery,
-    components: [{ key: 'admin', icon: 'dashboard' }, { key: 'customer', icon: 'smartphone' }, { key: 'delivery', icon: 'local_shipping' }],
-    descriptionSections: ['admin', 'customer', 'delivery'],
+    components: [{ key: 'customer', icon: 'smartphone' }, { key: 'delivery', icon: 'local_shipping' }],
+    descriptionSections: ['customer', 'ordering', 'delivery', 'workflow'],
   },
 };
 
