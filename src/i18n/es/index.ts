@@ -257,6 +257,7 @@ export default {
     },
   },
   skills: {
+    selfAssessed: 'Nivel autoevaluado',
     management: 'Gestión de proyectos',
     integrations: 'Pagos e integraciones',
     subtitle: 'Tecnologías con las que he trabajado, explorado en proyectos o estoy aprendiendo.',
@@ -266,7 +267,7 @@ export default {
     mobile: 'Móvil y escritorio',
     infra: 'Herramientas e infraestructura',
     learning: 'En aprendizaje',
-    note: 'Listado provisional; distinguiremos la experiencia profesional del uso en proyectos asistidos al completar el portafolio.',
+    note: 'Los porcentajes representan una autoevaluación de manejo, no una certificación ni años de experiencia.',
   },
   about: {
     heading: 'De las necesidades empresariales a las soluciones de software',
