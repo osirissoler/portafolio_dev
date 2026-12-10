@@ -73,6 +73,34 @@ export default {
     componentsTitle: "System components",
     componentLabels: {"admin":"Administration panel","web":"Web storefront","customer":"Customer application","delivery":"Courier application","technician":"Technician application"},
     systemSections: {
+      aquamanager: {
+        clients: { title: "Customers and requests", body: "Customer registration, locations, contact details and reseller classification. Water requests, status tracking and order history." },
+        routes: { title: "Dispatch and delivery routes", body: "Assign requests to routes, coordinate dispatch, track partial or completed deliveries and review productivity by route and date." },
+        sales: { title: "Sales and invoicing", body: "Record direct sales and deliveries, cash payments, credit sales, use of available customer funds and change calculations. Generate invoices and review sales history." },
+        containers: { title: "Automated container tracking", body: "Record initial inventory, outgoing containers, returns and collections. Track containers held by the business and customers, container conditions and inventory discrepancies with chronological traceability." },
+        finance: { title: "Payments, funds and receivables", body: "Record full or partial payments, apply payments to outstanding balances, manage customer credits and funds for future purchases, and review customer balances and financial activity." },
+        cash: { title: "Cash management, reports and contracts", body: "Cash register opening and operational transactions, sales, payment, expense, route and container reports, PDF and Excel exports, and contract lifecycle management." },
+        customer: { title: "Customer application (PWA)", body: "Identification and PIN access, water requests, status and commercial information, reseller-specific features and access from mobile devices." },
+        architecture: { title: "Architecture and persistence", body: "Vue and Quasar frontend, modular NestJS and TypeScript API, PostgreSQL and Prisma relational persistence, SQL migrations, and development and deployment tooling." },
+      },
+      creditflow: {
+        clients: { title: "Customers and financial profiles", body: "Register customers and review their loans, debts, payments and transaction history to understand their financial position." },
+        requests: { title: "Loan applications and origination", body: "Manage applications, review information, process requests and register loans according to configured plans and conditions." },
+        installments: { title: "Plans, interest and installments", body: "Configure plans and payment frequencies, organize installment schedules and review principal, interest, due dates and outstanding balances according to loan terms." },
+        payments: { title: "Payments and receipts", body: "Record full or partial payments, payment methods, allocation to obligations and advance payments under configured policies, with payment receipts." },
+        arrears: { title: "Late fees and portfolio recovery", body: "Configure late fee rules, record overdue charges, track overdue installments, collections and recoveries through operational histories." },
+        admin: { title: "Administration panel and contracts", body: "Dashboard, loans, requests, customers, collections and contracts; employee, role, permission and payment policy configuration." },
+        architecture: { title: "Architecture and data", body: "Vue and Quasar administration panel, NestJS and TypeScript backend, PostgreSQL and Prisma persistence with SQL migrations, and shared development and version control tools." },
+      },
+      icpstudio: {
+        songs: { title: "Worship songs and Bible library", body: "Organize songs and lyrics, search and select Bible passages, and prepare content for projection during services." },
+        media: { title: "Multimedia resources", body: "Manage images, videos and documents for presentations using local resources without requiring internet connectivity." },
+        live: { title: "Live service and multiple displays", body: "Prepare service playlists, select resources and control live presentations through an operator interface separate from the projection display." },
+        remote: { title: "Mobile remote control", body: "Connect over the local network using a QR code to control presentations from a compatible mobile device." },
+        calendar: { title: "Calendar and activities", body: "Organize activities through a calendar, track pending, completed or canceled events, and prepare activities for presentation." },
+        tools: { title: "Bible games and tools", body: "Interactive resources for church activities, including Bible games and tools such as a spinning wheel." },
+        architecture: { title: "Desktop architecture", body: "Built with Vue 3, Quasar, TypeScript and Electron, with Node.js, Pinia and Vite as part of the development and runtime environment." },
+      },
       farmaplus: {
       admin: {
         title: "Centralized administration panel",
@@ -116,10 +144,10 @@ export default {
       medicalcalendar: 'A mobile application for organizing medical appointments through a calendar of consultations with healthcare professionals.',
       foodapp: "Experience with food ordering solutions integrating an administration panel, a customer mobile application and a courier application. Delivery management is part of the system rather than a separate project. Implementation-specific details will be documented after reviewing the corresponding projects.",
       farmaplus: "An integrated platform for a pharmacy network, consisting of four connected components: a centralized administration panel, a web e-commerce storefront, a customer mobile app and a separate courier mobile app. The system integrates online and in-store purchases, order preparation, payments, home delivery and pharmacy pickup. FarmaPlus is the fictional identity used for an independent visual reconstruction of the project.",
-      aquamanager: 'A management system for water distribution operations, including customers, orders, routes and billing.',
-      creditflow: 'A system for organizing loans, payment schedules and collections.',
+      aquamanager: "An integrated management system for water purification plants and distribution businesses. It connects an administration panel, customer application and API to centralize commercial, logistics and financial operations, with automated tracking of water container movements.",
+      creditflow: "An administration system for the loan lifecycle, from application and review to disbursement, installment tracking, collections and closure. It centralizes customer financial information, outstanding obligations and portfolio recovery rules.",
       serviceconnect: 'An integrated technical service management platform connecting three components: a centralized administration panel, a customer mobile application and a separate technician mobile application. It is designed to organize assistance requests, coordinate service delivery and facilitate job tracking from submission to completion.',
-      icpstudio: 'A desktop presentation tool for churches, designed for offline multimedia use.',
+      icpstudio: "A desktop application for churches and multimedia teams, designed to organize and project content during services, meetings and activities without relying on internet access. It separates operator control from projection output and combines presentation and planning tools in a single environment.",
     },
     title: 'Featured',
     titleAccent: 'Projects',
@@ -160,11 +188,11 @@ export default {
       },
       aquamanager: {
         title: 'Water Distribution',
-        description: 'Customer management, deliveries and billing.',
+        description: "Sales, container tracking, routes, invoicing and accounts receivable.",
       },
       creditflow: {
         title: 'Loans System',
-        description: 'Loan management, installments and collections.',
+        description: "Loan applications, installments, payments, late fees and collections.",
       },
       serviceconnect: {
         title: 'Service App',
@@ -172,7 +200,7 @@ export default {
       },
       icpstudio: {
         title: 'ICP Studio',
-        description: 'Offline church presentation and multimedia tools.',
+        description: "Offline multimedia presentation, Bible, worship songs and remote control.",
       },
     },
   },
