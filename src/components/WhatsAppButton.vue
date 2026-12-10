@@ -24,7 +24,7 @@ const whatsappUrl = computed(() => /^\d{8,15}$/.test(contact.whatsapp)
   : '');
 </script>
 <style scoped>
-.whatsapp-float { position: fixed; right: max(20px, env(safe-area-inset-right)); bottom: max(20px, env(safe-area-inset-bottom)); z-index: 1900; width: 58px; height: 58px; color: white; background: #128c55; box-shadow: 0 6px 22px #08783d66; transition: transform 140ms ease-out; }
+.whatsapp-float { position: fixed; right: max(20px, env(safe-area-inset-right)); bottom: calc(76px + env(safe-area-inset-bottom, 0px)); z-index: 1900; width: 58px; height: 58px; color: white; background: #128c55; box-shadow: 0 6px 22px #08783d66; transition: transform 140ms ease-out; }
 @media (hover: hover) { .whatsapp-float:hover { transform: translateY(-4px) scale(1.06); } }
 @media (prefers-reduced-motion: reduce) { .whatsapp-float { transition: none; } .whatsapp-float:hover { transform: none; } }
 </style>
