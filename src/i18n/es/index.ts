@@ -71,9 +71,24 @@ export default {
       module: 'Módulo',
     },
     componentsTitle: "Componentes del sistema",
-    componentLabels: {"admin":"Panel administrativo","web":"Tienda web","customer":"Aplicación de clientes","delivery":"Aplicación de repartidores","technician":"Aplicación de técnicos"},
+    componentLabels: {"admin":"Panel administrativo","web":"Tienda web","customer":"Aplicación de clientes","delivery":"Aplicación de repartidores","technician":"Aplicación de técnicos","collector":"Área de cobradores","doctor":"Área de médicos","patientWeb":"Aplicación web de pacientes"},
     systemSections: {
+      medicalcalendar: {
+        admin: { title: "Panel administrativo y gestión médica", body: "Permite supervisar médicos registrados, pacientes, citas y actividad de la plataforma, consultar qué pacientes están asociados a cada médico y gestionar el soporte y la operación general." },
+        doctor: { title: "Área de trabajo del médico", body: "Cada profesional puede consultar sus pacientes, revisar solicitudes de citas, responderlas y acceder a su agenda y a la información clínica correspondiente." },
+        calendar: { title: "Calendario y citas médicas", body: "Organización de citas por fecha y horario, consulta de disponibilidad y seguimiento de las consultas programadas desde el calendario del profesional." },
+        patient: { title: "Aplicación web de pacientes", body: "Los pacientes pueden explorar médicos, solicitar citas, consultar sus reservas y acceder a las consultas en línea." },
+        telemedicine: { title: "Consultas por videollamada", body: "Facilita la comunicación directa entre médico y paciente mediante videollamadas para realizar consultas a distancia desde la plataforma." },
+        records: { title: "Expedientes clínicos", body: "El médico puede consultar los expedientes de sus pacientes, revisar el detalle y los antecedentes registrados y acceder a la información relacionada con la atención médica." },
+      },
+      homeassist: {
+        admin: { title: "Panel web de gestión", body: "Interfaz administrativa para organizar y consultar la información de personas que ofrecen servicios domésticos y de quienes buscan contratar ayuda, facilitando la gestión y el soporte de la plataforma." },
+        search: { title: "Búsqueda de personal doméstico", body: "Permite consultar personas disponibles para realizar labores domésticas remuneradas y revisar sus condiciones e información antes de contratar." },
+        conditions: { title: "Condiciones del servicio", body: "Organización de información sobre modalidad con o sin amanecida, cantidad de días, disponibilidad y remuneración acordada para el servicio doméstico." },
+        scope: { title: "Alcance y tecnología", body: "El trabajo realizado se concentró en el panel web, utilizando BootstrapVue y Vue para la interfaz, Node.js y Socket.IO para las funcionalidades del sistema. No se presentan aplicaciones adicionales como desarrolladas. El motor de base de datos está pendiente de confirmación." },
+      },
       aquamanager: {
+        admin: { title: "Panel administrativo y supervisión empresarial", body: "Los propietarios y administradores pueden supervisar la operación, consultar clientes registrados, solicitudes, ventas, pagos, deudas, rutas, movimientos de botellones y reportes. Centraliza la gestión y el soporte a los usuarios." },
         clients: { title: "Clientes y solicitudes", body: "Registro de clientes, ubicaciones, datos de contacto y clasificación de revendedores. Recepción de solicitudes de agua, seguimiento de estados e historial de pedidos." },
         routes: { title: "Despacho y rutas de distribución", body: "Asignación de solicitudes a rutas, coordinación del despacho, seguimiento de entregas parciales o completas y consulta de la productividad por ruta y fecha." },
         sales: { title: "Ventas y facturación", body: "Registro de ventas directas y entregas, cobros en efectivo, ventas a crédito, aplicación de fondos disponibles y cálculo de cambio. Generación de facturas y consulta del historial comercial." },
@@ -89,7 +104,7 @@ export default {
         installments: { title: "Planes, intereses y cuotas", body: "Configuración de planes y frecuencias de pago, organización de calendarios de cuotas y consulta de capital, intereses, vencimientos y saldo pendiente según las condiciones del préstamo." },
         payments: { title: "Abonos, pagos y recibos", body: "Registro de pagos completos o parciales, métodos de pago, aplicación de abonos a obligaciones, manejo de pagos anticipados según las políticas configuradas y generación de comprobantes." },
         arrears: { title: "Moras y recuperación de cartera", body: "Configuración de reglas de mora, registro de cargos por atraso y seguimiento de cuotas vencidas, cobros y recuperaciones mediante historiales operativos." },
-        admin: { title: "Panel administrativo y contratos", body: "Dashboard, administración de préstamos, solicitudes, clientes, cobros y contratos; configuración de empleados, roles, permisos y políticas de pago." },
+        admin: { title: "Panel administrativo y supervisión financiera", body: "Dashboard para propietarios y administradores con información de clientes, solicitudes, préstamos, cuotas, cobros, moras, contratos y balances. Permite supervisar cobradores, rutas y resultados, configurar empleados, roles, permisos y políticas de pago y brindar soporte operativo." },
         architecture: { title: "Arquitectura y comunicación en tiempo real", body: "Panel con Vue y Quasar, API NestJS y TypeScript, persistencia PostgreSQL con Prisma y migraciones SQL. Leaflet permite visualizar ubicaciones y rutas de cobro, mientras Socket.IO facilita la actualización de información en tiempo real." },
         amortization: { title: "Tabla de amortización del cliente", body: "Organización de la tabla de amortización con el calendario de cuotas, capital, intereses y saldo pendiente. Conforme se registran los abonos y cobros, se actualiza el seguimiento de las obligaciones para entregar al cliente información sobre su préstamo." },
         routes: { title: "Rutas de cobro y geolocalización", body: "Organización de clientes por rutas y ubicaciones geográficas mediante mapas. El cobrador puede avanzar de una ruta a otra según los cobros realizados, consultar las visitas pendientes y registrar el resultado de cada gestión." },
@@ -131,13 +146,13 @@ export default {
       },
       },
       serviceconnect: {
-        admin: { title: 'Panel administrativo centralizado', body: 'Entorno de gestión para organizar clientes, técnicos, categorías de servicios y solicitudes de asistencia. Permite coordinar la asignación de trabajos, consultar su estado y supervisar el progreso de la operación desde un único punto.' },
+        admin: { title: "Panel administrativo centralizado", body: "Permite a propietarios y administradores supervisar clientes registrados, profesionales y técnicos, categorías, solicitudes, asignaciones, estados de trabajos y actividad comercial, incluyendo pagos cuando corresponda. Centraliza la coordinación, el seguimiento de servicios y el soporte a clientes y técnicos." },
         customer: { title: 'Aplicación móvil de clientes', body: 'Canal de atención desde el que los clientes pueden consultar los servicios disponibles, registrar una solicitud indicando sus necesidades, consultar el técnico asignado y dar seguimiento al trabajo hasta su finalización. Facilita la comunicación de las necesidades del cliente y la consulta de sus solicitudes anteriores.' },
         technician: { title: 'Aplicación móvil de técnicos', body: 'Herramienta de trabajo para consultar solicitudes asignadas, revisar los datos del servicio y las necesidades del cliente, organizar las visitas y actualizar el estado de cada intervención. Centraliza la información necesaria para gestionar los trabajos pendientes y completados.' },
         workflow: { title: 'Flujo integral de servicios', body: 'La solicitud comienza en la aplicación del cliente, se recibe y coordina desde el panel administrativo y se canaliza hacia el técnico correspondiente. El técnico gestiona la intervención y comunica su progreso, permitiendo al cliente y a la administración consultar el estado del servicio. Las imágenes representan una reconstrucción ilustrativa del sistema.' },
       },
       beautybooking: {
-        admin: { title: "Panel administrativo y negocios", body: "Centraliza los establecimientos de belleza, barberías, salones, centros de uñas y spas, junto con sus profesionales, servicios, horarios y modalidades de atención. Los negocios pueden organizar su disponibilidad y las citas que ofrecen." },
+        admin: { title: "Panel administrativo y negocios", body: "Centraliza barberías, salones, centros de uñas y spas, profesionales, clientes registrados, servicios, horarios, turnos y citas. Permite supervisar la actividad, pagos y penalizaciones cuando correspondan, administrar disponibilidad y brindar soporte a negocios y clientes." },
         discovery: { title: "Búsqueda por ubicación", body: "El cliente puede buscar establecimientos cercanos a su ubicación, comparar opciones, consultar los servicios y horarios disponibles y seleccionar el negocio o profesional que desea visitar." },
         profiles: { title: "Perfiles, galería y valoraciones", body: "Cada perfil permite consultar información del negocio o profesional, publicaciones, galería de trabajos realizados y valoraciones mediante estrellas para elegir con mayor información antes de reservar." },
         queue: { title: "Turnos en tiempo real", body: "Antes de tomar un turno, el cliente puede consultar cuántas personas se encuentran en espera. La cola se actualiza conforme avanza la atención, permitiendo seguir el progreso del turno sin tener que permanecer en el establecimiento." },
@@ -147,6 +162,7 @@ export default {
         realtime: { title: "Comunicación en tiempo real", body: "Socket.IO mantiene sincronizado el avance de los turnos y los cambios de estado entre la operación del negocio y la aplicación del cliente." },
       },
       foodapp: {
+        admin: { title: "Panel administrativo desarrollado con React", body: "Los propietarios y administradores pueden supervisar la cantidad de clientes registrados, repartidores y personas que prestan servicios, restaurantes registrados, pedidos, estados de entrega y pagos realizados por clientes. Centraliza la gestión comercial, seguimiento de ingresos y soporte a los usuarios." },
         customer: { title: "Aplicación de clientes", body: "Permite consultar el restaurante y su oferta gastronómica, explorar el menú, seleccionar productos y realizar pedidos para recibirlos a domicilio." },
         ordering: { title: "Proceso de pedido", body: "El cliente selecciona los alimentos que desea, organiza su pedido y proporciona la información necesaria para la entrega. El flujo conecta la compra con la preparación del pedido y su despacho." },
         delivery: { title: "Aplicación de repartidores", body: "Permite gestionar los pedidos destinados a entrega, consultar la información necesaria para recogerlos y llevarlos al cliente, y comunicar el progreso de la entrega." },
@@ -154,9 +170,10 @@ export default {
       },
     },
     projectDetails: {
+      homeassist: "Proyecto de plataforma web para conectar personas que necesitan ayuda doméstica remunerada con personas que ofrecen estos servicios. El alcance trabajado fue el panel web de búsqueda y gestión; HomeAssist es una identidad ficticia para el portafolio.",
       beautybooking: "Plataforma de gestión y reservas para negocios de belleza y cuidado personal, que conecta un panel administrativo de establecimientos y profesionales con una aplicación móvil de clientes. Permite localizar negocios cercanos, explorar perfiles y reservar turnos en tiempo real o citas programadas según la modalidad de atención de cada profesional.",
-      medicalcalendar: 'Aplicación móvil orientada a organizar citas médicas mediante un calendario de turnos con profesionales de la salud.',
-      foodapp: "Sistema de pedidos de comida a domicilio desarrollado originalmente para una pizzería, con un flujo de compra similar al de las plataformas de delivery. Está compuesto por dos aplicaciones móviles, una para clientes y otra para repartidores, y su modelo puede adaptarse a distintos tipos de comida y restaurantes.",
+      medicalcalendar: "Plataforma de gestión médica y telemedicina con panel administrativo para la organización de médicos y pacientes, áreas de trabajo para profesionales y aplicaciones web para pacientes. Integra citas, calendarios, expedientes clínicos y consultas por videollamada.",
+      foodapp: "Sistema de pedidos de comida a domicilio desarrollado originalmente para una pizzería, adaptable a otros restaurantes. Integra un panel administrativo construido con React y dos aplicaciones móviles: una para clientes y otra para repartidores. Conecta la selección de alimentos, los pedidos, la gestión comercial y la entrega a domicilio.",
       farmaplus: "Plataforma integral para una red de farmacias, formada por cuatro componentes conectados: un panel administrativo centralizado, una tienda web de comercio electrónico, una aplicación móvil para clientes y una aplicación móvil independiente para repartidores. El sistema integra las compras digitales y presenciales, la preparación de pedidos, los pagos y el despacho a domicilio o retiro en farmacia. FarmaPlus es la identidad ficticia utilizada para presentar una reconstrucción visual independiente del proyecto.",
       aquamanager: "Sistema integral de gestión para plantas purificadoras y negocios de distribución de agua. Conecta el panel administrativo, la aplicación de clientes y la API para centralizar las operaciones comerciales, logísticas y financieras, con control automático de los movimientos de botellones.",
       creditflow: "Sistema administrativo para gestionar el ciclo de vida de préstamos, desde la solicitud y evaluación hasta el desembolso, seguimiento de cuotas, cobro y cierre. Centraliza la información financiera de los clientes, las obligaciones pendientes y las reglas de recuperación de cartera.",
@@ -184,17 +201,21 @@ export default {
       desktop: 'Escritorio',
     },
     items: {
+      homeassist: {
+        title: "HomeAssist — Servicios domésticos",
+        description: "Búsqueda y gestión de servicios domésticos remunerados.",
+      },
       beautybooking: {
         title: 'Reservas de belleza',
         description: "Barberías, salones, spas y centros de uñas: turnos en vivo y citas por ubicación.",
       },
       medicalcalendar: {
         title: 'Calendario Médico',
-        description: 'Calendario de citas y turnos con médicos.',
+        description: "Panel médico, citas, expedientes y consultas por videollamada.",
       },
       foodapp: {
         title: 'Sistema de pedidos de comida',
-        description: "Pedidos de restaurantes y entrega a domicilio mediante dos aplicaciones móviles.",
+        description: "Panel React, pedidos de clientes y aplicación de repartidores.",
       },
       farmaplus: {
         title: 'Sistema de farmacia',
