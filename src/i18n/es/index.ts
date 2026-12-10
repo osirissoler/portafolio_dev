@@ -1,5 +1,7 @@
 export default {
   header: {
+    spaceOff: 'Desactivar naves espaciales',
+    spaceOn: 'Activar naves espaciales',
     menu: 'Menú',
     openMenu: 'Abrir menú',
     closeMenu: 'Cerrar menú',
