@@ -60,7 +60,7 @@ export const projectDetails: Record<FeaturedProject['id'], ProjectDetails> = {
   solnorix: {
     components: [{ key: 'admin', icon: 'dashboard' }, { key: 'customer', icon: 'smartphone' }],
     technologies: ["Vue","Quasar","TypeScript","Node.js","NestJS","Express","PostgreSQL","Prisma","SQL","MongoDB","Mongoose","Socket.IO","Pinia","Vue Router","Vite","PWA","Workbox","Leaflet","Web Push","JWT","AWS SDK (S3)","Sharp","Swagger / OpenAPI","pnpm","Turborepo","Docker","Git","GitHub","Railway","Aiven","DigitalOcean","Linux","systemd","Vitest","Supertest","Oxlint","Prettier"],
-    images: [],
+    images: projectGallery,
     descriptionSections: ['admin', 'modules', 'architecture', 'storage', 'infra'],
   },
   farmaplus: {
