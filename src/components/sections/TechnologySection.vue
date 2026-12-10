@@ -27,11 +27,11 @@ import TechnologyLogo from '@/components/TechnologyLogo.vue';
 const { t } = useI18n({ useScope: 'global' });
 const groups = [
   { key: 'frontend', icon: 'web', color: '#38bdf8', items: ['HTML5', 'CSS3', 'Sass', 'JavaScript', 'TypeScript', 'Vue', 'Quasar', 'Vuetify', 'BootstrapVue', 'React', 'Next.js'] },
-  { key: 'backend', icon: 'dns', color: '#a78bfa', items: ['Node.js', 'Express', 'PHP', 'C++'] },
+  { key: 'backend', icon: 'dns', color: '#a78bfa', items: ['Node.js', 'Express', 'PHP', 'C++', 'WordPress'] },
   { key: 'database', icon: 'storage', color: '#2dd4bf', items: ['PostgreSQL', 'MongoDB', 'Prisma', 'SQL', 'MySQL', 'SQLite', 'MySQL Workbench', 'Firebase', 'TablePlus', 'pgAdmin'] },
   { key: 'mobile', icon: 'devices', color: '#f472b6', items: ['React Native', 'Expo', 'PWA', 'Electron'] },
-  { key: 'infra', icon: 'cloud_queue', color: '#60a5fa', items: ['Git', 'GitHub', 'Railway', 'DigitalOcean', 'XAMPP', 'Netlify'] },
-  { key: 'integrations', icon: 'payments', color: '#34d399', items: ['Stripe', 'PayPal'] },
+  { key: 'infra', icon: 'cloud_queue', color: '#60a5fa', items: ['Git', 'GitHub', 'Railway', 'DigitalOcean', 'XAMPP', 'Netlify', 'Postman'] },
+  { key: 'integrations', icon: 'payments', color: '#34d399', items: ['Stripe', 'PayPal', 'Socket.IO'] },
   { key: 'management', icon: 'view_kanban', color: '#0ea5e9', items: ['Jira', 'Trello'] },
   { key: 'learning', icon: 'school', color: '#fbbf24', items: ['Python', 'NestJS', 'AWS', 'FastAPI', 'Django', 'CI/CD', 'n8n', 'Linux', 'Docker'] },
 ];
