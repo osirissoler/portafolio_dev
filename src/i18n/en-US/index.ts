@@ -75,8 +75,42 @@ export default {
       module: 'Module',
     },
     componentsTitle: "System components",
-    componentLabels: {"courseWeb":"Web portal & landing page","courseApp":"Mobile course application","technicianWorkspace":"Technician workspace","employeePortal":"Employee portal","auctionWeb":"Auction web portal","admin":"Administration panel","web":"Web storefront","customer":"Customer application","delivery":"Courier application","technician":"Technician application","collector":"Collector workspace","doctor":"Doctor workspace","patientWeb":"Patient web application"},
+    componentLabels: {"residentApp":"Resident mobile application","lobby":"Reception and access control workspace","courseWeb":"Web portal & landing page","courseApp":"Mobile course application","technicianWorkspace":"Technician workspace","employeePortal":"Employee portal","auctionWeb":"Auction web portal","admin":"Administration panel","web":"Web storefront","customer":"Customer application","delivery":"Courier application","technician":"Technician application","collector":"Collector workspace","doctor":"Doctor workspace","patientWeb":"Patient web application"},
     systemSections: {
+      rentaccess: {
+  "admin": {
+    "title": "Administration panel",
+    "body": "Centralized management of apartments, tenants, rentals, monthly payments and occupancy-related information."
+  },
+  "apartments": {
+    "title": "Apartments and tenants",
+    "body": "Records of each apartment, its rental arrangements and the people residing in it."
+  },
+  "rent": {
+    "title": "Rental and payment tracking",
+    "body": "Tracking of rentals and monthly payments associated with each apartment and tenant."
+  },
+  "visitors": {
+    "title": "Visitor notification and authorization",
+    "body": "Residents could notify management in advance of expected visits. The system supported checking whether a person was authorized to access a particular apartment."
+  },
+  "lobby": {
+    "title": "Lobby access control",
+    "body": "Reception staff could verify visitor information and authorization before allowing access to residential units."
+  },
+  "events": {
+    "title": "Residential events and activities",
+    "body": "Advance registration and notification of events or activities scheduled in apartments to facilitate coordination with management."
+  },
+  "mobile": {
+    "title": "Resident mobile application",
+    "body": "A mobile interface connected to the residential management system to facilitate tenant communication and access to relevant information."
+  },
+  "architecture": {
+    "title": "Interface architecture",
+    "body": "A React web administration panel and a React Native and Expo mobile application."
+  }
+},
       surgilearn: {
   "admin": {
     "title": "Administration panel",
@@ -293,6 +327,7 @@ export default {
       },
     },
     projectDetails: {
+      rentaccess: "A residential management system focused on apartment rentals and tenant administration. It centralized unit information, monthly payments, notified visitors and scheduled residential activities, connecting management, residents and lobby staff.",
       surgilearn: "A professional education platform I contributed to, developed for a school of surgeons in Puerto Rico. It integrated an administration panel, web portal and mobile application to sell courses and workshops, coordinate educational activities and manage certifications.",
       aeromaintain: "A maintenance management system primarily intended for aviation equipment and engines, adaptable to vehicles, generators and other mechanical equipment. I started its development and advanced it to approximately 90% during my involvement; its final status after my departure is unknown.",
       peopleflow: "An employee management system I worked on, designed to centralize employee records, attendance tracking, payroll calculations and leave requests. It supported accrued compensation tracking and individual payslip generation.",
@@ -321,6 +356,7 @@ export default {
     demoTag: 'Showcase',
     demoSoon: 'Demo coming soon',
     categories: {
+      propertyManagement: "Property management",
       medicalEducation: "Medical education",
       maintenance: "Technical maintenance",
       hr: "Human resources & payroll",
@@ -337,6 +373,7 @@ export default {
       desktop: 'Desktop',
     },
     items: {
+      rentaccess: {"title":"RentAccess","description":"Apartment rental management, monthly payments, residents and authorized visitors."},
       surgilearn: {"title":"SurgiLearn","description":"Professional education platform for surgeons in Puerto Rico: courses, workshops and certifications."},
       aeromaintain: {
   "title": "AeroMaintain",
