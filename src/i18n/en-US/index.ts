@@ -90,7 +90,10 @@ export default {
         payments: { title: "Payments and receipts", body: "Record full or partial payments, payment methods, allocation to obligations and advance payments under configured policies, with payment receipts." },
         arrears: { title: "Late fees and portfolio recovery", body: "Configure late fee rules, record overdue charges, track overdue installments, collections and recoveries through operational histories." },
         admin: { title: "Administration panel and contracts", body: "Dashboard, loans, requests, customers, collections and contracts; employee, role, permission and payment policy configuration." },
-        architecture: { title: "Architecture and data", body: "Vue and Quasar administration panel, NestJS and TypeScript backend, PostgreSQL and Prisma persistence with SQL migrations, and shared development and version control tools." },
+        architecture: { title: "Architecture and real-time communication", body: "Vue and Quasar administration panel, NestJS and TypeScript API, PostgreSQL persistence with Prisma and SQL migrations. Leaflet displays locations and collection routes, while Socket.IO supports real-time information updates." },
+        amortization: { title: "Customer amortization schedule", body: "Organize the amortization schedule with installments, principal, interest and remaining balance. As payments and collections are recorded, the tracking of obligations is updated to provide customers with information about their loan." },
+        routes: { title: "Collection routes and geolocation", body: "Organize customers by routes and geographic locations using maps. Collectors can progress from one route to another as collections are completed, review pending visits and record their outcomes." },
+        collector: { title: "Collector workspace", body: "A dedicated area within the administration panel for reviewing assigned customers, debts, pending and overdue installments, collecting payments and recording partial payments. Administrators can monitor route progress and recorded collections." },
       },
       icpstudio: {
         songs: { title: "Worship songs and Bible library", body: "Organize songs and lyrics, search and select Bible passages, and prepare content for projection during services." },
@@ -99,7 +102,7 @@ export default {
         remote: { title: "Mobile remote control", body: "Connect over the local network using a QR code to control presentations from a compatible mobile device." },
         calendar: { title: "Calendar and activities", body: "Organize activities through a calendar, track pending, completed or canceled events, and prepare activities for presentation." },
         tools: { title: "Bible games and tools", body: "Interactive resources for church activities, including Bible games and tools such as a spinning wheel." },
-        architecture: { title: "Desktop architecture", body: "Built with Vue 3, Quasar, TypeScript and Electron, with Node.js, Pinia and Vite as part of the development and runtime environment." },
+        architecture: { title: "Desktop architecture", body: "A desktop application built with Vue 3, Quasar, TypeScript, Electron, Pinia and Vite. It uses local resources without requiring a backend API or external database." },
       },
       farmaplus: {
       admin: {
@@ -133,16 +136,27 @@ export default {
         technician: { title: 'Technician mobile application', body: 'An operational tool for reviewing assigned requests, accessing service details and customer needs, organizing visits and updating the status of each intervention. It centralizes the information needed to manage pending and completed jobs.' },
         workflow: { title: 'End-to-end service workflow', body: 'A request originates in the customer application, is received and coordinated through the administration panel, and is routed to the appropriate technician. The technician manages the intervention and reports progress so that customers and administrators can review service status. The images are an illustrative reconstruction of the system.' },
       },
+      beautybooking: {
+        admin: { title: "Administration panel and businesses", body: "Centralize beauty establishments, barbershops, salons, nail studios and spas, together with professionals, services, schedules and service models. Businesses can organize their availability and offered appointment slots." },
+        discovery: { title: "Location-based discovery", body: "Customers can find establishments near their location, compare options, review services and opening hours, and select a business or professional." },
+        profiles: { title: "Profiles, galleries and ratings", body: "Profiles display business or professional information, posts, galleries of completed work and star ratings to help customers make informed choices before booking." },
+        queue: { title: "Real-time queue management", body: "Before joining a queue, customers can see how many people are waiting. The queue updates as services progress, allowing customers to follow their position without remaining at the establishment." },
+        appointments: { title: "Scheduled appointments", body: "Professionals who work by appointment rather than walk-in queues configure schedules and available slots. Customers select from the appointments made available by the provider." },
+        notifications: { title: "Notifications and reminders", body: "The application notifies customers when their turn is approaching, with a reminder approximately thirty minutes beforehand so they can travel to the establishment." },
+        cancellations: { title: "Active queue positions, cancellations and penalties", body: "Customers cannot hold simultaneous queue positions at different establishments: they must cancel the active position before requesting another. If the permitted cancellation window expires without cancellation, the platform's applicable penalty is charged." },
+        realtime: { title: "Real-time communication", body: "Socket.IO keeps queue progress and status changes synchronized between business operations and the customer application." },
+      },
       foodapp: {
-        admin: { title: "Administration panel", body: "Management area for food orders and coordination of operations and deliveries." },
-        customer: { title: "Customer mobile application", body: "Purchasing channel where customers place food orders and review their progress." },
-        delivery: { title: "Courier mobile application", body: "Operational channel for handling food order deliveries to customers." },
+        customer: { title: "Customer application", body: "Customers can browse the restaurant and its food offerings, explore the menu, select products and place orders for home delivery." },
+        ordering: { title: "Ordering workflow", body: "Customers select food items, organize their order and provide delivery information. The workflow connects purchasing with order preparation and dispatch." },
+        delivery: { title: "Courier application", body: "Couriers can manage orders for delivery, review the information needed to pick them up and deliver them to customers, and communicate delivery progress." },
+        workflow: { title: "Delivery workflow and restaurant adaptability", body: "Orders move from food selection through preparation, pickup and home delivery. Although originally developed for a pizzeria, the workflow is applicable to other food businesses." },
       },
     },
     projectDetails: {
-      beautybooking: 'A mobile platform for browsing services and service providers, and managing appointments at barbershops, hair salons, beauty centers and nail studios.',
+      beautybooking: "A management and booking platform for beauty and personal care businesses, connecting an administration panel for establishments and professionals with a customer mobile application. Customers can find nearby businesses, explore profiles and book real-time queue positions or scheduled appointments according to each provider's service model.",
       medicalcalendar: 'A mobile application for organizing medical appointments through a calendar of consultations with healthcare professionals.',
-      foodapp: "Experience with food ordering solutions integrating an administration panel, a customer mobile application and a courier application. Delivery management is part of the system rather than a separate project. Implementation-specific details will be documented after reviewing the corresponding projects.",
+      foodapp: "A food delivery ordering system originally developed for a pizzeria, with a purchasing workflow similar to delivery platforms. It consists of two mobile applications, one for customers and one for couriers, and can be adapted to different cuisines and restaurants.",
       farmaplus: "An integrated platform for a pharmacy network, consisting of four connected components: a centralized administration panel, a web e-commerce storefront, a customer mobile app and a separate courier mobile app. The system integrates online and in-store purchases, order preparation, payments, home delivery and pharmacy pickup. FarmaPlus is the fictional identity used for an independent visual reconstruction of the project.",
       aquamanager: "An integrated management system for water purification plants and distribution businesses. It connects an administration panel, customer application and API to centralize commercial, logistics and financial operations, with automated tracking of water container movements.",
       creditflow: "An administration system for the loan lifecycle, from application and review to disbursement, installment tracking, collections and closure. It centralizes customer financial information, outstanding obligations and portfolio recovery rules.",
@@ -172,7 +186,7 @@ export default {
     items: {
       beautybooking: {
         title: 'Beauty Booking',
-        description: 'Appointments for barbershops, salons and nail studios.',
+        description: "Barbershops, salons, spas and nail studios: live queues and location-based appointments.",
       },
       medicalcalendar: {
         title: 'Medical Calendar',
@@ -180,7 +194,7 @@ export default {
       },
       foodapp: {
         title: 'Food Ordering Systems',
-        description: "Administration panel, customer orders and courier application.",
+        description: "Restaurant orders and home delivery through two mobile applications.",
       },
       farmaplus: {
         title: 'Pharmacy System',
