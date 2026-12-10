@@ -27,7 +27,7 @@
             <q-icon :name="item.icon" size="30px" />
             <div><strong>{{ t('about.' + item.key) }}</strong><div class="section-subtitle q-ma-none">{{ t('about.' + item.key + 'Text') }}</div></div>
           </div>
-          <figure class="portfolio-panel profile-panel" data-reveal>
+          <figure class="profile-panel" data-reveal>
             <img v-if="!profileUnavailable" :src="profileSrc" alt="Osiris Soler" class="profile-photo" @error="profileUnavailable = true" />
             <div v-else class="profile-placeholder column flex-center">
               <q-icon name="person_outline" size="72px" />
@@ -97,9 +97,9 @@ const values = [
 .about-panel h3 { margin: 0 0 14px; font-size: clamp(1.3rem, 2vw, 1.8rem); line-height: 1.25; font-weight: 700; }
 .about-panel p { font-size: 1rem; line-height: 1.7; color: var(--portfolio-text); }
 .about-side { gap: 8px; height: 100%; }
-.profile-panel { position: relative; flex: 1 0 260px; min-height: 260px; margin: 0; overflow: hidden; border-radius: 16px; }
-.profile-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: center; }
-.profile-placeholder { position: absolute; inset: 0; gap: 10px; color: var(--portfolio-muted); background: linear-gradient(145deg, color-mix(in srgb, #8b5cf6 12%, var(--portfolio-glass)), var(--portfolio-glass)); }
+.profile-panel { position: relative; flex: 1 0 260px; min-height: 260px; margin: 0; background: transparent; }
+.profile-photo { position: absolute; top: 0; left: 0; display: block; width: auto; height: auto; max-width: 100%; max-height: 100%; border-radius: 18px; }
+.profile-placeholder { position: absolute; inset: 0; border-radius: 18px; gap: 10px; color: var(--portfolio-muted); background: linear-gradient(145deg, color-mix(in srgb, #8b5cf6 12%, var(--portfolio-glass)), var(--portfolio-glass)); }
 .profile-placeholder .q-icon { color: var(--portfolio-active); }
 .profile-placeholder strong { color: var(--portfolio-text); font-size: 1.15rem; }
 @media (max-width: $breakpoint-sm-max) { .profile-panel { flex: none; aspect-ratio: 4 / 3; max-height: 420px; } }
