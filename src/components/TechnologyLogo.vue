@@ -15,6 +15,7 @@ const $q = useQuasar();
 const props = defineProps<{ name: string; compact?: boolean }>();
 const failed = ref(false);
 const logos: Record<string, string> = {
+  "BootstrapVue": "bootstrap/bootstrap-original.svg",
   "Vuetify": "vuetify/vuetify-original.svg",
   "PHP": "php/php-original.svg",
   "C++": "cplusplus/cplusplus-original.svg",
@@ -59,6 +60,7 @@ const source = computed(() => {
   const monochrome: Record<string, string> = { 'Next.js': 'nextdotjs', Express: 'express', GitHub: 'github', Expo: 'expo', Railway: 'railway', Prisma: 'prisma', 'Socket.IO': 'socketdotio' };
   const slug = monochrome[props.name];
   if (slug) return 'https://cdn.simpleicons.org/' + slug + '/' + ($q.dark.isActive ? 'F1F5F9' : '172033');
+  if (props.name === 'BootstrapVue') return 'https://cdn.simpleicons.org/bootstrap/7952B3';
   if (props.name === 'MySQL') return 'https://cdn.simpleicons.org/mysql/' + ($q.dark.isActive ? '67B7DC' : '00758F');
   if (props.name === 'TablePlus') return 'https://github.com/TablePlus.png?size=128';
   if (props.name === 'pgAdmin') return 'https://raw.githubusercontent.com/pgadmin-org/pgadmin4/master/runtime/assets/welcome_logo.svg';
@@ -73,8 +75,8 @@ const source = computed(() => {
   const path = logos[props.name];
   return path ? 'https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/' + path : '';
 });
-const fallback = computed(() => props.name === 'Leaflet' ? 'map' : props.name === 'Socket.IO' ? 'sync_alt' : props.name === 'Pinia' ? 'storage' : props.name === 'Vite' ? 'bolt' : props.name === 'CI/CD' ? 'sync' : props.name === 'SQL' || props.name === 'MySQL Workbench' ? 'storage' : props.name === 'Stripe' || props.name === 'PayPal' ? 'payments' : 'code');
-const accents: Record<string, string> = { Leaflet: '#199900', 'Socket.IO': '#64748b', Pinia: '#ffd859', Vite: '#646cff', TablePlus: '#f2c94c', pgAdmin: '#336791', SQLite: '#003b57', Jira: '#0052cc', Trello: '#0052cc', XAMPP: '#fb7a24', Netlify: '#00c7b7', Vuetify: '#1867c0', PHP: '#777bb4', 'C++': '#00599c', JavaScript: '#f7df1e', TypeScript: '#3178c6', Vue: '#42b883', Quasar: '#00b4ff', React: '#61dafb', 'React Native': '#61dafb', 'Node.js': '#83cd29', Python: '#3776ab', NestJS: '#e0234e', PostgreSQL: '#336791', MongoDB: '#47a248', Docker: '#2496ed', Git: '#f05032', AWS: '#ff9900', n8n: '#ea4b71', FastAPI: '#009688', Django: '#44b78b', Electron: '#47848f', Linux: '#fcc624', PWA: '#a78bfa', SQL: '#64748b', MySQL: '#00758f', Sequelize: '#52b0e7', 'MySQL Workbench': '#00758f', Firebase: '#ffca28', DigitalOcean: '#0080ff', Stripe: '#635bff', PayPal: '#0070ba' };
+const fallback = computed(() => props.name === 'BootstrapVue' ? 'web' : props.name === 'Leaflet' ? 'map' : props.name === 'Socket.IO' ? 'sync_alt' : props.name === 'Pinia' ? 'storage' : props.name === 'Vite' ? 'bolt' : props.name === 'CI/CD' ? 'sync' : props.name === 'SQL' || props.name === 'MySQL Workbench' ? 'storage' : props.name === 'Stripe' || props.name === 'PayPal' ? 'payments' : 'code');
+const accents: Record<string, string> = { BootstrapVue: '#7952b3', Leaflet: '#199900', 'Socket.IO': '#64748b', Pinia: '#ffd859', Vite: '#646cff', TablePlus: '#f2c94c', pgAdmin: '#336791', SQLite: '#003b57', Jira: '#0052cc', Trello: '#0052cc', XAMPP: '#fb7a24', Netlify: '#00c7b7', Vuetify: '#1867c0', PHP: '#777bb4', 'C++': '#00599c', JavaScript: '#f7df1e', TypeScript: '#3178c6', Vue: '#42b883', Quasar: '#00b4ff', React: '#61dafb', 'React Native': '#61dafb', 'Node.js': '#83cd29', Python: '#3776ab', NestJS: '#e0234e', PostgreSQL: '#336791', MongoDB: '#47a248', Docker: '#2496ed', Git: '#f05032', AWS: '#ff9900', n8n: '#ea4b71', FastAPI: '#009688', Django: '#44b78b', Electron: '#47848f', Linux: '#fcc624', PWA: '#a78bfa', SQL: '#64748b', MySQL: '#00758f', Sequelize: '#52b0e7', 'MySQL Workbench': '#00758f', Firebase: '#ffca28', DigitalOcean: '#0080ff', Stripe: '#635bff', PayPal: '#0070ba' };
 const accent = computed(() => accents[props.name] ?? '#94a3b8');
 </script>
 
