@@ -664,6 +664,7 @@ export default {
     mobile: 'Móvil y escritorio',
     infra: 'Herramientas e infraestructura',
     learning: 'En aprendizaje',
+    explored: 'Otras tecnologías exploradas',
     note: 'Los porcentajes representan una autoevaluación de manejo, no una certificación ni años de experiencia.',
   },
   about: {
