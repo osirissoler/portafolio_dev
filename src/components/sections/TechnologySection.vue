@@ -16,7 +16,7 @@
           </h3>
           <div class="row q-col-gutter-sm">
             <div v-for="skill in group.items" :key="skill" class="col-4 col-sm-3 col-md-4 col-lg-3">
-              <TechnologyLogo :name="skill" :level="technologyLevels[skill]" />
+              <TechnologyLogo :name="skill" :level="group.key === 'learning' ? undefined : technologyLevels[skill]" />
             </div>
           </div>
         </div>
@@ -91,7 +91,38 @@ const groups = [
     key: 'learning',
     icon: 'school',
     color: '#fbbf24',
-    items: ['Python', 'NestJS', 'AWS', 'FastAPI', 'Django', 'CI/CD', 'n8n', 'Linux', 'Docker'],
+    items: [
+      'Python',
+      'NestJS',
+      'FastAPI',
+      'Flet',
+      'SQLAlchemy',
+      'TypeORM',
+      'C#',
+      '.NET',
+      'ASP.NET Core',
+      'Blazor',
+      'Entity Framework Core',
+      'Java',
+      'Spring Boot',
+      'Thymeleaf',
+      'Hibernate',
+      'Spring Data JPA',
+      'PHP',
+      'Laravel',
+      'Blade',
+      'Eloquent',
+      'SQL Server',
+      'AWS',
+      'Django',
+      'CI/CD',
+      'n8n',
+      'Linux',
+      'Docker',
+      'Docker Compose',
+      'Swagger / OpenAPI',
+      'Testing',
+    ],
   },
 ];
 </script>
