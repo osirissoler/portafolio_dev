@@ -4,8 +4,8 @@
       <q-icon name="terminal" /> {{ t('nav.skills') }}
     </h2>
     <p class="section-subtitle" data-reveal>{{ t('skills.subtitle') }}</p>
-    <div class="row q-col-gutter-md">
-      <div v-for="(group, index) in groups" :key="group.key" class="col-12 col-sm-6 col-md-4">
+    <div class="technology-masonry">
+      <div v-for="(group, index) in groups" :key="group.key" class="technology-masonry__item">
         <div
           class="tech-panel portfolio-panel"
           data-reveal
@@ -138,8 +138,25 @@ const groups = [
 </script>
 
 <style scoped lang="scss">
+.technology-masonry {
+  column-count: 3;
+  column-gap: 16px;
+}
+.technology-masonry__item {
+  display: inline-block;
+  vertical-align: top;
+  width: 100%;
+  margin-bottom: 16px;
+  break-inside: avoid;
+  -webkit-column-break-inside: avoid;
+}
+@media (max-width: $breakpoint-sm-max) {
+  .technology-masonry { column-count: 2; }
+}
+@media (max-width: $breakpoint-xs-max) {
+  .technology-masonry { column-count: 1; }
+}
 .tech-panel {
-  height: 100%;
   padding: 20px;
   background: linear-gradient(
     145deg,
