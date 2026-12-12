@@ -720,6 +720,7 @@ export default {
     whatsapp: 'Chat on WhatsApp',
     whatsappPending: 'WhatsApp number pending',
     whatsappMessage: 'Hello Osiris, I saw your portfolio and would like to connect.',
+    linkedinProfile: 'Professional profile',
     writeMessage: 'Write a message',
     name: 'Your name',
     replyEmail: 'Your email',
