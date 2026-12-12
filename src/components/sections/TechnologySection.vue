@@ -80,7 +80,7 @@ const groups = [
     key: 'infra',
     icon: 'cloud_queue',
     color: '#60a5fa',
-    items: ['Git', 'GitHub', 'Railway', 'DigitalOcean', 'XAMPP', 'Netlify', 'Postman'],
+    items: ['Railway', 'DigitalOcean', 'XAMPP', 'Netlify', 'Postman'],
   },
   {
     key: 'integrations',
@@ -88,6 +88,7 @@ const groups = [
     color: '#34d399',
     items: ['Stripe', 'PayPal', 'Socket.IO'],
   },
+  { key: 'versionControl', icon: 'alt_route', color: '#38bdf8', items: ['Git', 'GitHub', 'Bitbucket'] },
   { key: 'management', icon: 'view_kanban', color: '#0ea5e9', items: ['Jira', 'Trello'] },
   {
     key: 'learning',
