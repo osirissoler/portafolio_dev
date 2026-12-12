@@ -661,6 +661,7 @@ export default {
     mobile: 'Mobile & desktop',
     infra: 'Tools & infrastructure',
     learning: 'Currently learning',
+    explored: 'Other technologies explored',
     note: 'Percentages represent self-assessed proficiency, not certification or years of experience.',
   },
   about: {
