@@ -651,6 +651,7 @@ export default {
   },
   skills: {
     selfAssessed: 'Self-assessed proficiency',
+    versionControl: 'Version control',
     management: 'Project management',
     integrations: 'Payments & integrations',
     subtitle:
