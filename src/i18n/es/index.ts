@@ -723,6 +723,7 @@ export default {
     whatsapp: 'Conversar por WhatsApp',
     whatsappPending: 'Número de WhatsApp pendiente',
     whatsappMessage: 'Hola Osiris, vi tu portafolio y me gustaría contactar contigo.',
+    linkedinProfile: 'Perfil profesional',
     writeMessage: 'Escribir un mensaje',
     name: 'Tu nombre',
     replyEmail: 'Tu correo',
