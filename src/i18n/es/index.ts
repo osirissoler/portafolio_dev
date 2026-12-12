@@ -655,6 +655,7 @@ export default {
   },
   skills: {
     selfAssessed: 'Nivel autoevaluado',
+    versionControl: 'Control de versiones',
     management: 'Gestión de proyectos',
     integrations: 'Pagos e integraciones',
     subtitle: 'Tecnologías con las que he trabajado, explorado en proyectos o estoy aprendiendo.',
