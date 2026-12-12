@@ -55,6 +55,22 @@ watch(
   },
 );
 const logos: Record<string, string> = {
+  'C#': 'csharp/csharp-original.svg',
+  '.NET': 'dot-net/dot-net-original.svg',
+  'ASP.NET Core': 'dotnetcore/dotnetcore-original.svg',
+  Blazor: 'blazor/blazor-original.svg',
+  'Entity Framework Core': 'dotnetcore/dotnetcore-original.svg',
+  Java: 'java/java-original.svg',
+  'Spring Boot': 'spring/spring-original.svg',
+  'Spring Data JPA': 'spring/spring-original.svg',
+  Hibernate: 'hibernate/hibernate-original.svg',
+  Laravel: 'laravel/laravel-original.svg',
+  Blade: 'laravel/laravel-original.svg',
+  Eloquent: 'laravel/laravel-original.svg',
+  SQLAlchemy: 'sqlalchemy/sqlalchemy-original.svg',
+  'SQL Server': 'microsoftsqlserver/microsoftsqlserver-original.svg',
+  'Docker Compose': 'docker/docker-original.svg',
+  Testing: 'vitest/vitest-original.svg',
   Postman: 'postman/postman-original.svg',
   Symfony: 'symfony/symfony-original.svg',
   HTML5: 'html5/html5-original.svg',
@@ -132,6 +148,8 @@ const source = computed(() => {
   if (props.name === 'Stripe') return 'https://cdn.simpleicons.org/stripe/635BFF';
   if (props.name === 'PayPal') return 'https://cdn.simpleicons.org/paypal/0070BA';
   const projectIcons: Record<string, string> = {
+    Thymeleaf: 'thymeleaf/005F0F',
+    TypeORM: 'typeorm/FE0803',
     Mongoose: 'mongoose/880000',
     'Vue Router': 'vuedotjs/42B883',
     Vite: 'vite/646CFF',
@@ -149,6 +167,7 @@ const source = computed(() => {
   if (props.name === 'AWS SDK (S3)')
     return 'https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/amazonwebservices/amazonwebservices-original-wordmark.svg';
   if (projectIcons[props.name]) return 'https://cdn.simpleicons.org/' + projectIcons[props.name];
+  if (props.name === 'Flet') return 'https://raw.githubusercontent.com/flet-dev/flet/main/media/logo/flet-logo.svg';
   if (props.name === 'SQL') return '';
   if (props.name === 'n8n') return 'https://cdn.simpleicons.org/n8n/EA4B71';
   if (props.name === 'PWA') return 'https://cdn.simpleicons.org/pwa/5A0FC8';
@@ -157,6 +176,25 @@ const source = computed(() => {
   return path ? 'https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/' + path : '';
 });
 const fallbackIcons: Record<string, string> = {
+  'C#': 'integration_instructions',
+  '.NET': 'dns',
+  'ASP.NET Core': 'dns',
+  Blazor: 'web',
+  'Entity Framework Core': 'storage',
+  Java: 'coffee',
+  'Spring Boot': 'dns',
+  'Spring Data JPA': 'storage',
+  Hibernate: 'storage',
+  Thymeleaf: 'web',
+  Laravel: 'dns',
+  Blade: 'web',
+  Eloquent: 'storage',
+  SQLAlchemy: 'storage',
+  TypeORM: 'storage',
+  Flet: 'devices',
+  'SQL Server': 'storage',
+  'Docker Compose': 'inventory_2',
+  Testing: 'science',
   Postman: 'api',
   HTML5: 'html',
   CSS3: 'css',
@@ -231,6 +269,13 @@ const fallbackIcons: Record<string, string> = {
 };
 const fallback = computed(() => fallbackIcons[props.name] ?? 'extension');
 const accents: Record<string, string> = {
+  'C#': '#512bd4', '.NET': '#512bd4', 'ASP.NET Core': '#512bd4',
+  Blazor: '#512bd4', 'Entity Framework Core': '#512bd4',
+  Java: '#e76f00', 'Spring Boot': '#6db33f', 'Spring Data JPA': '#6db33f',
+  Hibernate: '#bcae79', Thymeleaf: '#005f0f', Laravel: '#ff2d20',
+  Blade: '#ff2d20', Eloquent: '#ff2d20', SQLAlchemy: '#d71f00',
+  TypeORM: '#fe0803', Flet: '#5b6ce1', 'SQL Server': '#cc2927',
+  'Docker Compose': '#2496ed', Testing: '#6e9f18',
   BootstrapVue: '#7952b3',
   Leaflet: '#199900',
   'Socket.IO': '#64748b',
