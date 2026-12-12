@@ -7,7 +7,7 @@
         </h2>
         <p class="section-subtitle">{{ t('contact.description') }}</p>
         <div class="row q-col-gutter-sm">
-          <div class="col-12 col-sm-4">
+          <div class="col-6 col-sm-3">
             <a
               class="contact-link column items-center justify-center"
               :href="contact.github"
@@ -18,7 +18,23 @@
               <span class="contact-link__hint">@osirissoler</span>
             </a>
           </div>
-          <div class="col-12 col-sm-4">
+          <div class="col-6 col-sm-3">
+            <a
+              v-if="contact.linkedin"
+              class="contact-link column items-center justify-center"
+              :href="contact.linkedin"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <PortfolioVisualIcon name="linkedin" /><strong>LinkedIn</strong>
+              <span class="contact-link__hint">{{ t('contact.linkedinProfile') }}</span>
+            </a>
+            <div v-else class="contact-link column items-center justify-center" aria-disabled="true">
+              <PortfolioVisualIcon name="linkedin" /><strong>LinkedIn</strong>
+              <span class="contact-link__hint">{{ t('contact.soon') }}</span>
+            </div>
+          </div>
+          <div class="col-6 col-sm-3">
             <q-btn
               flat
               no-caps
@@ -34,7 +50,7 @@
               </div>
             </q-btn>
           </div>
-          <div class="col-12 col-sm-4">
+          <div class="col-6 col-sm-3">
             <q-btn flat no-caps class="contact-link full-width" @click="documentsOpen = true">
               <div class="column items-center q-gutter-xs">
                 <PortfolioVisualIcon name="cv" /><strong>{{ t('contact.cv') }}</strong>
@@ -177,6 +193,8 @@ const year = new Date().getFullYear();
 
 .contact-link {
   min-height: 132px;
+  min-width: 0;
+  overflow-wrap: anywhere;
   height: 100%;
   gap: 8px;
   padding: 14px 8px;
