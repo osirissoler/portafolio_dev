@@ -16,7 +16,7 @@
           </h3>
           <div class="row q-col-gutter-sm">
             <div v-for="skill in group.items" :key="skill" class="col-4 col-sm-3 col-md-4 col-lg-3">
-              <TechnologyLogo :name="skill" :level="group.key === 'learning' ? undefined : technologyLevels[skill]" />
+              <TechnologyLogo :name="skill" :level="group.key === 'learning' || group.key === 'explored' ? undefined : technologyLevels[skill]" />
             </div>
           </div>
         </div>
@@ -95,9 +95,17 @@ const groups = [
       'Python',
       'NestJS',
       'FastAPI',
+      'Django',
       'Flet',
       'SQLAlchemy',
       'TypeORM',
+    ],
+  },
+  {
+    key: 'explored',
+    icon: 'explore',
+    color: '#14b8a6',
+    items: [
       'C#',
       '.NET',
       'ASP.NET Core',
@@ -114,7 +122,6 @@ const groups = [
       'Eloquent',
       'SQL Server',
       'AWS',
-      'Django',
       'CI/CD',
       'n8n',
       'Linux',
