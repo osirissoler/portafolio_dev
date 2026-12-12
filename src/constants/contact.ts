@@ -1,6 +1,6 @@
 // Public contact details. Fill in only the information approved for publication.
 export const contact = {
-  linkedin: '', // Public profile URL pending confirmation.
+  linkedin: 'https://www.linkedin.com/in/osiris-soler-ram%C3%ADrez-b1a95a1b7/',
   github: 'https://github.com/osirissoler',
   email: 'osirisascanio02@gmail.com',
   whatsapp: '18294925716', // International format, digits only, e.g. 1809XXXXXXX.
