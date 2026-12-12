@@ -138,6 +138,7 @@ const source = computed(() => {
   if (props.name === 'pgAdmin')
     return 'https://raw.githubusercontent.com/pgadmin-org/pgadmin4/master/runtime/assets/welcome_logo.svg';
   const additionalIcons: Record<string, string> = {
+    Bitbucket: 'bitbucket/0052CC',
     Jira: 'jira/0052CC',
     Trello: 'trello/0052CC',
     XAMPP: 'xampp/FB7A24',
@@ -236,6 +237,7 @@ const fallbackIcons: Record<string, string> = {
   Firebase: 'local_fire_department',
   Git: 'alt_route',
   GitHub: 'source',
+  Bitbucket: 'source',
   'CI/CD': 'sync',
   Docker: 'inventory_2',
   Railway: 'cloud_queue',
@@ -284,6 +286,7 @@ const accents: Record<string, string> = {
   TablePlus: '#f2c94c',
   pgAdmin: '#336791',
   SQLite: '#003b57',
+  Bitbucket: '#0052cc',
   Jira: '#0052cc',
   Trello: '#0052cc',
   XAMPP: '#fb7a24',
