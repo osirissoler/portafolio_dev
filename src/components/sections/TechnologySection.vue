@@ -59,6 +59,8 @@ const groups = [
       'PostgreSQL',
       'MongoDB',
       'Prisma',
+      'Sequelize',
+      'Mongoose',
       'SQL',
       'MySQL',
       'SQLite',
